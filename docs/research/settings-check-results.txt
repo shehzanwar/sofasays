@@ -1,0 +1,223 @@
+Printed by pipeline/experiments/settings_check.js. Films only. engine.js as committed at f911101.
+Hits and disliked: mean over 14 days of the same answers. proof: popularity-proof score (0.5 is guessing), the mean of
+Your Vibe and Switch It Up, differences in thousandths. own: different films one person meets over every genre and group.
+14 days: different films one person meets with fresh answers. repeat: share of picks on days 2-14 already shown.
+2+ sitting / 2+ days: share of people with one next film as Your Vibe in two or more genres, over every genre and group
+once, or over 14 days of fresh answers. [95% range over people]
+
+====================================================================================================
+1. HISTORY VALUE, tuning people (2,756)
+history 0.35: hits 22.9 [21.9,24.0], own films 41.6 [41.3,42.0], repeat fresh 48.3 [47.8,49.0].
+  minus 0.35               hits          disliked                proof         own films      repeat fresh  films, all    same pick, bridge  passes
+  history 0.7  +0.5 [+0.1,+0.9]  -0.1 [-0.4,+0.3]     +8.8 [+8.1,+9.5]  -1.6 [-1.9,-1.4]  +1.6 [+1.2,+2.0]         387     -7.0 [-7.3,-6.7]     yes
+  history 1    +1.0 [+0.5,+1.5]  +0.1 [-0.3,+0.6]  +13.9 [+13.1,+14.9]  -3.4 [-3.7,-3.2]  +3.7 [+3.3,+4.1]         396  -12.4 [-12.8,-12.0]     yes
+  history 1.4  +1.6 [+1.0,+2.2]  +0.2 [-0.2,+0.7]  +18.1 [+17.0,+19.3]  -5.4 [-5.7,-5.1]  +6.1 [+5.7,+6.6]         383  -16.7 [-17.2,-16.2]      no
+  history 2    +1.9 [+1.2,+2.5]  +0.1 [-0.5,+0.6]  +21.8 [+20.6,+23.2]  -7.3 [-7.6,-7.0]  +8.3 [+7.8,+8.7]         383  -19.5 [-20.1,-18.9]      no
+  films, all, at 0.35: 378. Tuned value: 1.
+
+  Gain in hits by how many loved films the file holds (thirds of people):
+  minus 0.35     few (under 79)  medium (79 to 188)  many (189 or more)
+  history 0.7  +0.5 [-0.3,+1.3]    +0.4 [-0.3,+1.1]    +0.7 [+0.0,+1.3]
+  history 1    +1.1 [+0.1,+2.0]    +0.7 [-0.1,+1.5]    +1.2 [+0.5,+2.0]
+  history 1.4  +1.9 [+0.8,+3.1]    +1.1 [+0.2,+2.0]    +1.9 [+1.0,+2.8]
+  history 2    +2.2 [+1.0,+3.4]    +1.5 [+0.5,+2.5]    +2.0 [+1.1,+3.0]
+  at 0.35    few (under 79)  medium (79 to 188)  many (189 or more)
+  hits     23.6 [22.0,25.5]    22.9 [21.2,24.7]    22.2 [20.6,24.1]
+  people                913                 924                 919
+
+2. BOTH KINDS OF MARK, tuning people with 10 or more loved films: 5 marked in the app, the rest in the file. Every 3rd round.
+  A, B: two different draws of the 5. none: the history of draw A with its marks left out. changed: share of rounds.
+  history  people  a mark in the genre  A vs B: any pick   Vibe  Switch   Hear  A vs none: any   Vibe  Switch   Hear       hits, marks  hits, marks minus none
+  0.35       2484                72.3%             71.2%  15.3%   27.7%  62.5%           58.8%  12.9%   20.3%  51.8%  24.0 [22.7,25.4]        +0.4 [-0.3,+1.1]
+  1          2484                72.3%             67.8%  11.4%   23.5%  58.3%           54.5%   9.8%   17.9%  47.2%  24.7 [23.3,26.1]        +0.2 [-0.5,+0.9]
+
+3. ROTATION BY ROLE, tuning people, history 0.35, every 3rd round. One role steps aside at a time.
+  role, margin               hits, any   hits, that role  disliked, that role  repeat, same  repeat, fresh  fresh without  passes
+  Your Vibe 0            0.0 [0.0,0.0]     0.0 [0.0,0.0]        0.0 [0.0,0.0]        100.0%          56.9%          56.9%     yes
+  Your Vibe 0.005     -0.0 [-0.1,+0.1]  -0.1 [-0.2,+0.1]     -0.0 [-0.2,+0.1]         97.6%          52.7%          56.9%     yes
+  Your Vibe 0.01      -0.0 [-0.2,+0.1]  -0.1 [-0.2,+0.1]     -0.2 [-0.4,+0.0]         95.5%          48.4%          56.9%     yes
+  Your Vibe 0.02      -0.2 [-0.4,+0.1]  -0.2 [-0.5,+0.0]     -0.1 [-0.5,+0.2]         90.3%          41.3%          56.9%     yes
+  Your Vibe 0.04      -0.9 [-1.3,-0.5]  -1.2 [-1.6,-0.7]     +0.3 [-0.3,+0.9]         80.2%          32.6%          56.9%      no
+  Switch It Up 0         0.0 [0.0,0.0]     0.0 [0.0,0.0]        0.0 [0.0,0.0]        100.0%          55.4%          55.4%     yes
+  Switch It Up 0.005  +0.1 [-0.0,+0.2]  +0.1 [-0.0,+0.2]     -0.1 [-0.4,+0.1]         96.6%          47.5%          55.4%     yes
+  Switch It Up 0.01   +0.1 [-0.0,+0.3]  +0.2 [-0.0,+0.3]     -0.3 [-0.7,+0.1]         91.4%          39.4%          55.4%     yes
+  Switch It Up 0.02   -0.1 [-0.4,+0.2]  -0.2 [-0.5,+0.1]     -0.4 [-1.4,+0.4]         77.9%          27.6%          55.4%     yes
+  Switch It Up 0.04   -0.6 [-1.1,-0.1]  -1.1 [-1.5,-0.5]     -0.3 [-1.8,+0.9]         55.4%          19.4%          55.4%      no
+  Hear Me Out 0          0.0 [0.0,0.0]     0.0 [0.0,0.0]        0.0 [0.0,0.0]        100.0%          32.7%          32.7%     yes
+  Hear Me Out 0.005   -0.1 [-0.4,+0.1]  -0.2 [-0.4,+0.1]     +0.2 [-1.0,+1.4]         73.4%          18.9%          32.7%     yes
+  Hear Me Out 0.01    -0.1 [-0.4,+0.1]  -0.2 [-0.4,+0.1]     +0.1 [-1.1,+1.4]         72.3%          17.7%          32.7%     yes
+  Hear Me Out 0.02    -0.2 [-0.5,+0.0]  -0.4 [-0.7,-0.0]     -0.2 [-1.5,+1.1]         68.5%          15.7%          32.7%      no
+  Hear Me Out 0.04    -0.4 [-0.7,-0.1]  -0.5 [-0.9,-0.2]     -0.2 [-1.7,+1.1]         64.0%          13.4%          32.7%      no
+  Chosen: Your Vibe 0.02, Switch It Up 0.02, Hear Me Out 0.01.
+
+====================================================================================================
+4. NEW PEOPLE (1,338 with rounds, 6,501 rounds). Looked at once.
+
+  4a. The eight combinations: H = history 1, S = step aside 0.01, G = sequel bonus in first-listed genre only.
+  measure                     app       H      S       G    H+S     H+G    S+G  H+S+G
+  hits                      18.0%   18.7%  17.6%   18.0%  18.5%   18.8%  17.6%  18.6%
+  hits, Your Vibe            9.7%   10.6%   9.7%    9.8%  10.6%   10.7%   9.8%  10.7%
+  hits, Switch It Up         5.6%    6.5%   5.6%    5.6%   6.6%    6.5%   5.6%   6.6%
+  hits, Hear Me Out          4.9%    3.9%   4.3%    4.8%   3.6%    3.9%   4.3%   3.6%
+  disliked                   5.0%    5.2%   5.2%    5.0%   5.3%    5.3%   5.2%   5.3%
+  proof, thousandths        0.666   0.680  0.666   0.665  0.680   0.679  0.665  0.679
+  proof, Hear Me Out        0.616   0.620  0.616   0.616  0.620   0.620  0.616  0.620
+  own films                  43.7    40.6   43.7    44.1   40.6    41.0   44.1   41.0
+  films in 14 days           24.2    22.6   29.4    24.4   27.7    22.8   29.7   28.0
+  repeat, same answers     100.0%  100.0%  84.2%  100.0%  84.8%  100.0%  84.1%  84.7%
+  repeat, fresh answers     45.8%   49.8%  32.3%   45.0%  36.6%   49.2%  31.5%  35.9%
+  next film share of Vibe   15.6%   15.6%  15.6%    9.1%  15.6%    9.1%   9.1%   9.1%
+  2+ genres, sitting        43.0%   42.9%  43.0%    1.1%  42.9%    1.9%   1.1%   1.9%
+  2+ genres, 14 days        30.7%   30.7%  30.7%    0.4%  30.7%    0.6%   0.5%   0.7%
+  same pick, Vibe           34.7%   27.3%  34.7%   38.0%  27.3%   29.8%  38.0%  29.8%
+  same pick, Switch         42.9%   23.5%  42.9%   42.9%  23.5%   23.5%  42.9%  23.5%
+  same pick, Hear           23.6%   15.0%  23.6%   23.6%  15.0%   15.0%  23.6%  15.0%
+  count                  app    H    S    G  H+S  H+G  S+G  H+S+G
+  films, all             352  352  352  353  352  352  353    352
+  effective films        104  106  104  101  106  103  101    103
+  films, Your Vibe       248  243  248  249  243  242  249    242
+  films, Switch It Up    157  152  157  157  152  152  157    152
+  films, Hear Me Out     235  243  235  239  243  246  239    246
+  films in 14 days, all  295  299  306  294  312  300  305    313
+
+  4b. Each one's own effect (averaged over the other two) and the interactions.
+  measure                                    H                    S                    G               HxS               HxG               SxG             HxSxG
+  hits                        +0.9 [+0.2,+1.6]     -0.3 [-0.6,-0.0]     +0.1 [-0.2,+0.4]  +0.2 [-0.3,+0.8]  +0.0 [-0.1,+0.2]  +0.0 [-0.0,+0.1]  +0.1 [-0.0,+0.1]
+  hits, Your Vibe             +0.9 [+0.5,+1.4]     -0.0 [-0.1,+0.1]     +0.1 [-0.2,+0.4]  -0.1 [-0.3,+0.1]  +0.1 [-0.0,+0.2]  +0.0 [-0.0,+0.0]  +0.0 [-0.0,+0.0]
+  hits, Switch It Up          +1.0 [+0.7,+1.3]     +0.1 [-0.1,+0.2]     +0.0 [-0.0,+0.0]  +0.1 [-0.1,+0.3]   0.0 [-0.0,+0.0]   0.0 [-0.0,+0.0]   0.0 [-0.0,+0.0]
+  hits, Hear Me Out           -0.9 [-1.4,-0.4]     -0.4 [-0.7,-0.2]     -0.0 [-0.1,-0.0]  +0.3 [-0.1,+0.8]  +0.0 [-0.1,+0.1]  +0.0 [-0.0,+0.0]  +0.0 [-0.0,+0.0]
+  disliked                    +0.2 [-0.3,+0.7]     +0.1 [-0.1,+0.3]     +0.0 [-0.1,+0.2]  -0.2 [-0.6,+0.2]  +0.0 [-0.0,+0.0]  +0.0 [+0.0,+0.0]  +0.0 [-0.0,+0.0]
+  proof, thousandths       +13.7 [+12.5,+14.8]     -0.0 [-0.0,+0.0]     -0.7 [-1.2,-0.2]     0.0 [0.0,0.0]  +0.0 [-0.0,+0.0]  -0.0 [-0.0,+0.0]   0.0 [-0.0,+0.0]
+  proof, Hear Me Out          +4.0 [+3.1,+5.1]     -0.0 [-0.0,+0.0]     -0.0 [-0.0,+0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]  +0.0 [-0.0,+0.0]  +0.0 [-0.0,+0.0]
+  own films                   -3.1 [-3.3,-2.9]      0.0 [-0.0,+0.0]     +0.4 [+0.3,+0.4]     0.0 [0.0,0.0]  -0.0 [-0.1,-0.0]   0.0 [-0.0,+0.0]  -0.0 [-0.0,+0.0]
+  films in 14 days            -1.6 [-1.7,-1.6]     +5.2 [+5.1,+5.3]     +0.3 [+0.2,+0.3]  -0.1 [-0.2,+0.0]  -0.1 [-0.1,-0.0]  +0.1 [+0.0,+0.1]  +0.0 [-0.0,+0.0]
+  repeat, same answers        +0.3 [+0.2,+0.4]  -15.5 [-15.8,-15.3]     -0.1 [-0.1,-0.0]  +0.6 [+0.4,+0.7]  -0.0 [-0.0,+0.0]  -0.1 [-0.1,-0.1]  -0.0 [-0.0,+0.0]
+  repeat, fresh answers       +4.2 [+4.0,+4.5]  -13.4 [-13.6,-13.2]     -0.7 [-0.8,-0.6]  +0.2 [-0.0,+0.5]  +0.2 [+0.1,+0.2]  -0.2 [-0.2,-0.1]  -0.0 [-0.1,+0.0]
+  next film share of Vibe     +0.0 [+0.0,+0.0]     +0.0 [-0.0,+0.0]     -6.5 [-7.2,-5.7]  +0.0 [-0.0,+0.0]   +0.0 [0.0,+0.0]  +0.0 [-0.0,+0.0]  +0.0 [-0.0,+0.0]
+  2+ genres, sitting          +0.4 [+0.2,+0.6]     +0.0 [-0.0,+0.0]  -41.5 [-43.7,-39.0]  -0.0 [-0.0,+0.0]  +0.9 [+0.4,+1.4]  -0.0 [-0.0,+0.0]  -0.0 [-0.0,+0.0]
+  2+ genres, 14 days          +0.1 [-0.1,+0.2]     +0.1 [-0.0,+0.2]  -30.1 [-32.4,-27.8]  +0.0 [-0.0,+0.0]  +0.3 [+0.1,+0.6]  +0.1 [-0.0,+0.4]  +0.0 [-0.0,+0.0]
+  same pick, Vibe             -7.8 [-8.0,-7.6]     +0.0 [-0.0,+0.0]     +2.9 [+2.8,+3.0]     0.0 [0.0,0.0]  -0.8 [-0.9,-0.8]  -0.0 [-0.0,+0.0]   0.0 [-0.0,+0.0]
+  same pick, Switch        -19.4 [-19.8,-19.0]     +0.0 [-0.0,+0.0]     +0.0 [-0.0,+0.0]     0.0 [0.0,0.0]  +0.0 [-0.0,+0.0]  +0.0 [-0.0,+0.0]   0.0 [-0.0,+0.0]
+  same pick, Hear             -8.5 [-8.7,-8.4]     +0.0 [-0.0,+0.0]     -0.0 [-0.0,+0.0]     0.0 [0.0,0.0]  +0.0 [+0.0,+0.0]  +0.0 [-0.0,+0.0]   0.0 [-0.0,+0.0]
+
+  4c. Other arms, minus the app
+  A: history 1, step aside 0.01, sequel in first genre
+  B: history 0.35, step aside by role 0.02/0.02/0.01
+  C: history 1, step aside by role 0.02/0.02/0.01
+  D: history 0.35, sequel bonus once a week
+  E: history 1, step aside 0.01, sequel bonus once a week
+  measure                                    A                    B                    C                    D                    E
+  hits                        +0.7 [-0.1,+1.4]     -0.3 [-0.8,+0.2]     +0.2 [-0.5,+0.9]     +0.1 [-0.3,+0.4]     +0.7 [-0.1,+1.5]
+  hits, Your Vibe             +1.0 [+0.5,+1.6]     +0.1 [-0.2,+0.3]     +0.7 [+0.3,+1.1]     +0.2 [-0.2,+0.6]     +1.2 [+0.6,+1.7]
+  hits, Switch It Up          +1.0 [+0.7,+1.4]     +0.1 [-0.1,+0.4]     +0.8 [+0.5,+1.2]        0.0 [0.0,0.0]     +1.0 [+0.7,+1.4]
+  hits, Hear Me Out           -1.3 [-2.0,-0.8]     -0.6 [-1.1,-0.3]     -1.3 [-1.9,-0.7]     -0.0 [-0.1,+0.1]     -1.3 [-1.9,-0.8]
+  disliked                    +0.3 [-0.3,+0.9]     +0.0 [-0.4,+0.5]     +0.2 [-0.4,+0.8]     +0.1 [-0.1,+0.3]     +0.4 [-0.2,+1.0]
+  proof, thousandths       +13.1 [+11.8,+14.2]        0.0 [0.0,0.0]  +13.7 [+12.5,+14.8]        0.0 [0.0,0.0]  +13.7 [+12.5,+14.8]
+  proof, Hear Me Out          +4.0 [+3.1,+5.1]        0.0 [0.0,0.0]     +4.0 [+3.1,+5.1]        0.0 [0.0,0.0]     +4.0 [+3.1,+5.1]
+  own films                   -2.7 [-2.9,-2.6]        0.0 [0.0,0.0]     -3.1 [-3.3,-2.9]        0.0 [0.0,0.0]     -3.1 [-3.3,-2.9]
+  films in 14 days            +3.8 [+3.7,+4.0]     +7.2 [+7.1,+7.3]     +5.8 [+5.7,+5.9]     +0.5 [+0.4,+0.5]     +4.0 [+3.9,+4.2]
+  repeat, same answers     -15.3 [-15.6,-15.1]  -22.6 [-23.0,-22.3]  -22.1 [-22.5,-21.8]     -0.5 [-0.5,-0.4]  -15.9 [-16.2,-15.6]
+  repeat, fresh answers      -9.9 [-10.2,-9.6]  -18.5 [-18.7,-18.2]  -14.9 [-15.2,-14.6]     -1.2 [-1.4,-1.1]  -10.4 [-10.7,-10.1]
+  next film share of Vibe     -6.5 [-7.2,-5.7]      +0.0 [0.0,+0.0]      +0.0 [0.0,+0.0]  -12.6 [-13.6,-11.7]  -12.6 [-13.6,-11.7]
+  2+ genres, sitting       -41.1 [-43.2,-38.6]        0.0 [0.0,0.0]      -0.1 [-0.2,0.0]        0.0 [0.0,0.0]      -0.1 [-0.2,0.0]
+  2+ genres, 14 days       -30.0 [-32.3,-27.6]        0.0 [0.0,0.0]      -0.1 [-0.2,0.0]  -15.2 [-17.2,-13.2]  -15.2 [-17.1,-13.1]
+  same pick, Vibe             -4.9 [-5.1,-4.7]        0.0 [0.0,0.0]     -7.4 [-7.6,-7.2]        0.0 [0.0,0.0]     -7.4 [-7.6,-7.2]
+  same pick, Switch        -19.4 [-19.8,-19.0]        0.0 [0.0,0.0]  -19.4 [-19.8,-19.0]        0.0 [0.0,0.0]  -19.4 [-19.8,-19.0]
+  same pick, Hear             -8.5 [-8.7,-8.4]        0.0 [0.0,0.0]     -8.5 [-8.7,-8.4]        0.0 [0.0,0.0]     -8.5 [-8.7,-8.4]
+  count                  app    A    B    C    D    E
+  films, all             352  352  352  352  352  352
+  films in 14 days, all  295  313  308  318  298  313
+  measure                     app      A      B      C      D      E
+  hits                      18.0%  18.6%  17.6%  18.2%  18.0%  18.7%
+  hits, Your Vibe            9.7%  10.7%   9.8%  10.4%   9.9%  10.9%
+  hits, Switch It Up         5.6%   6.6%   5.7%   6.4%   5.6%   6.6%
+  hits, Hear Me Out          4.9%   3.6%   4.3%   3.6%   4.9%   3.6%
+  disliked                   5.0%   5.3%   5.0%   5.2%   5.1%   5.4%
+  proof, thousandths        0.666  0.679  0.666  0.680  0.666  0.680
+  proof, Hear Me Out        0.616  0.620  0.616  0.620  0.616  0.620
+  own films                  43.7   41.0   43.7   40.6   43.7   40.6
+  films in 14 days           24.2   28.0   31.4   30.0   24.6   28.2
+  repeat, same answers     100.0%  84.7%  77.4%  77.9%  99.5%  84.1%
+  repeat, fresh answers     45.8%  35.9%  27.3%  30.8%  44.5%  35.4%
+  next film share of Vibe   15.6%   9.1%  15.6%  15.6%   3.0%   3.0%
+  2+ genres, sitting        43.0%   1.9%  43.0%  42.9%  43.0%  42.9%
+  2+ genres, 14 days        30.7%   0.7%  30.7%  30.7%  15.5%  15.6%
+  same pick, Vibe           34.7%  29.8%  34.7%  27.3%  34.7%  27.3%
+  same pick, Switch         42.9%  23.5%  42.9%  23.5%  42.9%  23.5%
+  same pick, Hear           23.6%  15.0%  23.6%  15.0%  23.6%  15.0%
+
+  4d. Per-role margins minus 0.01 everywhere (history 0.35, then tuned)
+  measure                      history 0.35         history 1
+  hits                     +0.1 [-0.1,+0.3]  -0.3 [-0.6,-0.0]
+  hits, Your Vibe          +0.1 [-0.1,+0.2]  -0.2 [-0.4,+0.0]
+  hits, Switch It Up       +0.1 [-0.0,+0.3]  -0.2 [-0.4,-0.0]
+  hits, Hear Me Out        -0.0 [-0.1,+0.0]  -0.0 [-0.0,+0.0]
+  disliked                 -0.1 [-0.4,+0.1]  -0.1 [-0.3,+0.2]
+  proof, thousandths          0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  proof, Hear Me Out          0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  own films                   0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  films in 14 days         +2.0 [+1.9,+2.0]  +2.2 [+2.2,+2.3]
+  repeat, same answers     -6.8 [-7.0,-6.7]  -6.9 [-7.1,-6.7]
+  repeat, fresh answers    -5.0 [-5.2,-4.9]  -5.8 [-5.9,-5.6]
+  next film share of Vibe   +0.0 [0.0,+0.0]     0.0 [0.0,0.0]
+  2+ genres, sitting          0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  2+ genres, 14 days          0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  same pick, Vibe             0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  same pick, Switch           0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  same pick, Hear             0.0 [0.0,0.0]     0.0 [0.0,0.0]
+
+5. VERDICTS by the rules at the top of the script
+  history 1: hits +0.9 [+0.2,+1.6], disliked +0.2 [-0.3,+0.7], own films -3.1 [-3.3,-2.9]: CONFIRMED
+  step aside: repeats, fresh -13.4 [-13.6,-13.2], hits -0.3 [-0.6,-0.0]: CONFIRMED
+  sequel in first-listed genre: 43.0% to 1.1%, hits +0.1 [-0.2,+0.3], disliked +0.0 [-0.1,+0.2], proof -0.7 [-1.2,-0.2]: CONFIRMED
+  sequel bonus once a week: 30.7% to 15.5%, hits +0.1 [-0.3,+0.4], disliked +0.1 [-0.1,+0.3], proof 0.0 [0.0,0.0]: not confirmed
+  per-role margins, history 0.35 against 0.01 everywhere: repeats, fresh -5.0 [-5.2,-4.9], hits +0.1 [-0.1,+0.3]: CONFIRMED
+  per-role margins, history 1 against 0.01 everywhere: repeats, fresh -5.8 [-5.9,-5.6], hits -0.3 [-0.6,-0.0]: not confirmed
+
+====================================================================================================
+6. WHICH GENRE GETS THE SEQUEL BONUS, tuning people only. Added after the new people were looked at: exploratory.
+  minus the app                   hits          disliked             proof         own films  next film share of Vibe  2+ genres, sitting
+  first-listed genre  +0.0 [-0.2,+0.3]  +0.1 [-0.0,+0.2]  -0.3 [-0.7,-0.1]  +0.4 [+0.4,+0.5]           18.9% to 11.3%       49.5% to 1.8%
+  most telling genre  -0.0 [-0.3,+0.2]  +0.1 [+0.0,+0.3]  -0.3 [-0.7,-0.1]  +0.3 [+0.3,+0.4]            18.9% to 9.3%       49.5% to 1.8%
+
+====================================================================================================
+7. TV, the proposed code, and genre order (the tv command)
+TV: web/tv-engine.js run with web/engine.js as it is and with the proposed change (history 1): 1488 calls over 10 genres and no genre, every group, every time limit, both endings, 1-3 people; 4463 picks; 0 calls differ.
+Films: the proposed code against the tested patch, 1512 calls with a growing 'recent' set: 0 differ. Against the app as it is, 1320 differ.
+
+Genre order. Long list, films that can be suggested, without the sample's: 1951; genres in the fixed list order: 1951.
+Later films of a series that can be suggested: 40; with more than one genre 31. First-listed genre: Horror 5, Thriller 7, Drama 12, Comedy 5, Sci-fi 5, Action 2, Crime 1, Romance 1, Animation 1, Fantasy 1.
+The 20 best known (title, year: genres as listed; * = hand-written sample order):
+  * Dune: Part Two, 2024: Sci-fi, Action
+  * Glass Onion, 2022: Comedy, Crime
+  * John Wick: Chapter 2, 2017: Action
+  * Spider-Man: Across the Spider-Verse, 2023: Animation, Action
+  * The Godfather Part II, 1974: Crime, Drama
+  * The Lord of the Rings: The Two Towers, 2002: Fantasy, Action
+  * The Matrix Reloaded, 2003: Sci-fi, Action
+    Terminator 2: Judgment Day, 1991: Thriller, Sci-fi, Action
+    Inside Out 2, 2024: Drama, Comedy, Animation
+    Once Upon a Time in America, 1984: Thriller, Drama, Crime
+    Toy Story 3, 2010: Drama, Comedy, Animation
+    Indiana Jones and the Last Crusade, 1989: Comedy, Action
+    Indiana Jones and the Temple of Doom, 1984: Action
+    Star Wars: Episode V – The Empire Strikes Back, 1980: Sci-fi, Action, Fantasy
+    Star Wars: Episode VI – Return of the Jedi, 1983: Sci-fi, Action, Fantasy
+    Toy Story 2, 1999: Comedy, Animation, Fantasy
+    Babel, 2006: Drama
+    Mission: Impossible – Ghost Protocol, 2011: Thriller, Action
+    Star Wars: Episode III – Revenge of the Sith, 2005: Sci-fi, Action, Fantasy
+    The Bourne Supremacy, 2004: Thriller, Action
+
+Quality of suggestible films: 81 different values; measured films are whole percents.
+  Horror    films within 0.01 / 0.04 below the top-tenth mark (0.930): 3 / 8 of 135
+  Thriller  films within 0.01 / 0.04 below the top-tenth mark (1.000): 39 / 49 of 303
+  Drama     films within 0.01 / 0.04 below the top-tenth mark (0.940): 36 / 113 of 1576
+  Comedy    films within 0.01 / 0.04 below the top-tenth mark (0.950): 17 / 40 of 577
+  Sci-fi    films within 0.01 / 0.04 below the top-tenth mark (1.000): 15 / 17 of 104
+  Action    films within 0.01 / 0.04 below the top-tenth mark (1.000): 27 / 33 of 196
+  Crime     films within 0.01 / 0.04 below the top-tenth mark (1.000): 43 / 55 of 335
+  Romance   films within 0.01 / 0.04 below the top-tenth mark (0.920): 11 / 35 of 461
+  Animation films within 0.01 / 0.04 below the top-tenth mark (1.000): 12 / 15 of 80
+  Fantasy   films within 0.01 / 0.04 below the top-tenth mark (0.980): 4 / 7 of 110
+

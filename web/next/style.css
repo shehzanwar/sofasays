@@ -1,0 +1,456 @@
+/* Libre Franklin is one variable file per subset, so a single rule covers 500 to 700. */
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/libre-franklin-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/libre-franklin-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Gabarito is the app's voice. */
+@font-face { font-family: "Gabarito"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("fonts/gabarito-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Gabarito"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("fonts/gabarito-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Red Velvet. --white is a warm cream and --sub a dusty rose. */
+:root {
+  color-scheme: dark;
+  --ground: #231116; --raised: #48252f; --lift: #5a313c; --white: #fff6ea; --quiet: #d9b9ba; --sub: #d9a5aa;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { color: var(--white); font: 500 16px/1.4 "Libre Franklin", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--white); color: var(--ground); }
+button, input, .btn { font: inherit; color: inherit; }
+button, .btn { border: 0; background: none; border-radius: 8px; cursor: pointer; font-weight: 600; min-height: 44px; touch-action: manipulation; transition: transform .16s ease-out; }
+/* A button gives under the thumb. A whole group or row gives less, and the poster that pauses doesn't move. */
+button:active, .btn:active { transform: scale(.96); }
+.band:active, .row:active, .entry:active { transform: scale(.985); }
+.pause:active, .slide:active { transform: none; }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: 0; }
+.hide { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The app talking: a question, a reason or a message. Nothing else is this colour. */
+.sub, .status, .none { color: var(--sub); font-family: "Gabarito", "Libre Franklin", system-ui, sans-serif; font-weight: 600; text-align: center; text-wrap: balance; }
+.sub { font-size: 24px; line-height: 1.22; }
+h1.sub { font-size: 27px; }
+
+/* ---------- Posters: the cover is always underneath, every image stacks over it ---------- */
+.poster { display: block; position: relative; overflow: hidden; container-type: size; background: var(--ground); }
+/* Between other posters, plain ground would look like a hole. */
+.three .poster, .row .poster, .slide .poster, .entry .poster, .poster.blank { background: var(--raised); }
+.cover, .poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover { display: grid; place-content: center; padding: 8cqw 4px; text-align: center; color: var(--white); font-size: clamp(16px, 11cqw, 36px); font-weight: 700; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+.cover[data-c="0"] { background: #7a2a1c; }
+.cover[data-c="1"] { background: #5c3a0e; }
+.cover[data-c="2"] { background: #3d431b; }
+.cover[data-c="3"] { background: #4f2455; }
+.cover[data-c="4"] { background: #7c1d45; }
+/* While an image loads the poster is plain. The title comes up if that takes a second, and at once if the image fails. */
+.poster:has(img) .cover { animation: late 0s 1s backwards; }
+@keyframes late { from { visibility: hidden; } }
+/* Posters come in many shapes: cut from the bottom, so faces and titles survive. */
+.poster img { object-fit: cover; object-position: top; }
+.poster img { transition: opacity .2s ease-out; }
+.poster img:not(.ready) { opacity: 0; }
+.poster img.instant, [data-held] img { transition: none; }
+
+/* The old part of a screen, fading out over what replaced it. */
+.ghost { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ghost > * { position: absolute !important; grid-area: auto !important; margin: 0 !important; min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; }
+/* Old words keep a backing, so they never read across the new ones under them. */
+.ghost > .info, .ghost > .item { background: var(--ground); }
+/* New words and buttons sit above that backing, so it can never cover half a line of them. */
+.detail .info, .detail .acts { position: relative; z-index: 2; }
+
+/* ---------- Screens ---------- */
+.screen { position: relative; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; }
+.back { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: var(--ground); }
+.links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; padding: 4px 12px calc(8px + var(--safe-bottom)); flex: none; }
+.quiet { color: var(--quiet); padding: 0 12px; font-size: 15px; font-weight: 500; }
+
+/* Genre and niche: everything on one left edge, 20px in. The heading comes first in the HTML and is placed under the poster. */
+.top { order: 0; flex: none; display: flex; align-items: center; gap: 18px; height: calc(56px + var(--safe-top)); padding: var(--safe-top) 20px 0; white-space: nowrap; }
+.name { margin-right: auto; font: 700 22px/1 "Gabarito", "Libre Franklin", system-ui, sans-serif; }
+/* The sofa, small, in the top corner: back to the first screen. */
+.home { flex: none; display: grid; place-items: center; width: 44px; height: 44px; }
+.home .sofa { position: static; width: 34px; transform: none; }
+.time, .like { position: relative; }
+.time .home, .like .home { position: absolute; z-index: 1; top: calc(6px + var(--safe-top)); right: 12px; }
+.switcher { display: flex; gap: 16px; }
+.seg { min-width: 44px; color: var(--quiet); }
+.seg[aria-pressed="true"] { color: var(--white); font-weight: 700; }
+.who { display: flex; align-items: center; justify-content: center; gap: 2px; min-width: 44px; margin-right: -10px; color: var(--quiet); }
+.who b { color: var(--white); }
+.genre .hero { order: 1; flex: 1 1 0; min-height: 96px; position: relative; container: hero / size; margin: 0 20px 26px; }
+.hero .poster { position: absolute; inset: 0; }
+.hero .poster img { object-position: 50% 22%; }
+/* A sofa seen from behind, over the lower edge. It never takes a tap. */
+.sofa { position: absolute; z-index: 2; bottom: -26px; left: 50%; width: min(52cqw, 230px, 120cqh); transform: translateX(-50%); overflow: visible; pointer-events: none; }
+/* The whole poster pauses the slideshow, and says so while it is paused. */
+.pause { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: flex; align-items: flex-start; justify-content: flex-end; padding: 10px; border-radius: 0; background: none; }
+.pause span { padding: 6px 12px; border-radius: 8px; background: var(--ground); color: var(--quiet); font-size: 16px; font-weight: 500; }
+.pause[aria-pressed="false"] span { display: none; }
+.pause:focus-visible { outline-offset: -4px; }
+.genre h1.sub { order: 2; flex: none; padding: 0 20px 14px; font-size: 32px; line-height: 1.08; letter-spacing: -.01em; text-align: left; }
+.chips { order: 3; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px; flex: none; }
+.chip { height: 44px; padding: 0 15px; background: var(--raised); font-size: 17px; }
+.chip[aria-pressed="true"] { background: var(--white); color: var(--ground); }
+.end { order: 4; flex: none; display: flex; align-items: center; gap: 6px; padding: 14px 20px calc(16px + var(--safe-bottom)); }
+.end .ticket { flex: none; height: 52px; font-weight: 700; font-size: 17px; }
+.end .links { flex: 1; justify-content: flex-start; column-gap: 0; padding: 0; }
+.end .quiet { padding: 0 8px; white-space: nowrap; }
+/* The ticket: a body and a stub, each with a notch in its outer end, and a dotted line between. */
+.chip.ticket, .chip.ticket[aria-pressed="true"] { --face: var(--white); display: flex; padding: 0; border-radius: 8px; background: none; color: var(--ground); }
+.ticket span, .ticket i { height: 100%; }
+.ticket span { display: grid; place-items: center; padding: 0 14px 0 22px; border-radius: 8px 0 0 8px; background: var(--face); -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000); mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000); }
+.ticket i { width: 25px; border-radius: 0 8px 8px 0; background: linear-gradient(var(--ground) 55%, #0000 0) 0 3px / 2px 7px repeat-y, var(--face); -webkit-mask: radial-gradient(circle 7px at 100% 50%, #0000 97%, #000); mask: radial-gradient(circle 7px at 100% 50%, #0000 97%, #000); transform-origin: 0 100%; transition: transform .2s ease-out; }
+/* Torn while it's held or chosen. */
+.ticket:active i, .ticket[aria-pressed="true"] i { transform: translateX(5px) rotate(7deg); }
+/* Its own focus ring, so the torn stub never covers it: the ring makes room on that side. */
+.chip.ticket:focus-visible { position: relative; outline: 0; }
+.ticket:focus-visible::after { content: ""; position: absolute; inset: -4px; border: 2px solid var(--white); border-radius: 12px; pointer-events: none; }
+.ticket:focus-visible:active::after, .ticket[aria-pressed="true"]:focus-visible::after { inset: -6px -14px -6px -4px; }
+/* Niche: the genre screen with the back button in the top row and no links, so the poster gets the room. */
+.niche .top { gap: 4px; padding-left: 8px; }
+.niche .chips { padding-bottom: calc(22px + var(--safe-bottom)); }
+
+/* Time */
+.time { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: calc(56px + var(--safe-top)) minmax(0, 1fr) auto; }
+.time h1 { grid-area: 1 / 2; align-self: center; margin-top: var(--safe-top); padding: 0 54px 0 0; font-size: min(26px, 6.3vw); line-height: 1.08; text-align: left; }
+.time .back { grid-area: 1 / 1; justify-self: end; align-self: center; margin: var(--safe-top) 0 0; }
+.time .row .words { padding-right: 0; }
+.rows { position: relative; grid-area: 2 / 1 / 3 / -1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px 20px 8px; }
+.row { flex: 1 1 0; min-height: 64px; max-height: 174px; display: flex; align-items: center; gap: 16px; width: 100%; border-radius: 0; text-align: left; }
+.row .poster { height: 100%; aspect-ratio: 2 / 3; flex: none; }
+.row .words { display: flex; flex-direction: column; gap: 2px; padding-right: 16px; }
+.row b { font-size: 18px; font-weight: 600; }
+.row .words span { color: var(--quiet); font-weight: 500; }
+.row[aria-pressed="true"] { background: var(--raised); }
+.row:focus-visible { outline-offset: -2px; }
+.ending { grid-area: 3 / 1 / 4 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 4px 20px calc(16px + var(--safe-bottom)); font-size: 17px; font-weight: 600; cursor: pointer; }
+.ending input, .check input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 52px; height: 32px; border-radius: 16px; background: var(--raised); cursor: pointer; }
+.ending input::after, .check input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--white); transition: transform .15s ease-out; }
+.ending input:checked, .check input:checked { background: var(--white); }
+.ending input:checked::after, .check input:checked::after { transform: translateX(20px); background: var(--ground); }
+
+/* Which feels closest? The question leads, on one line with the back button. The heading comes first in the HTML and is placed second. */
+.like { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: calc(56px + var(--safe-top)) minmax(0, 1fr) auto; }
+.like h1.sub { grid-area: 1 / 2; align-self: center; margin-top: var(--safe-top); padding: 0 60px 0 0; font-size: 28px; line-height: 1.08; text-align: left; }
+.like .back { grid-area: 1 / 1; justify-self: end; align-self: center; margin: var(--safe-top) 0 0; }
+.bands { position: relative; grid-area: 2 / 1 / 3 / -1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+/* Each group is one button: one large poster, two small ones beside it, and its words. The middle one is mirrored.
+   --h is the posters' height: as tall as the group allows, leaving the words their column. */
+.band { --words: 106px; --wide: 60vw; flex: 1 1 0; min-height: 0; max-height: 300px; container-type: size; display: flex; align-items: center; gap: 12px; width: 100%; padding: 0 20px; border-radius: 0; text-align: left; }
+/* A long word may run 10px into the outer margin, so the posters keep what they can. Only its own group does. */
+.long .band { --words: 116px; }
+.longest .band { --words: 136px; }
+.band[data-long]:not(.flip) .words { margin-right: -10px; }
+.band.flip[data-long] .words { margin-right: -10px; }
+.band.flip { flex-direction: row-reverse; }
+/* The three are --h and 3px wide: as large as the group's share of the height allows, up to 60% of the screen. */
+.three { --h: min(100cqh - 8px, var(--wide) - 3px, 100cqw - 15px - var(--words)); flex: none; display: grid; width: calc(var(--h) + 2.67px); height: var(--h); grid-template-columns: calc(var(--h) * 2 / 3) calc((var(--h) - 4px) / 3); grid-template-rows: repeat(2, calc((var(--h) - 4px) / 2)); gap: 4px; }
+.three > :first-child { grid-area: 1 / 1 / 3 / 2; }
+.flip .three { grid-template-columns: calc((var(--h) - 4px) / 3) calc(var(--h) * 2 / 3); }
+.flip .three > :first-child { grid-area: 1 / 2 / 3 / 3; }
+.band .words { flex: 1; font: 600 25px/1.08 "Gabarito", "Libre Franklin", system-ui, sans-serif; text-wrap: balance; }
+.long .band .words, .longest .band .words { font-size: 22px; }
+.band:focus-visible { outline-offset: -3px; }
+.like .links { grid-area: 3 / 1 / 4 / -1; justify-content: flex-start; padding: 6px 8px calc(10px + var(--safe-bottom)); }
+.none { margin: auto; padding: 24px; }
+@media (min-height: 760px) and (max-width: 899px) {
+  .like .links { padding-bottom: calc(18px + var(--safe-bottom)); }
+}
+/* Tall phones: one big poster, two small ones side by side and the words under those, the middle group mirrored.
+   --b is the big poster's height: three groups stack, and across they fill the width between the margins.
+   main.js makes a long pair of words smaller, and where even that doesn't fit, marks the screen .plain, which keeps the
+   layout above. */
+@media (min-height: 790px) and (max-width: 899px) {
+  .like:not(.plain) .bands { container-type: size; }
+  .like:not(.plain) .band { --b: min(100cqh / 3 - 14px, 236px, (100cqw + 40px) / 2); --s: calc(var(--b) - 66px); container-type: normal; max-height: none; display: grid; grid-template-columns: calc(var(--b) * 2 / 3) repeat(2, calc(var(--s) * 2 / 3)); grid-template-rows: var(--s) 58px; gap: 8px 4px; align-content: center; justify-content: start; }
+  .like:not(.plain) .band.flip { grid-template-columns: repeat(2, calc(var(--s) * 2 / 3)) calc(var(--b) * 2 / 3); justify-content: end; }
+  .like:not(.plain) .three { display: contents; }
+  .like:not(.plain) .three > .poster { width: 100%; height: 100%; }
+  .like:not(.plain) .three > :first-child { grid-area: 1 / 1 / 3 / 2; }
+  .like:not(.plain) .flip .three > :first-child { grid-area: 1 / 3 / 3 / 4; }
+  .like:not(.plain) .band .words { grid-area: 2 / 2 / 3 / 4; align-self: stretch; margin: 0; padding-left: 8px; font-size: 23px; }
+  .like:not(.plain) .band.flip .words { grid-area: 2 / 1 / 3 / 3; padding: 0 8px 0 0; }
+  .like:not(.plain) .band .words.small { font-size: 20px; }
+  .like:not(.plain) .whole { white-space: nowrap; }
+}
+
+/* ---------- Picks: the role, a strip of whole posters, the neighbours' names, then the chosen one ---------- */
+/* --p is the strip's height. It depends on the screen alone, so it stays put as the words under it change.
+   The chosen poster is two thirds of the width, so each neighbour shows enough to be recognised, and a reason of four
+   lines fits under it. Films and shows are the same. */
+.picks { --p: max(150px, min(480px, 66vw * 1.5, 100dvh - 446px)); }
+.head { display: flex; align-items: center; gap: 4px; flex: none; height: calc(56px + var(--safe-top)); padding: var(--safe-top) 12px 0 8px; white-space: nowrap; }
+.head .back { order: -1; }
+h1.role { font: 600 24px/1.2 "Gabarito", "Libre Franklin", system-ui, sans-serif; }
+.compare svg { flex: none; }
+.head .compare + .home { margin-left: 4px; }
+.head > .back + .home { margin-left: auto; }
+button.compare { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.reel { flex: none; height: var(--p); container-type: size; }
+/* --w is a poster's width: as tall as the strip, leaving a slice of each neighbour. The sides' padding centres the ends. */
+.strip { --w: min(66.667cqh, 100cqw - 80px); position: relative; display: flex; align-items: center; gap: 12px; height: 100%; padding-inline: calc((100cqw - var(--w)) / 2); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.strip::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.5); border-radius: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.slide > .poster { position: absolute; inset: 0; }
+.names { display: flex; justify-content: space-between; gap: 12px; flex: none; padding: 0 20px; }
+.beside { color: var(--quiet); font-size: 15px; white-space: nowrap; }
+.beside[data-step="1"] { margin-left: auto; }
+.side { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.detail { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.scroll { flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-color: var(--raised) transparent; scrollbar-width: thin; }
+/* The 8px under the words is the room they rise through, so the pick never turns scrollable for a moment. */
+.info { margin-bottom: 8px; padding: 2px 20px 0; }
+.info h2 { font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; }
+.info.long h2 { font-size: 29px; }
+.info .meta { color: var(--white); padding-top: 6px; font-size: 15px; }
+.stop, .over { color: var(--quiet); padding-top: 3px; font-size: 15px; line-height: 1.35; }
+/* IMDb's and the critics' scores: a symbol and a cream number, each a link a thumb can hit. A link's sides are room for
+   the hover, so the row starts that much further out. */
+.rates { display: flex; column-gap: 4px; margin-left: -8px; }
+.rates > * { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 8px; color: var(--white); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
+.rates a:focus-visible { outline-offset: -2px; }
+.rates svg { flex: none; }
+.rates.off { visibility: hidden; }
+/* The slot is as tall as the taller of the two, whichever is seen. */
+.say { display: grid; align-items: start; padding-top: 10px; }
+.say > * { grid-area: 1 / 1; }
+.say > .off, .reason.off { visibility: hidden; }
+/* A reason can be two sentences, so it is set to be read. */
+.say .sub { font-size: 20px; font-weight: 500; line-height: 1.3; text-align: left; text-wrap: pretty; }
+.ask > div, div.ask { display: flex; align-items: center; column-gap: 8px; }
+.info .ask { flex-direction: column; align-items: flex-start; }
+.ask .quiet { padding: 0 12px 0 0; }
+.tonight { color: var(--quiet); font-size: 15px; }
+.acts { flex: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 4px 20px calc(16px + var(--safe-bottom)); }
+.acts .btn.main { flex: 1; min-height: 52px; border-radius: 10px; font-size: 17px; font-weight: 700; }
+/* "Seen it" and "Swap" are plain words beside the wide button. */
+.acts:not(.asking, .stack) .btn:not(.main) { min-width: 44px; padding: 4px 6px; background: none; }
+.btn { display: grid; place-items: center; min-height: 50px; padding: 4px 16px; border-radius: 8px; background: var(--raised); text-align: center; text-decoration: none; }
+.btn.main, .btn[aria-pressed="true"] { background: var(--white); color: var(--ground); }
+/* The three answers take the three buttons' place, at the same height. */
+.acts.asking { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.asking .btn { min-height: 52px; padding: 4px 6px; }
+/* An empty place: its message, then the ways on, the first one across the whole width. */
+.acts.stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; white-space: normal; }
+.acts.stack .btn.main { grid-column: 1 / -1; }
+.acts.stack .btn:not(.main):last-child:nth-child(even) { grid-column: 1 / -1; }
+.gone { padding: 12px 20px; }
+.gone .sub { font-size: 21px; text-align: left; }
+
+/* ---------- Compare: the picks in one list ---------- */
+/* --e is a poster's height: the three share what the screen has to spare. A longer list scrolls. */
+.ranked { --e: clamp(102px, (100dvh - 246px) / 3, 180px); position: relative; flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 0 20px calc(12px + var(--safe-bottom)); scrollbar-color: var(--raised) transparent; scrollbar-width: thin; }
+.item:not(:first-child) { border-top: 1px solid var(--lift); }
+.entry { display: flex; align-items: center; gap: 16px; width: 100%; padding: 12px 0; border-radius: 0; text-align: left; font-weight: 500; }
+.entry .poster { flex: none; width: calc(var(--e) * 2 / 3); height: var(--e); }
+.entry .cover { padding: 4px; font-size: 12px; }
+.entry .words { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.entry b { font: 600 16px/1.2 "Gabarito", "Libre Franklin", system-ui, sans-serif; color: var(--quiet); }
+.on .entry b { color: var(--white); }
+/* The scores and buttons belong to the pick above them, so they sit close to it and the line under them keeps away. */
+.on .entry { padding-bottom: 2px; }
+.entry strong { padding-top: 2px; font-size: 24px; font-weight: 700; line-height: 1.12; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.entry .meta, .entry .stop, .entry .over { padding-top: 3px; font-size: 14px; line-height: 1.3; }
+.entry .meta { color: var(--white); }
+.entry .why { display: grid; padding-top: 6px; color: var(--sub); font: 500 17px/1.3 "Gabarito", "Libre Franklin", system-ui, sans-serif; text-wrap: pretty; }
+.why > * { grid-area: 1 / 1; }
+.why > .off { visibility: hidden; }
+.sel { padding-bottom: 14px; }
+.sel .say { padding: 0; }
+.sel .told { min-height: 44px; }
+.sel .told.off { visibility: hidden; }
+.sel .acts { padding: 0; }
+
+
+@media (hover: hover) {
+  .chip:not(.ticket):hover, .btn:hover { background: var(--lift); }
+  .chip:not(.ticket)[aria-pressed="true"]:hover, .btn.main:hover, .btn[aria-pressed="true"]:hover { background: #f2e4d3; }
+  .ticket:hover { --face: #f2e4d3; }
+  .quiet:hover, .beside:hover { color: var(--white); }
+  .rates a:hover { background: var(--raised); }
+  button.compare:hover, .entry:hover strong { text-decoration: underline; text-underline-offset: 5px; }
+  .acts:not(.asking, .stack) .btn:not(.main):hover { background: var(--raised); }
+  .band:hover .words { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .row:hover { background: var(--raised); }
+}
+
+/* ---------- Sheets ---------- */
+dialog { position: fixed; inset: 0; width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border: 0; border-radius: 8px 8px 0 0; background: var(--raised); color: var(--white); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(35 17 22 / .76); }
+dialog[open] { animation: up .25s ease-out; }
+.sheet { display: flex; flex-direction: column; gap: 14px; padding: 24px 20px calc(20px + var(--safe-bottom)); }
+.sheet h2 { font-size: 18px; font-weight: 700; }
+.sheet .status, .sheet .none { text-align: left; }
+.sheet .code .status { text-align: center; }
+.sheet .btn { background: var(--ground); }
+.sheet .btn.main, .sheet .btn[aria-pressed="true"] { background: var(--white); color: var(--ground); }
+.sheet .done { margin-top: 6px; }
+.sheet a { color: var(--white); text-underline-offset: 3px; }
+/* The score symbols, in a line of the About sheet. */
+.sheet .sym { vertical-align: -4px; }
+.choices { display: grid; gap: 8px; }
+.whose, .pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.sheet input[type="file"] { width: 100%; min-height: 44px; color: var(--quiet); cursor: pointer; }
+.sheet input[type="file"]::file-selector-button { min-height: 44px; margin-right: 12px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--ground); color: var(--white); font: 600 16px "Libre Franklin", system-ui, sans-serif; cursor: pointer; }
+.status:empty { display: none; }
+.check { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.sheet .check input:not(:checked) { background: var(--ground); }
+.shelf:empty { display: none; }
+.sheet h3 { font-size: 16px; font-weight: 700; }
+.small { color: var(--quiet); }
+.sheet input[type="text"] { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--ground); }
+.pasting { display: flex; gap: 8px; margin-top: -6px; }
+.pasting input { flex: 1; }
+.home:empty { display: none; }
+.home { display: grid; }
+
+/* Your films: the list takes what room is left and scrolls inside the sheet. */
+dialog[data-name="films"] .sheet { max-height: 92dvh; gap: 10px; }
+.list { flex: 0 1 auto; min-height: 138px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.list h3 { padding: 8px 0 2px; color: var(--quiet); }
+.list ul { list-style: none; }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; border-bottom: 1px solid var(--ground); }
+.list li > span { overflow-wrap: anywhere; }
+.list .year { color: var(--quiet); }
+.list button { flex: none; padding-right: 4px; }
+.clear { display: grid; gap: 8px; }
+.pair .btn { padding-inline: 8px; }
+
+/* The QR code: black on white with square corners, whatever is around it. main.js sizes it in whole pixels. */
+.code { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.code canvas { display: block; flex: none; image-rendering: pixelated; }
+
+/* About: the app's name stays larger than TMDB's logo. */
+dialog[data-name="about"] .sheet { gap: 10px; }
+dialog[data-name="about"] h2 { font-size: 30px; letter-spacing: -.02em; }
+dialog[data-name="about"] .tagline { text-align: left; }
+.logo { display: grid; align-content: center; align-self: flex-start; min-height: 44px; }
+.logo img { display: block; }
+
+@media (min-width: 600px) {
+  dialog { width: 440px; margin: auto; border-radius: 8px; }
+}
+
+/* ---------- Short phones: the posters give way, the words don't ---------- */
+@media (max-height: 700px) {
+  .top { height: calc(50px + var(--safe-top)); }
+  .genre h1.sub { padding-bottom: 10px; }
+  .end { padding-top: 10px; padding-bottom: calc(10px + var(--safe-bottom)); }
+  .niche .chips { padding-bottom: calc(12px + var(--safe-bottom)); }
+  .time, .like { grid-template-rows: calc(48px + var(--safe-top)) minmax(0, 1fr) auto; }
+  .rows { gap: 6px; padding-block: 6px; }
+  .ending { min-height: 48px; padding-bottom: calc(8px + var(--safe-bottom)); }
+  .sofa { width: min(41.6cqw, 184px, 96cqh); bottom: -21px; }
+  .like .links { padding-top: 0; padding-bottom: calc(4px + var(--safe-bottom)); }
+  .picks { --p: max(150px, min(66vw * 1.5, 100dvh - 372px)); }
+  .head { height: calc(48px + var(--safe-top)); }
+  .info { padding-top: 0; }
+  .info h2 { font-size: 30px; }
+  .info.long h2 { font-size: 29px; }
+  .info .meta { padding-top: 4px; }
+  .say { padding-top: 5px; }
+  .say .sub { font-size: 18px; line-height: 1.27; }
+  .detail .acts { padding-top: 0; padding-bottom: calc(10px + var(--safe-bottom)); }
+  .entry { gap: 14px; padding: 9px 0; }
+  .entry strong { font-size: 20px; }
+  .entry .why { font-size: 15px; }
+}
+
+/* ---------- Narrower phones: smaller words ---------- */
+@media (max-width: 374px) {
+  .top { gap: 12px; }
+  .name { font-size: 20px; }
+  .switcher { gap: 8px; }
+  .genre h1.sub { font-size: 27px; }
+  .chips { gap: 6px; }
+  .chip { padding: 0 12px; font-size: 16px; }
+  .like h1.sub { font-size: 25px; }
+  .band { --words: 92px; }
+  .long .band { --words: 110px; }
+  .longest .band { --words: 131px; }
+  .band .words { font-size: 21px; }
+  .long .band .words, .longest .band .words { font-size: 21px; }
+  h1.role { font-size: 21px; }
+  button.compare { font-size: 15px; gap: 6px; }
+}
+
+/* ---------- Wide screens: poster on the left, everything else on the right ---------- */
+@media (min-width: 900px) {
+  /* The poster keeps its 2:3 on the left, under a top row that spans the screen. */
+  .genre { display: grid; grid-template-columns: min(46vw, (100dvh - 128px) * 2 / 3 + 56px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr); column-gap: 64px; justify-content: start; }
+  .top { grid-area: 1 / 1 / 2 / -1; height: 72px; padding: 0 56px; }
+  .genre .hero { grid-area: 2 / 1 / -1 / 2; margin: 0 0 56px 56px; }
+  .genre h1.sub { grid-area: 3 / 2; max-width: 9em; padding: 0 0 28px; font-size: 56px; line-height: 1.05; }
+  .chips { grid-area: 4 / 2; max-width: 640px; gap: 10px; padding: 0 56px 0 0; }
+  .chip { height: 52px; padding: 0 20px; font-size: 19px; }
+  .end { grid-area: 5 / 2; padding: 28px 0 0; }
+  .niche .top { padding-left: 44px; }
+  .niche .chips { padding-bottom: 0; }
+
+  .time { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 340px); grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); justify-content: center; column-gap: 56px; }
+  .time .back { position: absolute; z-index: 1; grid-area: auto; top: 16px; left: 16px; margin: 0; }
+  .rows { grid-area: 1 / 1 / -1 / 2; padding: 32px 0; height: 100%; }
+  .row { max-height: 186px; }
+  .time h1.sub { grid-area: 2 / 2; margin: 0; padding: 0 0 24px; font-size: 27px; }
+  .ending { grid-area: 3 / 2; padding: 4px 0; }
+
+  /* The three groups side by side, their words underneath. */
+  .like { grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .like h1.sub { padding-block: 24px 12px; font-size: 48px; }
+  .like .back { margin: 24px 0 12px; }
+  .bands { flex-direction: row; justify-content: center; align-items: stretch; gap: 32px; padding: 0 56px; }
+  .band, .band.flip { --words: 0px; flex: 1 1 0; max-width: 460px; max-height: none; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0; }
+  .three { --h: min(100cqh - 90px, 100cqw - 3px); }
+  /* Room for two lines in each, so the three sets of posters stand level. */
+  .band.band .words { flex: none; min-height: 2.16em; font-size: 30px; }
+  .like .links { padding: 0 44px 28px; }
+
+  /* The strip on the left, the chosen pick's words centred beside it, and one Compare button top right. */
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 37vw, 480px); grid-template-rows: 72px var(--p) 56px minmax(0, 1fr); column-gap: 56px; --p: min(690px, 100dvh - 170px); }
+  .head { height: 72px; padding: 0 48px; }
+  .picks .head { grid-area: 1 / 1 / 2 / -1; }
+  h1.role { font-size: 26px; }
+  .reel { grid-area: 2 / 1; }
+  .names { grid-area: 3 / 1; align-items: center; padding: 0 48px; }
+  .side { grid-area: 2 / 2; justify-content: center; margin-right: 48px; }
+  .detail { flex: 0 1 auto; }
+  .detail .scroll { flex: 0 1 auto; }
+  .detail .info { padding: 0; }
+  .info h2, .info.long h2 { font-size: 56px; }
+  .info.long h2 { font-size: 42px; }
+  .info .meta { font-size: 17px; }
+  .stop, .over { font-size: 16px; }
+  .say { padding-top: 16px; }
+  .say .sub { font-size: 24px; }
+  .detail .acts { padding: 20px 0 0; }
+  .detail .gone { padding: 0; }
+  /* Compare: the picks side by side, each a large poster with its words under it. Two picks, or three, sit centred. */
+  .compare .head { padding-left: calc(var(--side) - 10px); }
+  .compare { --side: clamp(32px, 4vw, 56px); --gap: clamp(24px, 3vw, 40px); }
+  .ranked { display: grid; grid-auto-flow: column; grid-auto-columns: min(416px, (100% - 2 * var(--gap)) / 3); justify-content: center; align-content: start; align-items: start; column-gap: var(--gap); padding: 0 var(--side) 32px; }
+  .item:not(:first-child) { border-top: 0; }
+  .entry { flex-direction: column; align-items: flex-start; gap: 14px; }
+  /* As tall as leaves room for the words and buttons under it, and never wider than its column. */
+  .entry .poster { --e: clamp(150px, 100dvh - 400px, 540px); width: min(var(--e) * 2 / 3, 100%); height: auto; aspect-ratio: 2 / 3; }
+  /* A narrow column puts "Seen it" and "Swap" together under the wide button, and closes up the three answers. */
+  .sel .acts:not(.asking, .stack) { flex-wrap: wrap; }
+  .item { container-type: inline-size; }
+  @container (max-width: 330px) { .sel .acts:not(.asking, .stack) .btn.main { flex-basis: 100%; } .entry .poster { --e: clamp(150px, 100dvh - 450px, 540px); } }
+  .sel .acts.asking { gap: 4px; }
+  .sel .asking .btn { padding-inline: 2px; font-size: 15px; }
+  .entry strong { font-size: 30px; }
+  .entry .why { font-size: 20px; }
+}
+
+/* ---------- Motion: only after a touch ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; animation-timing-function: ease-out; }
+.enter .rise { animation: rise .25s ease-out; }
+@keyframes rise { from { transform: translateY(8px); } }
+@keyframes up { from { transform: translateY(32px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  /* A cover's one-second wait is not motion, so it stays. */
+  *:not(.cover), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* A press still shows, without moving. */
+  button:active, .btn:active { transform: none; opacity: .8; }
+}

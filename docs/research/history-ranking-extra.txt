@@ -1,0 +1,16 @@
+Printed by pipeline/experiments/history_rank.js extra. Tuning people only, added after the main run. Minus the app, [95% range over people].
+The app starts from a films-only average, which is what separate averages would give. "Average raised 0.3" imitates a file with shows in it.
+The same measures as history-ranking-results.txt. repeat and next film are plain values, not differences.
+
+setting                                                   hits          disliked  films         own films  repeat, same  repeat, fresh  next film  2+ genres
+the app (films-only average)                                 -                 -    378                 -        100.0%          48.3%      18.9%      49.5%
+loved: average raised 0.3                     +0.1 [-0.1,+0.2]  -0.1 [-0.1,+0.0]    378   -0.0 [-0.1,0.0]        100.0%          48.3%      17.4%      46.0%
+sequel bonus 0.2                              +0.5 [+0.3,+0.7]  +0.0 [-0.1,+0.2]    368  +0.1 [+0.0,+0.2]        100.0%          48.1%       9.9%      29.8%
+average raised 0.3, sequel bonus 0.2          +0.5 [+0.3,+0.7]  -0.0 [-0.2,+0.2]    368  +0.1 [-0.0,+0.1]        100.0%          48.1%       9.0%      26.8%
+bonus 0.6, first-listed genre only            +0.0 [-0.2,+0.3]  +0.1 [-0.0,+0.2]    381  +0.4 [+0.4,+0.5]        100.0%          47.4%      11.3%       1.8%
+history weight 1.0                            +1.0 [+0.5,+1.5]  +0.1 [-0.3,+0.6]    396  -3.4 [-3.7,-3.2]        100.0%          52.5%      18.9%      49.3%
+shown in 7 days steps aside, 0.01             -0.2 [-0.6,+0.3]  +0.0 [-0.4,+0.4]    378     0.0 [0.0,0.0]         88.3%          36.9%       NaN%      49.5%
+history 1.0, sequel in one genre              +1.1 [+0.5,+1.6]  +0.3 [-0.2,+0.7]    399  -3.1 [-3.4,-2.8]        100.0%          51.9%      11.3%       2.3%
+history 1.0, step aside                       +1.0 [-0.1,+2.0]  -0.4 [-1.3,+0.4]    396  -3.4 [-3.7,-3.2]         89.0%          41.0%       NaN%      49.3%
+sequel in one genre, step aside               -0.4 [-1.1,+0.3]  +0.0 [-0.5,+0.5]    381  +0.4 [+0.4,+0.5]         88.2%          35.9%       NaN%       1.8%
+history 1.0, sequel in one genre, step aside  +1.0 [-0.1,+2.2]  -0.4 [-1.4,+0.6]    399  -3.1 [-3.4,-2.8]         88.9%          40.2%       NaN%       2.3%

@@ -1,0 +1,15 @@
+raw/
+web/data/
+__pycache__/
+*.part
+ratings.csv
+watched.csv
+letterboxd-*.zip
+.wrangler/
+.impeccable/
+# Anyone's own ratings, and anything worked out from them. Never in Git, never in web/.
+/*.csv
+private/
+# This PC only.
+.claude/
+.superpowers/

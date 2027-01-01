@@ -1,0 +1,111 @@
+The ranking as it is
+
+2082 films can be suggested. Share of the other half's picks that would have a description:
+
+60 films, written so far                        new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                    52.5%               43.5%               40.5%               42.5%               40.1%               35.2%               55.1%               49.2%               37.1%
+Your Vibe                                     47.0%               38.4%               33.0%               39.6%               37.6%               31.3%               44.3%               41.8%               25.0%
+Switch It Up                                  54.6%               50.2%               51.6%               48.0%               47.1%               46.0%               58.2%               59.3%               52.5%
+Hear Me Out                                   56.0%               42.0%               36.8%               40.0%               35.8%               28.2%               62.9%               46.4%               33.9%
+all three at once                             14.4%                9.4%                6.8%                9.4%                8.3%                5.9%               16.8%               13.6%                3.6%
+
+225 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                    99.3%               98.0%               94.8%               95.5%               94.0%               89.5%               99.3%               98.7%               93.5%
+Your Vibe                                    100.0%               97.6%               95.0%               97.3%               96.4%               89.1%              100.0%               99.3%               91.1%
+Switch It Up                                 100.0%              100.0%               99.6%               99.8%               99.3%               98.9%              100.0%              100.0%              100.0%
+Hear Me Out                                   98.0%               96.4%               89.8%               89.3%               86.2%               80.4%               97.9%               96.8%               89.3%
+all three at once                             98.0%               94.6%               85.6%               89.3%               84.2%               75.3%               97.9%               96.1%               81.1%
+
+300 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                   100.0%               99.7%               98.4%               97.8%               98.1%               93.9%              100.0%               99.6%               97.9%
+Your Vibe                                    100.0%              100.0%               98.4%               98.9%               99.1%               93.8%              100.0%              100.0%               97.5%
+Switch It Up                                 100.0%              100.0%               99.6%              100.0%              100.0%               99.8%              100.0%              100.0%              100.0%
+Hear Me Out                                  100.0%               99.0%               97.2%               94.4%               95.3%               88.2%              100.0%               98.9%               96.1%
+all three at once                            100.0%               99.0%               95.6%               95.4%               95.2%               85.4%              100.0%               98.9%               93.9%
+
+350 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                   100.0%              100.0%               99.1%               98.6%               99.0%               96.4%              100.0%              100.0%               98.6%
+Your Vibe                                    100.0%              100.0%               98.6%               99.8%               99.6%               96.0%              100.0%              100.0%               98.6%
+Switch It Up                                 100.0%              100.0%              100.0%              100.0%              100.0%               99.8%              100.0%              100.0%              100.0%
+Hear Me Out                                  100.0%              100.0%               98.6%               96.0%               97.6%               93.3%              100.0%              100.0%               97.1%
+all three at once                            100.0%              100.0%               97.4%               96.9%               97.9%               91.0%              100.0%              100.0%               95.7%
+
+400 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                   100.0%              100.0%               99.5%               99.0%               99.5%               97.9%              100.0%              100.0%               99.0%
+Your Vibe                                    100.0%              100.0%               99.0%              100.0%               99.8%               98.0%              100.0%              100.0%               98.9%
+Switch It Up                                 100.0%              100.0%              100.0%              100.0%              100.0%              100.0%              100.0%              100.0%              100.0%
+Hear Me Out                                  100.0%              100.0%               99.4%               97.1%               98.7%               95.8%              100.0%              100.0%               98.2%
+all three at once                            100.0%              100.0%               98.6%               97.6%               99.2%               94.8%              100.0%              100.0%               97.1%
+
+different films shown               239         277         401
+picks played                       6480        6480        6480
+
+by genre {
+  Drama: 112,
+  Romance: 28,
+  Action: 45,
+  Thriller: 53,
+  Comedy: 64,
+  Crime: 57,
+  Fantasy: 27,
+  Animation: 22,
+  'Sci-fi': 30,
+  Horror: 35
+}
+lesser known 25
+
+The proposed ranking
+
+2082 films can be suggested. Share of the other half's picks that would have a description:
+
+60 films, written so far                        new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                    52.5%               43.8%               39.9%               42.5%               40.3%               35.0%               53.7%               48.5%               38.0%
+Your Vibe                                     47.0%               39.4%               37.0%               39.6%               38.0%               33.3%               44.3%               43.2%               30.4%
+Switch It Up                                  54.6%               50.2%               47.8%               48.0%               47.1%               44.9%               57.5%               56.8%               50.0%
+Hear Me Out                                   56.0%               41.8%               35.0%               40.0%               35.8%               26.7%               59.3%               45.4%               33.6%
+all three at once                             14.4%                9.6%                5.8%                9.4%                8.3%                5.3%               16.4%               11.8%                5.7%
+
+225 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                    99.3%               98.5%               95.0%               95.3%               94.3%               89.6%               99.3%               98.9%               94.3%
+Your Vibe                                    100.0%               98.4%               95.8%               96.9%               96.2%               89.8%              100.0%               99.6%               93.9%
+Switch It Up                                 100.0%              100.0%               99.4%               99.8%               99.3%               99.1%              100.0%              100.0%              100.0%
+Hear Me Out                                   98.0%               97.2%               89.8%               89.3%               87.3%               80.0%               97.9%               97.1%               88.9%
+all three at once                             98.0%               95.8%               85.6%               88.8%               85.0%               75.2%               97.9%               96.8%               83.2%
+
+300 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                   100.0%               99.7%               98.2%               97.8%               97.9%               94.1%              100.0%               99.8%               97.9%
+Your Vibe                                    100.0%              100.0%               98.2%               98.7%               98.7%               93.6%              100.0%              100.0%               97.9%
+Switch It Up                                 100.0%              100.0%               99.4%              100.0%              100.0%               99.8%              100.0%              100.0%              100.0%
+Hear Me Out                                  100.0%               99.0%               97.0%               94.7%               95.1%               88.9%              100.0%               99.3%               95.7%
+all three at once                            100.0%               99.0%               94.8%               95.4%               94.6%               86.2%              100.0%               99.3%               93.9%
+
+350 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                   100.0%              100.0%               99.3%               98.6%               99.2%               96.4%              100.0%              100.0%               98.7%
+Your Vibe                                    100.0%              100.0%               99.4%               99.8%               99.8%               96.0%              100.0%              100.0%               99.3%
+Switch It Up                                 100.0%              100.0%              100.0%              100.0%              100.0%               99.8%              100.0%              100.0%              100.0%
+Hear Me Out                                  100.0%              100.0%               98.4%               96.0%               97.8%               93.6%              100.0%              100.0%               96.8%
+all three at once                            100.0%              100.0%               98.0%               96.9%               98.5%               91.1%              100.0%              100.0%               96.1%
+
+400 films                                       new         established            imported         new + swaps established + swaps    imported + swaps         new, a week established, a week    imported, a week
+every pick                                   100.0%              100.0%               99.7%               99.3%               99.5%               98.1%              100.0%              100.0%               99.2%
+Your Vibe                                    100.0%              100.0%              100.0%              100.0%               99.8%               98.2%              100.0%              100.0%               99.3%
+Switch It Up                                 100.0%              100.0%              100.0%              100.0%              100.0%               99.8%              100.0%              100.0%              100.0%
+Hear Me Out                                  100.0%              100.0%               99.2%               97.8%               98.7%               96.2%              100.0%              100.0%               98.2%
+all three at once                            100.0%              100.0%               99.2%               97.9%               99.2%               94.8%              100.0%              100.0%               97.5%
+
+different films shown               239         279         399
+picks played                       6480        6480        6480
+
+by genre {
+  Action: 46,
+  Thriller: 52,
+  Drama: 110,
+  Romance: 29,
+  'Sci-fi': 30,
+  Comedy: 66,
+  Crime: 57,
+  Fantasy: 27,
+  Animation: 23,
+  Horror: 35
+}
+lesser known 25

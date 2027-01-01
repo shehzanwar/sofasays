@@ -1,0 +1,527 @@
+[     1s] 2019 data ready
+[     1s] settings chosen
+Settings chosen on the tuning half at the 2019 cut (tuning hit@3)
+ popular  count=likes window=1 years popularity=log pull=10 share of rating=0.0  ( 31.7%)
+ rated    count=ratings window=1 years popularity=log pull=100000 share of rating=1.0  ( 25.1%)
+ mix      count=likes window=1 years popularity=log pull=100 share of rating=0.02  ( 31.9%)
+ group    count=likes window=1 years popularity=rank pull=10 share of rating=0.02  ( 29.5%)
+ popularity alone, best by window: last 1 years 31.7%, last 2 years 30.6%, last 5 years 30.3%, all time 24.2%
+ (a) knn  alone  {'shrink': 3000, 'k': 20} share of simple list=0  ( 24.6%)
+ (a) knn  blend  {'shrink': 10, 'k': 50} share of simple list=0.995  ( 32.1%)
+ (a) ease alone  {'lam': 6400} share of simple list=0  ( 14.1%)
+ (a) ease blend  {'lam': 200} share of simple list=0.995  ( 32.0%)
+ (a) tags alone  {'k': 0} share of simple list=0  (  7.1%)
+ (a) tags blend  {'k': 0} share of simple list=0.98  ( 31.9%)
+ (a) shortened knn blend: top 20 share=0.995 ( 31.9%), top 50 share=0.995 ( 32.1%), top 100 share=0.995 ( 32.1%)
+ (b) knn  alone  {'shrink': 3000, 'k': 200} share of simple list=0  ( 27.9%)
+ (b) knn  blend  {'shrink': 10, 'k': 50} share of simple list=0.99  ( 32.3%)
+ (b) ease alone  {'lam': 50} share of simple list=0  ( 18.8%)
+ (b) ease blend  {'lam': 1600} share of simple list=0.98  ( 32.6%)
+ (b) tags alone  {'k': 0} share of simple list=0  ( 11.5%)
+ (b) tags blend  {'k': 0} share of simple list=0.95  ( 32.5%)
+ (b) shortened ease blend: top 20 share=0.98 ( 32.4%), top 50 share=0.99 ( 32.3%), top 100 share=0.99 ( 32.5%)
+ (c) knn  alone  {'shrink': 0, 'k': 0} share of simple list=0  ( 32.2%)
+ (c) knn  blend  {'shrink': 300, 'k': 50} share of simple list=0.95  ( 33.2%)
+ (c) ease alone  {'lam': 6400} share of simple list=0  ( 29.5%)
+ (c) ease blend  {'lam': 800} share of simple list=0.95  ( 35.2%)
+ (c) tags alone  {'k': 0} share of simple list=0  ( 21.0%)
+ (c) tags blend  {'k': 200} share of simple list=0.9  ( 34.0%)
+ (c) shortened ease blend: top 20 share=0.97 ( 34.1%), top 50 share=0.95 ( 34.8%), top 100 share=0.95 ( 35.2%)
+
+====================================================================================================
+CUT 2019-01-01: final half. 14,373 candidate films, 22,374,293 training ratings on them.
+Test people: 7,309 (both halves). Person-genre rounds drawn: 21,927; left out for no loved target in the genre: 5,055.
+Final half: 3,454 people, 8,624 rounds. Best simple list: mix (chosen on tuning half: mix).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              31.9%   -0.1 [ -0.2, +0.1]        31.9%   -0.1 [ -0.2, +0.1]        31.9%   -0.1 [ -0.2, +0.1]       
+2 best rated                24.8%   -7.3 [ -8.3, -6.2]        24.8%   -7.3 [ -8.3, -6.2]        24.8%   -7.3 [ -8.3, -6.2]       
+3 best mix of 1 and 2       32.0%   +0.0 [ +0.0, +0.0]        32.0%   +0.0 [ +0.0, +0.0]        32.0%   +0.0 [ +0.0, +0.0]       
+4 mix, tapped group only    30.0%   -2.1 [ -3.0, -1.2]        30.0%   -2.1 [ -3.0, -1.2]        30.0%   -2.1 [ -3.0, -1.2]       
+5 neighbours alone          24.7%   -7.3 [ -8.3, -6.3]        27.4%   -4.6 [ -5.6, -3.5]        33.8%   +1.8 [ +0.7, +2.8]       
+5 neighbours + mix          31.6%   -0.4 [ -0.7, -0.1]        32.0%   -0.0 [ -0.4, +0.4]        33.8%   +1.8 [ +1.0, +2.5]       
+6 EASE alone                13.9%  -18.1 [-19.3,-16.9]        19.5%  -12.5 [-13.7,-11.2]        29.8%   -2.2 [ -3.4, -0.9]       
+6 EASE + mix                31.9%   -0.1 [ -0.3, +0.1]        32.3%   +0.3 [ -0.2, +0.9]        35.2%   +3.2 [ +2.3, +4.0]       
+7 similar tags alone         7.5%  -24.6 [-25.7,-23.3]        11.4%  -20.6 [-21.7,-19.4]        20.1%  -11.9 [-13.1,-10.6]       
+7 similar tags + mix        31.6%   -0.4 [ -0.8, -0.0]        32.0%   -0.0 [ -0.6, +0.5]        34.0%   +2.0 [ +1.2, +2.8]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'ease blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  -0.4 [ -0.7, -0.1] -> FAIL
+ (b) rule 1: gain  +0.3 [ -0.2, +0.9] -> FAIL
+ (c) rule 1: gain  +3.2 [ +2.3, +4.0] -> PASS
+ (a) rule 3: disliked share of rated picks   7.8% against   7.7%, gap  +0.1 [ -0.1, +0.3] -> FAIL (more often, but within noise)
+ (b) rule 3: disliked share of rated picks   7.5% against   7.7%, gap  -0.1 [ -0.5, +0.2] -> PASS
+ (c) rule 3: disliked share of rated picks   7.2% against   7.7%, gap  -0.4 [ -1.0, +0.1] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  31.7%  gain  -0.3 [ -0.6, -0.0]  share of full gain kept   n/a (no clear gain to keep)   file 0.92 MB
+ (a) top  50: hit@3  31.6%  gain  -0.4 [ -0.7, -0.1]  share of full gain kept   n/a (no clear gain to keep)   file 2.21 MB
+ (a) top 100: hit@3  31.6%  gain  -0.4 [ -0.7, -0.1]  share of full gain kept   n/a (no clear gain to keep)   file 4.37 MB
+ (b) top  20: hit@3  31.9%  gain  -0.1 [ -0.6, +0.4]  share of full gain kept   n/a (no clear gain to keep)   file 0.92 MB
+ (b) top  50: hit@3  32.3%  gain  +0.3 [ -0.1, +0.7]  share of full gain kept   n/a (no clear gain to keep)   file 2.21 MB
+ (b) top 100: hit@3  32.2%  gain  +0.2 [ -0.2, +0.6]  share of full gain kept   n/a (no clear gain to keep)   file 4.37 MB
+ (c) top  20: hit@3  34.3%  gain  +2.3 [ +1.7, +2.9]  share of full gain kept   72% FAIL   file 0.92 MB
+ (c) top  50: hit@3  34.8%  gain  +2.7 [ +1.9, +3.5]  share of full gain kept   87% FAIL   file 2.21 MB
+ (c) top 100: hit@3  35.1%  gain  +3.1 [ +2.3, +3.9]  share of full gain kept   97% PASS   file 4.37 MB
+
+More measures
+level method                      hit@1   gain over best simple   rated  disliked   loved  med.pop rank  films    hit@3 outside top 50
+(a) 1 most popular                18.1%      +0.0 [ -0.1, +0.1]   25.0%      7.7%   68.0%            64    368   12.2%  -0.2 [ -0.3, -0.0]
+(a) 2 best rated                  13.9%      -4.2 [ -5.1, -3.4]   18.4%      7.5%   69.6%            27    328    1.3% -11.1 [-11.9,-10.2]
+(a) 3 best mix of 1 and 2         18.1%      +0.0 [ +0.0, +0.0]   24.9%      7.7%   68.1%            64    361   12.4%  +0.0 [ +0.0, +0.0]
+(a) 4 mix, tapped group only      16.8%      -1.3 [ -2.1, -0.5]   22.3%      7.1%   69.7%           157    675   14.0%  +1.6 [ +0.9, +2.3]
+(a) 5 neighbours alone            13.0%      -5.1 [ -6.1, -4.2]   19.7%      8.1%   64.7%           152    517    8.7%  -3.7 [ -4.4, -2.9]
+(a) 5 neighbours + mix            18.1%      +0.0 [ -0.2, +0.2]   24.9%      7.8%   68.0%            64    363   11.7%  -0.7 [ -0.9, -0.4]
+(a) 6 EASE alone                   6.2%     -11.9 [-12.9,-10.9]   11.7%     12.2%   55.7%           460    814    9.2%  -3.2 [ -4.1, -2.3]
+(a) 6 EASE + mix                  18.1%      -0.0 [ -0.2, +0.2]   25.0%      7.7%   68.1%            71    364   12.4%  +0.0 [ -0.2, +0.2]
+(a) 7 similar tags alone           2.9%     -15.2 [-16.1,-14.1]    5.8%     15.1%   55.1%          1681    367    3.9%  -8.5 [ -9.4, -7.7]
+(a) 7 similar tags + mix          18.1%      +0.1 [ -0.3, +0.4]   24.8%      7.7%   68.2%            64    367   11.2%  -1.2 [ -1.6, -0.9]
+(b) 1 most popular                18.1%      +0.0 [ -0.1, +0.1]   25.0%      7.7%   68.0%            64    368   12.2%  -0.2 [ -0.3, -0.0]
+(b) 2 best rated                  13.9%      -4.2 [ -5.1, -3.4]   18.4%      7.5%   69.6%            27    328    1.3% -11.1 [-11.9,-10.2]
+(b) 3 best mix of 1 and 2         18.1%      +0.0 [ +0.0, +0.0]   24.9%      7.7%   68.1%            64    361   12.4%  +0.0 [ +0.0, +0.0]
+(b) 4 mix, tapped group only      16.8%      -1.3 [ -2.1, -0.5]   22.3%      7.1%   69.7%           157    675   14.0%  +1.6 [ +0.9, +2.3]
+(b) 5 neighbours alone            16.0%      -2.1 [ -3.0, -1.2]   21.5%      7.4%   67.8%            90    712    6.2%  -6.1 [ -7.0, -5.3]
+(b) 5 neighbours + mix            18.2%      +0.1 [ -0.3, +0.5]   25.1%      7.6%   68.3%            64    364   11.5%  -0.9 [ -1.2, -0.5]
+(b) 6 EASE alone                   8.7%      -9.4 [-10.4, -8.4]   14.8%      9.4%   61.1%           501   1749   13.7%  +1.3 [ +0.3, +2.3]
+(b) 6 EASE + mix                  18.3%      +0.2 [ -0.3, +0.8]   25.4%      7.5%   68.3%            75    373   12.7%  +0.4 [ -0.1, +0.8]
+(b) 7 similar tags alone           5.1%     -13.0 [-14.0,-11.9]    8.6%     11.5%   60.5%          1521   2809    5.9%  -6.4 [ -7.3, -5.5]
+(b) 7 similar tags + mix          18.2%      +0.1 [ -0.4, +0.6]   25.0%      7.6%   68.2%            64    375   10.5%  -1.9 [ -2.4, -1.4]
+(c) 1 most popular                18.1%      +0.0 [ -0.1, +0.1]   25.0%      7.7%   68.0%            64    368   12.2%  -0.2 [ -0.3, -0.0]
+(c) 2 best rated                  13.9%      -4.2 [ -5.1, -3.4]   18.4%      7.5%   69.6%            27    328    1.3% -11.1 [-11.9,-10.2]
+(c) 3 best mix of 1 and 2         18.1%      +0.0 [ +0.0, +0.0]   24.9%      7.7%   68.1%            64    361   12.4%  +0.0 [ +0.0, +0.0]
+(c) 4 mix, tapped group only      16.8%      -1.3 [ -2.1, -0.5]   22.3%      7.1%   69.7%           157    675   14.0%  +1.6 [ +0.9, +2.3]
+(c) 5 neighbours alone            18.8%      +0.7 [ -0.3, +1.7]   25.5%      6.7%   70.0%           117   1029   12.5%  +0.1 [ -0.8, +1.0]
+(c) 5 neighbours + mix            19.7%      +1.7 [ +0.9, +2.3]   26.0%      7.1%   69.1%            73    391   11.9%  -0.5 [ -1.2, +0.2]
+(c) 6 EASE alone                  15.6%      -2.4 [ -3.5, -1.4]   21.5%      6.8%   68.1%           330   1254   17.6%  +5.2 [ +4.2, +6.2]
+(c) 6 EASE + mix                  20.1%      +2.0 [ +1.2, +2.8]   26.3%      7.2%   69.6%           111    425   15.9%  +3.6 [ +2.8, +4.3]
+(c) 7 similar tags alone           9.8%      -8.3 [ -9.3, -7.2]   13.7%      7.7%   67.9%           808   2736    9.7%  -2.7 [ -3.6, -1.7]
+(c) 7 similar tags + mix          19.1%      +1.0 [ +0.2, +1.7]   25.5%      6.9%   69.4%            75    427   12.1%  -0.3 [ -1.0, +0.4]
+
+True tap against random tap (hit@3)
+(a) 4 mix, tapped group only     true  30.0%  random  22.1%  true minus random  +7.9 [ +6.9, +8.9]
+(a) 5 neighbours alone           true  24.7%  random  17.9%  true minus random  +6.8 [ +5.9, +7.6]
+(a) 5 neighbours + mix           true  31.6%  random  31.7%  true minus random  -0.0 [ -0.3, +0.2]
+(a) 6 EASE alone                 true  13.9%  random   9.8%  true minus random  +4.1 [ +3.4, +4.7]
+(a) 6 EASE + mix                 true  31.9%  random  31.9%  true minus random  +0.0 [ -0.2, +0.2]
+(a) 7 similar tags alone         true   7.5%  random   4.9%  true minus random  +2.5 [ +2.1, +3.1]
+(a) 7 similar tags + mix         true  31.6%  random  31.5%  true minus random  +0.1 [ -0.2, +0.4]
+(b) 4 mix, tapped group only     true  30.0%  random  22.1%  true minus random  +7.9 [ +6.9, +8.9]
+(b) 5 neighbours alone           true  27.4%  random  23.6%  true minus random  +3.8 [ +3.0, +4.6]
+(b) 5 neighbours + mix           true  32.0%  random  32.0%  true minus random  +0.0 [ -0.3, +0.4]
+(b) 6 EASE alone                 true  19.5%  random  16.1%  true minus random  +3.4 [ +2.8, +4.1]
+(b) 6 EASE + mix                 true  32.3%  random  32.5%  true minus random  -0.2 [ -0.6, +0.2]
+(b) 7 similar tags alone         true  11.4%  random   9.3%  true minus random  +2.2 [ +1.6, +2.7]
+(b) 7 similar tags + mix         true  32.0%  random  32.0%  true minus random  -0.0 [ -0.4, +0.4]
+(c) 4 mix, tapped group only     true  30.0%  random  22.1%  true minus random  +7.9 [ +6.9, +8.9]
+(c) 5 neighbours alone           true  33.8%  random  33.2%  true minus random  +0.6 [ -0.0, +1.1]
+(c) 5 neighbours + mix           true  33.8%  random  33.7%  true minus random  +0.0 [ -0.4, +0.5]
+(c) 6 EASE alone                 true  29.8%  random  28.4%  true minus random  +1.5 [ +0.9, +2.0]
+(c) 6 EASE + mix                 true  35.2%  random  35.2%  true minus random  -0.0 [ -0.5, +0.4]
+(c) 7 similar tags alone         true  20.1%  random  19.5%  true minus random  +0.6 [ +0.1, +1.1]
+(c) 7 similar tags + mix         true  34.0%  random  34.0%  true minus random  +0.0 [ -0.4, +0.4]
+
+The app's shape (Safe bet, Bridge, Dare) against three from the best simple list
+      simple list in the app's shape: hit@3  30.7%  gain  -1.3 [ -2.3, -0.4]
+  (a) knn blend    shape hit@3  30.7%  gain  -1.3 [ -2.3, -0.3]  against same method's top 3  -0.9 [ -1.9, +0.0]  disliked   6.8%  per slot (rounds) safe  20.2% bridge  19.8% dare   6.1%
+  (a) ease blend   shape hit@3  30.6%  gain  -1.4 [ -2.4, -0.4]  against same method's top 3  -1.3 [ -2.3, -0.3]  disliked   6.7%  per slot (rounds) safe  20.1% bridge  19.7% dare   5.9%
+  (b) knn blend    shape hit@3  31.2%  gain  -0.8 [ -1.8, +0.2]  against same method's top 3  -0.8 [ -1.8, +0.1]  disliked   6.6%  per slot (rounds) safe  20.4% bridge  20.1% dare   6.2%
+  (b) ease blend   shape hit@3  32.3%  gain  +0.3 [ -0.7, +1.4]  against same method's top 3  -0.0 [ -1.1, +1.0]  disliked   6.4%  per slot (rounds) safe  20.3% bridge  21.0% dare   6.4%
+  (c) knn blend    shape hit@3  33.8%  gain  +1.8 [ +0.8, +2.8]  against same method's top 3  +0.1 [ -0.9, +1.0]  disliked   6.2%  per slot (rounds) safe  22.0% bridge  22.0% dare   6.6%
+  (c) ease blend   shape hit@3  35.9%  gain  +3.9 [ +2.8, +5.1]  against same method's top 3  +0.8 [ -0.3, +1.8]  disliked   6.2%  per slot (rounds) safe  22.3% bridge  23.4% dare   7.2%
+
+By number of earlier likes (hit@3, gain over best simple)
+ few (5-19): 211 people; best simple  44.5%
+    (a) knn blend:  43.9%  gain  -0.6 [ -1.6, +0.4]
+    (b) ease blend:  45.7%  gain  +1.3 [ -1.2, +3.6]
+    (c) ease blend:  48.1%  gain  +3.6 [ +0.6, +6.8]
+ middle (20-99): 1,053 people; best simple  32.0%
+    (a) knn blend:  31.3%  gain  -0.7 [ -1.3, -0.2]
+    (b) ease blend:  31.8%  gain  -0.2 [ -1.2, +0.8]
+    (c) ease blend:  36.1%  gain  +4.1 [ +2.6, +5.7]
+ many (100+): 2,190 people; best simple  30.8%
+    (a) knn blend:  30.6%  gain  -0.2 [ -0.5, +0.2]
+    (b) ease blend:  31.3%  gain  +0.5 [ -0.2, +1.1]
+    (c) ease blend:  33.5%  gain  +2.7 [ +1.7, +3.6]
+[    10s] 2019 final run done
+
+Sanity checks
+ test people in training: 0 of 7,309. Latest training rating: 2018-12-31T23:59:51 (cut 2019-01-01).
+ random list hit@3   1.2%; chance says   1.3%
+ oracle that knows the targets: 100.0%
+ leak check (a), neighbours alone with test people left in training:  19.3% against  18.5% clean -> leak seen
+ leak check (b), neighbours alone with test people left in training:  28.5% against  25.7% clean -> leak seen
+ leak check (c), neighbours alone with test people left in training:  38.1% against  33.8% clean -> leak seen
+[    28s] sanity checks done
+[    29s] other cuts ready
+
+====================================================================================================
+CUT 2016-01-01: final half. 11,844 candidate films, 18,011,811 training ratings on them.
+Test people: 6,886 (both halves). Person-genre rounds drawn: 20,658; left out for no loved target in the genre: 3,805.
+Final half: 3,254 people, 8,412 rounds. Best simple list: mix (chosen on tuning half: mix).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              38.2%   -0.0 [ -0.2, +0.1]        38.2%   -0.0 [ -0.2, +0.1]        38.2%   -0.0 [ -0.2, +0.1]       
+2 best rated                30.1%   -8.0 [ -9.1, -7.0]        30.1%   -8.0 [ -9.1, -7.0]        30.1%   -8.0 [ -9.1, -7.0]       
+3 best mix of 1 and 2       38.2%   +0.0 [ +0.0, +0.0]        38.2%   +0.0 [ +0.0, +0.0]        38.2%   +0.0 [ +0.0, +0.0]       
+4 mix, tapped group only    34.2%   -3.9 [ -4.9, -3.0]        34.2%   -3.9 [ -4.9, -3.0]        34.2%   -3.9 [ -4.9, -3.0]       
+5 neighbours alone          29.7%   -8.5 [ -9.6, -7.4]        33.0%   -5.2 [ -6.4, -4.0]        38.8%   +0.6 [ -0.6, +1.8]       
+5 neighbours + mix          38.3%   +0.1 [ -0.1, +0.4]        38.5%   +0.3 [ -0.0, +0.7]        39.7%   +1.5 [ +0.7, +2.2]       
+6 EASE alone                18.5%  -19.7 [-21.0,-18.3]        25.4%  -12.8 [-14.1,-11.5]        36.6%   -1.6 [ -2.8, -0.3]       
+6 EASE + mix                38.2%   +0.0 [ -0.3, +0.3]        39.3%   +1.1 [ +0.6, +1.6]        42.1%   +3.9 [ +3.1, +4.7]       
+7 similar tags alone        12.0%  -26.2 [-27.4,-24.9]        15.8%  -22.4 [-23.7,-21.1]        25.7%  -12.5 [-13.8,-11.2]       
+7 similar tags + mix        38.4%   +0.3 [ -0.1, +0.6]        38.8%   +0.6 [ +0.1, +1.1]        40.7%   +2.5 [ +1.6, +3.3]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'ease blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  +0.1 [ -0.1, +0.4] -> FAIL
+ (b) rule 1: gain  +1.1 [ +0.6, +1.6] -> PASS
+ (c) rule 1: gain  +3.9 [ +3.1, +4.7] -> PASS
+ (a) rule 3: disliked share of rated picks   7.7% against   7.6%, gap  +0.1 [ -0.1, +0.3] -> FAIL (more often, but within noise)
+ (b) rule 3: disliked share of rated picks   7.6% against   7.6%, gap  -0.1 [ -0.4, +0.3] -> PASS
+ (c) rule 3: disliked share of rated picks   7.1% against   7.6%, gap  -0.5 [ -1.0, -0.0] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  38.4%  gain  +0.2 [ -0.1, +0.5]  share of full gain kept   n/a (no clear gain to keep)   file 0.76 MB
+ (a) top  50: hit@3  38.3%  gain  +0.1 [ -0.1, +0.4]  share of full gain kept   n/a (no clear gain to keep)   file 1.82 MB
+ (a) top 100: hit@3  38.3%  gain  +0.1 [ -0.1, +0.4]  share of full gain kept   n/a (no clear gain to keep)   file 3.60 MB
+ (b) top  20: hit@3  39.0%  gain  +0.8 [ +0.3, +1.4]  share of full gain kept   75% FAIL   file 0.76 MB
+ (b) top  50: hit@3  39.0%  gain  +0.9 [ +0.5, +1.2]  share of full gain kept   76% FAIL   file 1.82 MB
+ (b) top 100: hit@3  38.9%  gain  +0.8 [ +0.4, +1.1]  share of full gain kept   68% FAIL   file 3.60 MB
+ (c) top  20: hit@3  40.8%  gain  +2.6 [ +2.0, +3.3]  share of full gain kept   68% FAIL   file 0.76 MB
+ (c) top  50: hit@3  41.9%  gain  +3.7 [ +2.9, +4.6]  share of full gain kept   96% PASS   file 1.82 MB
+ (c) top 100: hit@3  42.2%  gain  +4.0 [ +3.3, +4.8]  share of full gain kept  105% PASS   file 3.60 MB
+[    33s] 2016-01-01 done
+
+====================================================================================================
+CUT 2021-01-01: final half. 16,815 candidate films, 25,273,252 training ratings on them.
+Test people: 7,285 (both halves). Person-genre rounds drawn: 21,855; left out for no loved target in the genre: 5,607.
+Final half: 3,369 people, 8,154 rounds. Best simple list: popular (chosen on tuning half: mix).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              31.6%   +0.0 [ +0.0, +0.0]        31.6%   +0.0 [ +0.0, +0.0]        31.6%   +0.0 [ +0.0, +0.0]       
+2 best rated                21.2%  -10.4 [-11.6, -9.3]        21.2%  -10.4 [-11.6, -9.3]        21.2%  -10.4 [-11.6, -9.3]       
+3 best mix of 1 and 2       31.6%   -0.0 [ -0.1, +0.1]        31.6%   -0.0 [ -0.1, +0.1]        31.6%   -0.0 [ -0.1, +0.1]       
+4 mix, tapped group only    29.6%   -2.0 [ -2.9, -1.1]        29.6%   -2.0 [ -2.9, -1.1]        29.6%   -2.0 [ -2.9, -1.1]       
+5 neighbours alone          20.8%  -10.8 [-12.0, -9.8]        23.4%   -8.2 [ -9.4, -7.2]        29.0%   -2.6 [ -3.8, -1.4]       
+5 neighbours + mix          31.7%   +0.1 [ -0.1, +0.3]        31.5%   -0.0 [ -0.4, +0.3]        31.0%   -0.6 [ -1.4, +0.2]       
+6 EASE alone                10.0%  -21.6 [-22.9,-20.3]        16.0%  -15.6 [-17.0,-14.3]        26.3%   -5.3 [ -6.6, -4.0]       
+6 EASE + mix                31.8%   +0.2 [ -0.0, +0.5]        31.9%   +0.4 [ -0.2, +0.9]        33.4%   +1.9 [ +1.0, +2.7]       
+7 similar tags alone         5.8%  -25.8 [-27.1,-24.6]         9.2%  -22.4 [-23.7,-21.1]        16.5%  -15.1 [-16.4,-13.8]       
+7 similar tags + mix        31.6%   +0.0 [ -0.3, +0.4]        31.6%   +0.0 [ -0.5, +0.6]        31.0%   -0.6 [ -1.5, +0.2]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'ease blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  +0.1 [ -0.1, +0.3] -> FAIL
+ (b) rule 1: gain  +0.4 [ -0.2, +0.9] -> FAIL
+ (c) rule 1: gain  +1.9 [ +1.0, +2.7] -> PASS
+ (a) rule 3: disliked share of rated picks   6.8% against   6.9%, gap  -0.2 [ -0.3, -0.0] -> PASS
+ (b) rule 3: disliked share of rated picks   6.5% against   6.9%, gap  -0.4 [ -0.7, -0.1] -> PASS
+ (c) rule 3: disliked share of rated picks   6.1% against   6.9%, gap  -0.8 [ -1.4, -0.3] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  31.5%  gain  -0.1 [ -0.4, +0.1]  share of full gain kept   n/a (no clear gain to keep)   file 1.08 MB
+ (a) top  50: hit@3  31.7%  gain  +0.1 [ -0.1, +0.3]  share of full gain kept   n/a (no clear gain to keep)   file 2.59 MB
+ (a) top 100: hit@3  31.7%  gain  +0.1 [ -0.1, +0.3]  share of full gain kept   n/a (no clear gain to keep)   file 5.11 MB
+ (b) top  20: hit@3  31.6%  gain  -0.0 [ -0.6, +0.5]  share of full gain kept   n/a (no clear gain to keep)   file 1.08 MB
+ (b) top  50: hit@3  31.9%  gain  +0.3 [ -0.1, +0.7]  share of full gain kept   n/a (no clear gain to keep)   file 2.59 MB
+ (b) top 100: hit@3  32.0%  gain  +0.5 [ +0.1, +0.8]  share of full gain kept   n/a (no clear gain to keep)   file 5.11 MB
+ (c) top  20: hit@3  33.2%  gain  +1.6 [ +1.0, +2.3]  share of full gain kept   88% FAIL   file 1.08 MB
+ (c) top  50: hit@3  33.0%  gain  +1.5 [ +0.6, +2.3]  share of full gain kept   79% FAIL   file 2.59 MB
+ (c) top 100: hit@3  33.2%  gain  +1.6 [ +0.8, +2.5]  share of full gain kept   89% FAIL   file 5.11 MB
+[    37s] 2021-01-01 done
+[    37s] finished
+
+
+####################################################################################################
+EARLIER RUN, KEPT FOR THE RECORD. Narrower tuning ranges: blend shares stopped at 0.9 and most chosen blends sat on that edge.
+The ranges were widened and the final half was scored a second time. The run above is that second run.
+####################################################################################################
+
+[    17s] 2019 data ready
+[   301s] settings chosen
+Settings chosen on the tuning half at the 2019 cut (tuning hit@3)
+ popular  count=likes window=1 years popularity=log pull=10 share of rating=0.0  ( 31.7%)
+ rated    count=ratings window=1 years popularity=log pull=10000 share of rating=1.0  ( 24.2%)
+ mix      count=likes window=1 years popularity=log pull=10 share of rating=0.0  ( 31.7%)
+ group    count=likes window=1 years popularity=log pull=10 share of rating=0.1  ( 29.5%)
+ (a) knn  alone  {'shrink': 1000, 'k': 50} share of simple list=0  ( 21.5%)
+ (a) knn  blend  {'shrink': 10, 'k': 0} share of simple list=0.9  ( 30.7%)
+ (a) ease alone  {'lam': 400} share of simple list=0  ( 13.3%)
+ (a) ease blend  {'lam': 1600} share of simple list=0.9  ( 23.2%)
+ (a) tags alone  {'k': 0} share of simple list=0  (  7.1%)
+ (a) tags blend  {'k': 0} share of simple list=0.9  ( 30.5%)
+ (a) shortened knn blend: top 20 share=0.9 ( 25.9%), top 50 share=0.9 ( 26.5%), top 100 share=0.9 ( 28.5%)
+ (b) knn  alone  {'shrink': 1000, 'k': 200} share of simple list=0  ( 26.4%)
+ (b) knn  blend  {'shrink': 10, 'k': 0} share of simple list=0.9  ( 31.7%)
+ (b) ease alone  {'lam': 50} share of simple list=0  ( 18.8%)
+ (b) ease blend  {'lam': 50} share of simple list=0.9  ( 28.4%)
+ (b) tags alone  {'k': 0} share of simple list=0  ( 11.5%)
+ (b) tags blend  {'k': 0} share of simple list=0.9  ( 32.0%)
+ (b) shortened knn blend: top 20 share=0.9 ( 28.5%), top 50 share=0.9 ( 29.6%), top 100 share=0.9 ( 30.5%)
+ (c) knn  alone  {'shrink': 0, 'k': 0} share of simple list=0  ( 32.2%)
+ (c) knn  blend  {'shrink': 300, 'k': 50} share of simple list=0.9  ( 32.9%)
+ (c) ease alone  {'lam': 1600} share of simple list=0  ( 28.8%)
+ (c) ease blend  {'lam': 400} share of simple list=0.9  ( 34.3%)
+ (c) tags alone  {'k': 0} share of simple list=0  ( 21.0%)
+ (c) tags blend  {'k': 200} share of simple list=0.9  ( 34.2%)
+ (c) shortened ease blend: top 20 share=0.9 ( 32.8%), top 50 share=0.9 ( 33.6%), top 100 share=0.9 ( 34.2%)
+
+====================================================================================================
+CUT 2019-01-01: final half. 14,373 candidate films, 22,374,293 training ratings on them.
+Test people: 7,309 (both halves). Person-genre rounds drawn: 21,927; left out for no loved target in the genre: 5,055.
+Final half: 3,454 people, 8,624 rounds. Best simple list: popular (chosen on tuning half: popular).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              31.9%   +0.0 [ +0.0, +0.0]        31.9%   +0.0 [ +0.0, +0.0]        31.9%   +0.0 [ +0.0, +0.0]       
+2 best rated                24.0%   -7.9 [ -8.9, -6.9]        24.0%   -7.9 [ -8.9, -6.9]        24.0%   -7.9 [ -8.9, -6.9]       
+3 best mix of 1 and 2       31.9%   +0.0 [ +0.0, +0.0]        31.9%   +0.0 [ +0.0, +0.0]        31.9%   +0.0 [ +0.0, +0.0]       
+4 mix, tapped group only    30.0%   -2.0 [ -2.9, -1.1]        30.0%   -2.0 [ -2.9, -1.1]        30.0%   -2.0 [ -2.9, -1.1]       
+5 neighbours alone          22.4%   -9.5 [-10.6, -8.4]        26.7%   -5.3 [ -6.3, -4.2]        33.8%   +1.9 [ +0.8, +2.9]       
+5 neighbours + mix          31.0%   -0.9 [ -1.6, -0.3]        32.1%   +0.2 [ -0.5, +0.8]        33.7%   +1.8 [ +0.9, +2.7]       
+6 EASE alone                13.4%  -18.5 [-19.7,-17.3]        19.5%  -12.4 [-13.6,-11.1]        29.4%   -2.5 [ -3.7, -1.3]       
+6 EASE + mix                23.6%   -8.3 [ -9.3, -7.4]        28.2%   -3.7 [ -4.6, -2.7]        34.5%   +2.6 [ +1.6, +3.6]       
+7 similar tags alone         7.5%  -24.5 [-25.7,-23.2]        11.4%  -20.5 [-21.7,-19.3]        20.1%  -11.8 [-13.0,-10.5]       
+7 similar tags + mix        30.2%   -1.7 [ -2.4, -1.0]        31.8%   -0.1 [ -0.8, +0.5]        33.9%   +2.0 [ +1.2, +2.8]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'knn blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  -0.9 [ -1.6, -0.3] -> FAIL
+ (b) rule 1: gain  +0.2 [ -0.5, +0.8] -> FAIL
+ (c) rule 1: gain  +2.6 [ +1.6, +3.6] -> PASS
+ (a) rule 3: disliked share of rated picks   7.3% against   7.7%, gap  -0.3 [ -0.9, +0.2] -> PASS
+ (b) rule 3: disliked share of rated picks   7.2% against   7.7%, gap  -0.5 [ -1.0, -0.0] -> PASS
+ (c) rule 3: disliked share of rated picks   7.4% against   7.7%, gap  -0.2 [ -1.0, +0.5] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  26.3%  gain  -5.7 [ -6.6, -4.8]  share of full gain kept no gain to keep    file 0.92 MB
+ (a) top  50: hit@3  27.3%  gain  -4.7 [ -5.6, -3.8]  share of full gain kept no gain to keep    file 2.21 MB
+ (a) top 100: hit@3  28.9%  gain  -3.0 [ -3.9, -2.1]  share of full gain kept no gain to keep    file 4.37 MB
+ (b) top  20: hit@3  29.3%  gain  -2.6 [ -3.5, -1.7]  share of full gain kept -1543% FAIL   file 0.92 MB
+ (b) top  50: hit@3  30.1%  gain  -1.8 [ -2.7, -0.9]  share of full gain kept -1069% FAIL   file 2.21 MB
+ (b) top 100: hit@3  31.2%  gain  -0.7 [ -1.6, +0.1]  share of full gain kept -426% FAIL   file 4.37 MB
+ (c) top  20: hit@3  33.6%  gain  +1.7 [ +0.7, +2.7]  share of full gain kept   65% FAIL   file 0.92 MB
+ (c) top  50: hit@3  34.2%  gain  +2.3 [ +1.3, +3.3]  share of full gain kept   89% FAIL   file 2.21 MB
+ (c) top 100: hit@3  34.2%  gain  +2.3 [ +1.3, +3.3]  share of full gain kept   88% FAIL   file 4.37 MB
+
+More measures
+level method                      hit@1   gain over best simple   rated  disliked   loved  med.pop rank  films    hit@3 outside top 50
+(a) 1 most popular                18.1%      +0.0 [ +0.0, +0.0]   25.0%      7.7%   68.0%            64    368   12.2%  +0.0 [ +0.0, +0.0]
+(a) 2 best rated                  12.6%      -5.5 [ -6.4, -4.7]   17.3%      7.0%   70.9%            46    301    2.8%  -9.4 [-10.3, -8.6]
+(a) 3 best mix of 1 and 2         18.1%      +0.0 [ +0.0, +0.0]   25.0%      7.7%   68.0%            64    368   12.2%  +0.0 [ +0.0, +0.0]
+(a) 4 mix, tapped group only      16.9%      -1.2 [ -1.8, -0.4]   22.5%      7.3%   69.3%           148    681   13.5%  +1.3 [ +0.6, +2.0]
+(a) 5 neighbours alone            10.8%      -7.3 [ -8.3, -6.2]   17.9%      9.1%   63.1%           169    698    9.1%  -3.1 [ -4.0, -2.2]
+(a) 5 neighbours + mix            17.7%      -0.4 [ -1.0, +0.3]   24.3%      7.3%   68.7%            72    407    9.0%  -3.2 [ -3.8, -2.6]
+(a) 6 EASE alone                   5.8%     -12.3 [-13.4,-11.3]   11.4%     12.7%   55.2%           496    785    9.2%  -3.0 [ -4.0, -2.1]
+(a) 6 EASE + mix                  10.6%      -7.5 [ -8.4, -6.5]   18.6%      9.4%   62.7%           208    477   11.0%  -1.2 [ -2.0, -0.4]
+(a) 7 similar tags alone           2.9%     -15.2 [-16.1,-14.1]    5.8%     15.1%   55.1%          1681    367    3.9%  -8.3 [ -9.2, -7.5]
+(a) 7 similar tags + mix          16.7%      -1.4 [ -2.0, -0.8]   23.5%      8.0%   67.9%            64    394    9.1%  -3.1 [ -3.7, -2.5]
+(b) 1 most popular                18.1%      +0.0 [ +0.0, +0.0]   25.0%      7.7%   68.0%            64    368   12.2%  +0.0 [ +0.0, +0.0]
+(b) 2 best rated                  12.6%      -5.5 [ -6.4, -4.7]   17.3%      7.0%   70.9%            46    301    2.8%  -9.4 [-10.3, -8.6]
+(b) 3 best mix of 1 and 2         18.1%      +0.0 [ +0.0, +0.0]   25.0%      7.7%   68.0%            64    368   12.2%  +0.0 [ +0.0, +0.0]
+(b) 4 mix, tapped group only      16.9%      -1.2 [ -1.8, -0.4]   22.5%      7.3%   69.3%           148    681   13.5%  +1.3 [ +0.6, +2.0]
+(b) 5 neighbours alone            14.8%      -3.3 [ -4.2, -2.4]   20.7%      7.8%   67.3%           125    781    7.9%  -4.4 [ -5.2, -3.5]
+(b) 5 neighbours + mix            18.6%      +0.5 [ -0.1, +1.1]   24.9%      7.2%   69.1%            64    396    9.5%  -2.7 [ -3.3, -2.2]
+(b) 6 EASE alone                   8.7%      -9.4 [-10.4, -8.4]   14.8%      9.4%   61.1%           501   1749   13.7%  +1.5 [ +0.5, +2.4]
+(b) 6 EASE + mix                  13.6%      -4.5 [ -5.4, -3.5]   21.4%      8.1%   65.5%           203    613   14.1%  +1.9 [ +1.2, +2.7]
+(b) 7 similar tags alone           5.1%     -13.0 [-14.0,-12.0]    8.6%     11.5%   60.5%          1521   2807    5.9%  -6.3 [ -7.2, -5.4]
+(b) 7 similar tags + mix          17.6%      -0.5 [ -1.2, +0.1]   24.7%      7.7%   68.3%            64    417    9.8%  -2.4 [ -3.0, -1.8]
+(c) 1 most popular                18.1%      +0.0 [ +0.0, +0.0]   25.0%      7.7%   68.0%            64    368   12.2%  +0.0 [ +0.0, +0.0]
+(c) 2 best rated                  12.6%      -5.5 [ -6.4, -4.7]   17.3%      7.0%   70.9%            46    301    2.8%  -9.4 [-10.3, -8.6]
+(c) 3 best mix of 1 and 2         18.1%      +0.0 [ +0.0, +0.0]   25.0%      7.7%   68.0%            64    368   12.2%  +0.0 [ +0.0, +0.0]
+(c) 4 mix, tapped group only      16.9%      -1.2 [ -1.8, -0.4]   22.5%      7.3%   69.3%           148    681   13.5%  +1.3 [ +0.6, +2.0]
+(c) 5 neighbours alone            18.8%      +0.7 [ -0.3, +1.7]   25.5%      6.7%   70.0%           117   1029   12.5%  +0.3 [ -0.7, +1.1]
+(c) 5 neighbours + mix            19.2%      +1.1 [ +0.3, +1.9]   25.8%      7.1%   69.3%            85    458   12.1%  -0.1 [ -0.9, +0.6]
+(c) 6 EASE alone                  15.0%      -3.1 [ -4.2, -2.0]   21.2%      6.8%   67.2%           455   1478   18.9%  +6.7 [ +5.7, +7.7]
+(c) 6 EASE + mix                  18.6%      +0.5 [ -0.5, +1.5]   25.4%      7.4%   68.6%           202    621   17.4%  +5.2 [ +4.3, +6.1]
+(c) 7 similar tags alone           9.8%      -8.3 [ -9.3, -7.2]   13.7%      7.7%   67.9%           808   2736    9.7%  -2.5 [ -3.4, -1.6]
+(c) 7 similar tags + mix          19.1%      +1.0 [ +0.3, +1.8]   25.6%      7.0%   69.3%            75    427   12.0%  -0.2 [ -0.9, +0.5]
+
+True tap against random tap (hit@3)
+(a) 4 mix, tapped group only     true  30.0%  random  22.3%  true minus random  +7.7 [ +6.7, +8.6]
+(a) 5 neighbours alone           true  22.4%  random  15.3%  true minus random  +7.1 [ +6.2, +7.9]
+(a) 5 neighbours + mix           true  31.0%  random  29.6%  true minus random  +1.4 [ +0.7, +2.0]
+(a) 6 EASE alone                 true  13.4%  random   9.7%  true minus random  +3.7 [ +3.0, +4.4]
+(a) 6 EASE + mix                 true  23.6%  random  22.0%  true minus random  +1.6 [ +0.8, +2.4]
+(a) 7 similar tags alone         true   7.5%  random   4.9%  true minus random  +2.5 [ +2.1, +3.1]
+(a) 7 similar tags + mix         true  30.2%  random  30.2%  true minus random  -0.0 [ -0.6, +0.6]
+(b) 4 mix, tapped group only     true  30.0%  random  22.3%  true minus random  +7.7 [ +6.7, +8.6]
+(b) 5 neighbours alone           true  26.7%  random  22.1%  true minus random  +4.5 [ +3.7, +5.4]
+(b) 5 neighbours + mix           true  32.1%  random  31.4%  true minus random  +0.7 [ +0.2, +1.2]
+(b) 6 EASE alone                 true  19.5%  random  16.1%  true minus random  +3.4 [ +2.8, +4.1]
+(b) 6 EASE + mix                 true  28.2%  random  27.9%  true minus random  +0.3 [ -0.4, +0.9]
+(b) 7 similar tags alone         true  11.4%  random   9.3%  true minus random  +2.2 [ +1.6, +2.7]
+(b) 7 similar tags + mix         true  31.8%  random  31.8%  true minus random  +0.0 [ -0.5, +0.5]
+(c) 4 mix, tapped group only     true  30.0%  random  22.3%  true minus random  +7.7 [ +6.7, +8.6]
+(c) 5 neighbours alone           true  33.8%  random  33.2%  true minus random  +0.6 [ -0.0, +1.1]
+(c) 5 neighbours + mix           true  33.7%  random  33.4%  true minus random  +0.3 [ -0.2, +0.8]
+(c) 6 EASE alone                 true  29.4%  random  27.9%  true minus random  +1.5 [ +1.0, +2.1]
+(c) 6 EASE + mix                 true  34.5%  random  34.4%  true minus random  +0.1 [ -0.4, +0.6]
+(c) 7 similar tags alone         true  20.1%  random  19.5%  true minus random  +0.6 [ +0.1, +1.1]
+(c) 7 similar tags + mix         true  33.9%  random  34.0%  true minus random  -0.1 [ -0.5, +0.4]
+
+The app's shape (Safe bet, Bridge, Dare) against three from the best simple list
+      simple list in the app's shape: hit@3  32.9%  gain  +1.0 [ -0.0, +1.9]
+  (a) knn blend    shape hit@3  32.3%  gain  +0.4 [ -0.6, +1.4]  against same method's top 3  +1.4 [ +0.4, +2.3]  disliked   6.7%  per slot (rounds) safe  19.8% bridge  19.8% dare  10.7%
+  (a) ease blend   shape hit@3  26.6%  gain  -5.4 [ -6.4, -4.3]  against same method's top 3  +3.0 [ +2.0, +3.9]  disliked   8.1%  per slot (rounds) safe  11.9% bridge  13.9% dare  12.3%
+  (b) knn blend    shape hit@3  33.6%  gain  +1.7 [ +0.7, +2.7]  against same method's top 3  +1.5 [ +0.6, +2.5]  disliked   6.4%  per slot (rounds) safe  20.7% bridge  20.5% dare  10.5%
+  (b) ease blend   shape hit@3  31.7%  gain  -0.3 [ -1.4, +0.9]  against same method's top 3  +3.5 [ +2.4, +4.6]  disliked   6.5%  per slot (rounds) safe  15.0% bridge  17.9% dare  12.4%
+  (c) knn blend    shape hit@3  35.7%  gain  +3.7 [ +2.7, +4.9]  against same method's top 3  +2.0 [ +1.0, +3.0]  disliked   6.4%  per slot (rounds) safe  21.4% bridge  21.8% dare  11.1%
+  (c) ease blend   shape hit@3  37.2%  gain  +5.2 [ +4.0, +6.5]  against same method's top 3  +2.7 [ +1.6, +3.7]  disliked   6.1%  per slot (rounds) safe  20.6% bridge  22.6% dare  11.9%
+
+By number of earlier likes (hit@3, gain over best simple)
+ few (5-19): 211 people; best simple  44.5%
+    (a) knn blend:  44.7%  gain  +0.2 [ -2.2, +3.1]
+    (b) knn blend:  46.7%  gain  +2.2 [ -0.2, +4.8]
+    (c) ease blend:  49.5%  gain  +5.1 [ +0.7, +9.5]
+ middle (20-99): 1,053 people; best simple  32.0%
+    (a) knn blend:  30.9%  gain  -1.1 [ -2.4, +0.1]
+    (b) knn blend:  32.0%  gain  -0.1 [ -1.2, +1.0]
+    (c) ease blend:  35.7%  gain  +3.7 [ +1.8, +5.6]
+ many (100+): 2,190 people; best simple  30.7%
+    (a) knn blend:  29.7%  gain  -1.0 [ -1.8, -0.1]
+    (b) knn blend:  30.8%  gain  +0.1 [ -0.7, +0.9]
+    (c) ease blend:  32.5%  gain  +1.8 [ +0.7, +3.0]
+[   374s] 2019 final run done
+
+Sanity checks
+ test people in training: 0 of 7,309. Latest training rating: 2018-12-31T23:59:51 (cut 2019-01-01).
+ random list hit@3   1.2%; chance says   1.3%
+ oracle that knows the targets: 100.0%
+ leak check (a), knn with test people left in training:  31.4% against  31.0% clean -> leak seen
+ leak check (b), knn with test people left in training:  32.9% against  32.1% clean -> leak seen
+ leak check (c), knn with test people left in training:  33.9% against  33.2% clean -> leak seen
+[   393s] sanity checks done
+[   414s] other cuts ready
+
+====================================================================================================
+CUT 2016-01-01: final half. 11,844 candidate films, 18,011,811 training ratings on them.
+Test people: 6,886 (both halves). Person-genre rounds drawn: 20,658; left out for no loved target in the genre: 3,805.
+Final half: 3,254 people, 8,412 rounds. Best simple list: popular (chosen on tuning half: popular).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              38.2%   +0.0 [ +0.0, +0.0]        38.2%   +0.0 [ +0.0, +0.0]        38.2%   +0.0 [ +0.0, +0.0]       
+2 best rated                29.0%   -9.2 [-10.4, -8.1]        29.0%   -9.2 [-10.4, -8.1]        29.0%   -9.2 [-10.4, -8.1]       
+3 best mix of 1 and 2       38.2%   +0.0 [ +0.0, +0.0]        38.2%   +0.0 [ +0.0, +0.0]        38.2%   +0.0 [ +0.0, +0.0]       
+4 mix, tapped group only    35.0%   -3.2 [ -4.2, -2.2]        35.0%   -3.2 [ -4.2, -2.2]        35.0%   -3.2 [ -4.2, -2.2]       
+5 neighbours alone          26.7%  -11.4 [-12.7,-10.2]        32.2%   -6.0 [ -7.2, -4.8]        38.8%   +0.6 [ -0.6, +1.8]       
+5 neighbours + mix          36.3%   -1.9 [ -2.6, -1.2]        37.6%   -0.6 [ -1.3, +0.1]        39.7%   +1.5 [ +0.6, +2.4]       
+6 EASE alone                17.8%  -20.4 [-21.7,-19.1]        25.4%  -12.8 [-14.1,-11.4]        36.3%   -1.9 [ -3.1, -0.5]       
+6 EASE + mix                31.7%   -6.4 [ -7.5, -5.5]        36.7%   -1.4 [ -2.4, -0.4]        41.9%   +3.7 [ +2.7, +4.7]       
+7 similar tags alone        12.0%  -26.2 [-27.4,-24.9]        15.8%  -22.4 [-23.7,-21.1]        25.7%  -12.5 [-13.8,-11.2]       
+7 similar tags + mix        37.3%   -0.8 [ -1.5, -0.1]        38.5%   +0.3 [ -0.4, +1.0]        40.7%   +2.6 [ +1.7, +3.4]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'knn blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  -1.9 [ -2.6, -1.2] -> FAIL
+ (b) rule 1: gain  -0.6 [ -1.3, +0.1] -> FAIL
+ (c) rule 1: gain  +3.7 [ +2.7, +4.7] -> PASS
+ (a) rule 3: disliked share of rated picks   8.0% against   7.7%, gap  +0.3 [ -0.1, +0.8] -> FAIL (more often, but within noise)
+ (b) rule 3: disliked share of rated picks   7.7% against   7.7%, gap  +0.1 [ -0.4, +0.5] -> FAIL (more often, but within noise)
+ (c) rule 3: disliked share of rated picks   7.1% against   7.7%, gap  -0.5 [ -1.2, +0.1] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  31.9%  gain  -6.3 [ -7.3, -5.3]  share of full gain kept no gain to keep    file 0.76 MB
+ (a) top  50: hit@3  33.6%  gain  -4.6 [ -5.6, -3.6]  share of full gain kept no gain to keep    file 1.82 MB
+ (a) top 100: hit@3  35.1%  gain  -3.1 [ -4.1, -2.2]  share of full gain kept no gain to keep    file 3.60 MB
+ (b) top  20: hit@3  35.3%  gain  -2.8 [ -3.8, -1.8]  share of full gain kept no gain to keep    file 0.76 MB
+ (b) top  50: hit@3  35.8%  gain  -2.3 [ -3.3, -1.3]  share of full gain kept no gain to keep    file 1.82 MB
+ (b) top 100: hit@3  36.8%  gain  -1.3 [ -2.3, -0.4]  share of full gain kept no gain to keep    file 3.60 MB
+ (c) top  20: hit@3  41.2%  gain  +3.0 [ +2.0, +4.0]  share of full gain kept   81% FAIL   file 0.76 MB
+ (c) top  50: hit@3  41.7%  gain  +3.5 [ +2.5, +4.5]  share of full gain kept   94% PASS   file 1.82 MB
+ (c) top 100: hit@3  41.9%  gain  +3.7 [ +2.7, +4.7]  share of full gain kept   99% PASS   file 3.60 MB
+[   467s] 2016-01-01 done
+
+====================================================================================================
+CUT 2021-01-01: final half. 16,815 candidate films, 25,273,252 training ratings on them.
+Test people: 7,285 (both halves). Person-genre rounds drawn: 21,855; left out for no loved target in the genre: 5,607.
+Final half: 3,369 people, 8,154 rounds. Best simple list: popular (chosen on tuning half: popular).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              31.6%   +0.0 [ +0.0, +0.0]        31.6%   +0.0 [ +0.0, +0.0]        31.6%   +0.0 [ +0.0, +0.0]       
+2 best rated                20.3%  -11.3 [-12.5,-10.2]        20.3%  -11.3 [-12.5,-10.2]        20.3%  -11.3 [-12.5,-10.2]       
+3 best mix of 1 and 2       31.6%   +0.0 [ +0.0, +0.0]        31.6%   +0.0 [ +0.0, +0.0]        31.6%   +0.0 [ +0.0, +0.0]       
+4 mix, tapped group only    29.9%   -1.7 [ -2.5, -0.8]        29.9%   -1.7 [ -2.5, -0.8]        29.9%   -1.7 [ -2.5, -0.8]       
+5 neighbours alone          17.5%  -14.0 [-15.3,-12.9]        22.7%   -8.9 [-10.1, -7.7]        29.0%   -2.6 [ -3.8, -1.4]       
+5 neighbours + mix          28.2%   -3.3 [ -4.2, -2.5]        30.0%   -1.6 [ -2.3, -0.8]        30.0%   -1.6 [ -2.6, -0.7]       
+6 EASE alone                 9.7%  -21.9 [-23.3,-20.7]        16.0%  -15.6 [-17.0,-14.3]        25.9%   -5.7 [ -7.0, -4.3]       
+6 EASE + mix                19.8%  -11.7 [-12.9,-10.7]        25.5%   -6.0 [ -7.1, -5.0]        31.6%   +0.0 [ -1.1, +1.1]       
+7 similar tags alone         5.8%  -25.8 [-27.1,-24.6]         9.2%  -22.4 [-23.7,-21.1]        16.5%  -15.1 [-16.4,-13.8]       
+7 similar tags + mix        28.1%   -3.5 [ -4.3, -2.7]        29.8%   -1.8 [ -2.5, -1.0]        30.8%   -0.7 [ -1.6, +0.1]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'knn blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  -3.3 [ -4.2, -2.5] -> FAIL
+ (b) rule 1: gain  -1.6 [ -2.3, -0.8] -> FAIL
+ (c) rule 1: gain  +0.0 [ -1.1, +1.1] -> FAIL
+ (a) rule 3: disliked share of rated picks   7.1% against   6.9%, gap  +0.2 [ -0.4, +0.7] -> FAIL (more often, but within noise)
+ (b) rule 3: disliked share of rated picks   6.9% against   6.9%, gap  -0.0 [ -0.5, +0.5] -> PASS
+ (c) rule 3: disliked share of rated picks   6.0% against   6.9%, gap  -0.9 [ -1.6, -0.1] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  22.0%  gain  -9.6 [-10.7, -8.6]  share of full gain kept no gain to keep    file 1.08 MB
+ (a) top  50: hit@3  23.1%  gain  -8.4 [ -9.6, -7.4]  share of full gain kept no gain to keep    file 2.59 MB
+ (a) top 100: hit@3  24.9%  gain  -6.7 [ -7.7, -5.7]  share of full gain kept no gain to keep    file 5.11 MB
+ (b) top  20: hit@3  25.7%  gain  -5.9 [ -7.0, -5.0]  share of full gain kept no gain to keep    file 1.08 MB
+ (b) top  50: hit@3  26.3%  gain  -5.2 [ -6.3, -4.2]  share of full gain kept no gain to keep    file 2.59 MB
+ (b) top 100: hit@3  27.5%  gain  -4.1 [ -5.1, -3.2]  share of full gain kept no gain to keep    file 5.11 MB
+ (c) top  20: hit@3  30.8%  gain  -0.8 [ -1.8, +0.3]  share of full gain kept -3060% FAIL   file 1.08 MB
+ (c) top  50: hit@3  31.1%  gain  -0.5 [ -1.6, +0.5]  share of full gain kept -2000% FAIL   file 2.59 MB
+ (c) top 100: hit@3  30.8%  gain  -0.7 [ -1.8, +0.3]  share of full gain kept -2980% FAIL   file 5.11 MB
+[   556s] 2021-01-01 done
+[   557s] finished
+
+
+## Frozen check at 2017-07-01, run once on 31 December 2026
+
+CUT 2017-07-01: final half. 13,119 candidate films, 20,281,836 training ratings on them.
+Test people: 7,954 (both halves). Person-genre rounds drawn: 23,862; left out for no loved target in the genre: 4,923.
+Final half: 3,811 people, 9,611 rounds. Best simple list: mix (chosen on tuning half: mix).
+
+hit@3, and gain in points over the best simple list [95% range]
+method                     (a) hit@3   gain [range]          (b) hit@3   gain [range]          (c) hit@3   gain [range]          
+1 most popular              33.8%   -0.0 [ -0.2, +0.1]        33.8%   -0.0 [ -0.2, +0.1]        33.8%   -0.0 [ -0.2, +0.1]       
+2 best rated                26.1%   -7.7 [ -8.7, -6.8]        26.1%   -7.7 [ -8.7, -6.8]        26.1%   -7.7 [ -8.7, -6.8]       
+3 best mix of 1 and 2       33.9%   +0.0 [ +0.0, +0.0]        33.9%   +0.0 [ +0.0, +0.0]        33.9%   +0.0 [ +0.0, +0.0]       
+4 mix, tapped group only    30.9%   -3.0 [ -3.9, -2.1]        30.9%   -3.0 [ -3.9, -2.1]        30.9%   -3.0 [ -3.9, -2.1]       
+5 neighbours alone          26.6%   -7.3 [ -8.3, -6.3]        29.2%   -4.7 [ -5.6, -3.7]        34.6%   +0.8 [ -0.2, +1.8]       
+5 neighbours + mix          33.8%   -0.0 [ -0.3, +0.2]        33.9%   +0.1 [ -0.3, +0.4]        35.5%   +1.6 [ +0.9, +2.3]       
+6 EASE alone                14.9%  -19.0 [-20.1,-17.8]        21.1%  -12.7 [-13.9,-11.6]        31.8%   -2.1 [ -3.2, -0.9]       
+6 EASE + mix                34.0%   +0.1 [ -0.1, +0.4]        34.5%   +0.7 [ +0.1, +1.2]        37.0%   +3.2 [ +2.4, +3.9]       
+7 similar tags alone        10.1%  -23.8 [-24.9,-22.6]        12.9%  -20.9 [-22.1,-19.8]        21.2%  -12.7 [-13.8,-11.5]       
+7 similar tags + mix        33.6%   -0.3 [ -0.6, +0.0]        33.6%   -0.3 [ -0.8, +0.2]        35.0%   +1.1 [ +0.4, +1.9]       
+
+Better of 5 and 6, chosen on the tuning half: {'a': 'knn blend', 'b': 'ease blend', 'c': 'ease blend'}
+
+The four rules
+ (a) rule 1 and 2: gain  -0.0 [ -0.3, +0.2] -> FAIL
+ (b) rule 1: gain  +0.7 [ +0.1, +1.2] -> PASS
+ (c) rule 1: gain  +3.2 [ +2.4, +3.9] -> PASS
+ (a) rule 3: disliked share of rated picks   7.9% against   8.0%, gap  -0.0 [ -0.2, +0.2] -> PASS
+ (b) rule 3: disliked share of rated picks   7.7% against   8.0%, gap  -0.2 [ -0.6, +0.1] -> PASS
+ (c) rule 3: disliked share of rated picks   7.3% against   8.0%, gap  -0.7 [ -1.2, -0.2] -> PASS
+
+Rule 4 and the shortened list (weights rounded to 1 byte)
+ (a) top  20: hit@3  33.8%  gain  -0.1 [ -0.4, +0.2]  share of full gain kept   n/a (no clear gain to keep)   file 0.84 MB
+ (a) top  50: hit@3  33.8%  gain  -0.0 [ -0.3, +0.2]  share of full gain kept   n/a (no clear gain to keep)   file 2.02 MB
+ (a) top 100: hit@3  33.8%  gain  -0.0 [ -0.3, +0.2]  share of full gain kept   n/a (no clear gain to keep)   file 3.99 MB
+ (b) top  20: hit@3  34.3%  gain  +0.5 [ -0.0, +1.0]  share of full gain kept   70% FAIL   file 0.84 MB
+ (b) top  50: hit@3  34.2%  gain  +0.3 [ -0.0, +0.7]  share of full gain kept   48% FAIL   file 2.02 MB
+ (b) top 100: hit@3  34.2%  gain  +0.3 [ -0.0, +0.7]  share of full gain kept   47% FAIL   file 3.99 MB
+ (c) top  20: hit@3  36.0%  gain  +2.2 [ +1.6, +2.8]  share of full gain kept   69% FAIL   file 0.84 MB
+ (c) top  50: hit@3  36.6%  gain  +2.7 [ +2.0, +3.5]  share of full gain kept   86% FAIL   file 2.02 MB
+ (c) top 100: hit@3  36.9%  gain  +3.0 [ +2.3, +3.8]  share of full gain kept   95% PASS   file 3.99 MB
+[    94s] 2017-07-01 done
+[    94s] finished

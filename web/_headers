@@ -1,0 +1,10 @@
+# Nothing is uploaded, and this makes the browser enforce it: everything comes from this site,
+# except posters. No requests elsewhere, no framing, no forms posting out.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' https://image.tmdb.org https://static.tvmaze.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+# TMDB's logo is coloured by a <style> inside the file, which the policy would block.
+/next/tmdb.svg
+  ! Content-Security-Policy

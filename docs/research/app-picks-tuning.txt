@@ -1,0 +1,479 @@
+SEARCH FOR BETTER PICK SETTINGS. 2022-01-01, tuning half only. Settings tried on group A, shortlist reported on B.
+Columns: hit@3 and hit per pick; disliked share of rated picks, all and per pick; hits outside the 50 best known;
+share of picks from 2014 on and from estimated films; different films shown over all rounds; the share of rounds
+with the most repeated film; median fame of each pick's films; then minus the list to beat, in points.
+The list: 11,173 films, 2,083 suggested. Matched to MovieLens by IMDb id: 1,952 of the suggested. Candidates at 2022-01-01 (suggested, matched, released before 2022): 1,864.
+Candidates with no views in the 12 months before (fame 0.2, last in the list to beat): 130. No film-tone quality: 0. Measured 1,259, estimated 605.
+People: 3,147 (half 0 of liked_together's test people). Later-loved candidate films: 29,878, of which 1,164 have under 20 earlier ratings, so liked_together.py would not count them; they are counted here.
+Group A: 1,570 people of the tuning half.
+Group B: 1,577 people of the tuning half.
+List to beat on A, hit@3 by share of quality: 0.4: 22.8%, 0.6: 20.6%. Used: 0.4.
+
+A. 1. Ranking quality (a now, b no upper clip, c estimates shrunk, d both). WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  rank q b                                                                                                  15.1   7.8   5.3   3.4 |  6.9  6.8  5.9  8.6 |  13.4    36   45   380   13  0.88/0.84/0.83 |     -7.6      -0.4
+  rank q c                                                                                                  17.8   8.3   6.4   5.4 |  6.2  6.7  5.6  6.5 |  14.6    28   29   439    7  0.87/0.89/0.86 |     -5.0      -1.1
+  rank q d                                                                                                  17.5   8.6   6.3   4.8 |  6.5  6.4  5.8  7.4 |  14.9    24   25   426   14  0.88/0.89/0.85 |     -5.2      -0.8
+
+A. 1. Ranking quality (a now, b no upper clip, c estimates shrunk, d both). NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         12.1   7.9   4.2   0.5 |  7.1  6.5  8.4  0.0 |   7.8    32   56   263   17  0.86/0.81/0.20 |    -10.7      -0.2
+  rank q b                                                                                                  12.0   7.9   3.9   0.7 |  6.8  6.4  7.9  2.2 |   8.3    34   57   259   17  0.86/0.76/0.20 |    -10.8      -0.5
+  rank q c                                                                                                  12.4   8.2   4.6   0.2 |  6.8  6.2  7.9  0.0 |   8.2    24   30   284   10  0.86/0.78/0.20 |    -10.3      -0.5
+  rank q d                                                                                                  12.1   8.1   4.3   0.2 |  6.5  5.8  7.8  0.0 |   8.1    22   29   286   10  0.86/0.78/0.20 |    -10.7      -0.8
+
+A. 2. Match (None: raw cosine as now; z: standardised in the pool, weight in units of 0.1). WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  match z0.0                                                                                                16.6  12.0   2.2   4.0 |  5.4  5.6  5.8  4.7 |  11.7    32   37   263   73  1.00/0.83/0.83 |     -6.2      -1.9
+  match z0.1                                                                                                20.1  11.5   7.0   4.5 |  5.5  5.4  6.1  4.7 |  14.9    37   44   280   10  0.99/0.89/0.83 |     -2.7      -1.8
+  match z0.2                                                                                                19.8  10.9   7.0   4.6 |  6.0  6.5  6.4  4.5 |  15.1    36   42   293   10  0.98/0.89/0.83 |     -3.0      -1.3
+  match z0.35                                                                                               19.3  10.5   6.9   4.6 |  6.0  6.4  6.0  5.0 |  15.0    34   40   309    9  0.95/0.89/0.85 |     -3.4      -1.3
+  match z0.5                                                                                                19.0  10.0   6.9   4.7 |  5.9  6.1  6.1  5.2 |  15.0    33   40   329    8  0.95/0.89/0.85 |     -3.7      -1.4
+  match z0.7                                                                                                18.5   9.5   6.8   4.7 |  6.1  6.4  6.3  5.5 |  14.8    33   39   340    7  0.93/0.89/0.85 |     -4.3      -1.2
+  match z1.0                                                                                                17.8   8.9   6.6   4.7 |  6.4  6.8  6.6  5.4 |  14.6    33   39   364    7  0.90/0.89/0.85 |     -4.9      -0.9
+
+A. 2. Match (None: raw cosine as now; z: standardised in the pool, weight in units of 0.1). NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         12.1   7.9   4.2   0.5 |  7.1  6.5  8.4  0.0 |   7.8    32   56   263   17  0.86/0.81/0.20 |    -10.7      -0.2
+  match z0.0                                                                                                14.0  11.9   2.2   0.5 |  6.0  6.2  5.8  0.0 |   8.2    34   56   161   71  1.00/0.83/0.20 |     -8.8      -1.3
+  match z0.1                                                                                                15.5  10.7   5.3   0.5 |  6.7  6.6  7.5  0.0 |   9.9    39   62   205   17  1.00/0.85/0.20 |     -7.2      -0.6
+  match z0.2                                                                                                14.7   9.8   5.3   0.5 |  7.0  7.1  7.4  0.0 |   9.9    37   60   220   17  0.99/0.89/0.20 |     -8.1      -0.3
+  match z0.35                                                                                               14.4   9.4   5.4   0.5 |  6.5  6.4  7.1  0.0 |  10.1    34   57   242   17  0.97/0.89/0.20 |     -8.4      -0.8
+  match z0.5                                                                                                13.9   8.7   5.6   0.5 |  6.8  6.8  7.1  0.0 |  10.1    34   57   249   17  0.95/0.89/0.20 |     -8.9      -0.5
+  match z0.7                                                                                                13.8   8.6   5.5   0.5 |  6.7  6.8  6.9  0.0 |  10.1    34   57   264   17  0.93/0.90/0.20 |     -8.9      -0.6
+  match z1.0                                                                                                12.9   7.9   5.2   0.5 |  6.8  6.8  7.2  0.0 |   9.4    31   56   272   17  0.90/0.89/0.20 |     -9.8      -0.5
+
+A. 3. Safe: fame and quality weights. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  safe fame 0.2                                                                                             16.8   8.6   5.6   4.7 |  6.1  6.4  6.1  5.7 |  13.7    35   42   443    6  0.90/0.86/0.85 |     -6.0      -1.2
+  safe fame 0.35                                                                                            17.2   9.1   5.6   4.7 |  5.8  5.7  6.1  5.7 |  14.0    36   42   434    7  0.93/0.86/0.85 |     -5.5      -1.5
+  safe fame 0.5                                                                                             17.8   9.7   5.6   4.7 |  6.1  6.5  6.1  5.4 |  14.2    36   43   431    8  0.94/0.86/0.85 |     -5.0      -1.2
+  safe fame 0.8                                                                                             18.5  10.5   5.6   4.7 |  5.7  5.7  6.1  5.4 |  14.2    38   44   427    9  0.97/0.86/0.85 |     -4.2      -1.6
+  safe q 0.6                                                                                                16.2   8.0   5.6   4.7 |  6.3  6.8  6.1  5.7 |  13.4    34   41   419    7  0.88/0.86/0.85 |     -6.5      -1.0
+  safe q 0.6, safe fame 0.2                                                                                 16.9   8.7   5.6   4.7 |  6.3  6.9  6.1  5.4 |  13.8    35   42   417    7  0.90/0.86/0.85 |     -5.9      -1.0
+  safe q 0.6, safe fame 0.35                                                                                17.2   9.0   5.6   4.7 |  6.1  6.6  6.1  5.4 |  14.0    36   42   418    7  0.93/0.86/0.85 |     -5.6      -1.2
+  safe q 0.6, safe fame 0.5                                                                                 17.9   9.9   5.6   4.7 |  5.9  6.0  6.1  5.4 |  14.3    36   43   412    8  0.95/0.86/0.85 |     -4.8      -1.4
+  safe q 0.6, safe fame 0.8                                                                                 18.6  10.6   5.6   4.7 |  5.7  5.6  6.1  5.4 |  14.3    37   44   413    9  0.97/0.86/0.85 |     -4.2      -1.6
+  safe q 1.0                                                                                                16.1   7.9   5.6   4.7 |  6.3  6.9  6.1  5.4 |  13.4    33   41   398    7  0.88/0.86/0.85 |     -6.7      -1.0
+  safe q 1.0, safe fame 0.2                                                                                 16.8   8.9   5.6   4.7 |  6.2  6.7  6.1  5.4 |  13.9    34   41   393    7  0.90/0.86/0.85 |     -5.9      -1.1
+  safe q 1.0, safe fame 0.35                                                                                17.4   9.4   5.6   4.7 |  5.9  5.9  6.1  5.4 |  14.1    35   41   396    7  0.93/0.86/0.85 |     -5.4      -1.5
+  safe q 1.0, safe fame 0.5                                                                                 18.0  10.2   5.6   4.7 |  5.8  5.8  6.1  5.4 |  14.4    35   42   400    8  0.95/0.86/0.85 |     -4.7      -1.5
+  safe q 1.0, safe fame 0.8                                                                                 18.7  10.9   5.6   4.7 |  5.9  5.9  6.1  5.5 |  14.4    37   43   403    9  0.97/0.86/0.85 |     -4.0      -1.5
+
+A. 3. Safe: fame and quality weights. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         12.1   7.9   4.2   0.5 |  7.1  6.5  8.4  0.0 |   7.8    32   56   263   17  0.86/0.81/0.20 |    -10.7      -0.2
+  safe fame 0.2                                                                                             12.9   8.8   4.2   0.5 |  6.9  6.3  8.4  0.0 |   8.2    33   58   287   17  0.90/0.81/0.20 |     -9.9      -0.4
+  safe fame 0.35                                                                                            13.6   9.5   4.2   0.5 |  6.4  5.4  8.4  0.0 |   8.6    34   59   296   17  0.93/0.81/0.20 |     -9.2      -1.0
+  safe fame 0.5                                                                                             14.1  10.0   4.2   0.5 |  6.7  6.0  8.4  0.0 |   8.8    35   59   295   17  0.94/0.81/0.20 |     -8.7      -0.6
+  safe fame 0.8                                                                                             14.8  10.8   4.2   0.5 |  6.6  6.0  8.4  0.0 |   9.0    35   60   285   17  0.97/0.81/0.20 |     -8.0      -0.7
+  safe q 0.6                                                                                                11.2   6.9   4.2   0.5 |  7.5  7.4  8.4  0.0 |   8.1    32   57   263   17  0.86/0.81/0.20 |    -11.6      +0.2
+  safe q 0.6, safe fame 0.2                                                                                 11.6   7.5   4.2   0.5 |  7.2  6.7  8.4  0.0 |   8.3    33   57   280   17  0.88/0.81/0.20 |    -11.1      -0.1
+  safe q 0.6, safe fame 0.35                                                                                12.3   8.2   4.2   0.5 |  6.7  5.9  8.4  0.0 |   8.8    33   58   283   17  0.92/0.81/0.20 |    -10.5      -0.6
+  safe q 0.6, safe fame 0.5                                                                                 13.1   9.1   4.2   0.5 |  7.4  7.1  8.4  0.0 |   9.1    35   59   291   17  0.94/0.81/0.20 |     -9.7      +0.1
+  safe q 0.6, safe fame 0.8                                                                                 14.5  10.6   4.2   0.5 |  6.9  6.4  8.4  0.0 |   9.5    35   60   286   17  0.97/0.81/0.20 |     -8.3      -0.4
+  safe q 1.0                                                                                                11.4   7.2   4.2   0.5 |  7.7  7.6  8.4  0.0 |   8.5    31   57   257   17  0.88/0.81/0.20 |    -11.3      +0.4
+  safe q 1.0, safe fame 0.2                                                                                 11.9   7.7   4.2   0.5 |  7.3  6.9  8.4  0.0 |   8.7    32   57   268   17  0.90/0.81/0.20 |    -10.9      -0.0
+  safe q 1.0, safe fame 0.35                                                                                12.6   8.6   4.2   0.5 |  7.4  7.2  8.4  0.0 |   9.1    34   58   274   17  0.93/0.81/0.20 |    -10.2      +0.1
+  safe q 1.0, safe fame 0.5                                                                                 13.0   9.0   4.2   0.5 |  7.6  7.4  8.4  0.0 |   9.2    34   58   278   17  0.94/0.81/0.20 |     -9.8      +0.3
+  safe q 1.0, safe fame 0.8                                                                                 14.1  10.2   4.2   0.5 |  7.2  6.9  8.4  0.0 |   9.5    33   57   278   17  0.97/0.81/0.20 |     -8.7      -0.1
+
+A. 4. Bridge: fame weight. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  bridge fame 0.1                                                                                           17.6   8.0   7.1   4.7 |  6.5  6.5  7.1  5.7 |  14.0    35   41   432    7  0.88/0.94/0.85 |     -5.2      -0.8
+  bridge fame 0.2                                                                                           18.0   8.0   7.9   4.7 |  6.4  6.5  6.6  5.7 |  14.1    36   41   422    7  0.88/0.95/0.85 |     -4.7      -1.0
+  bridge fame 0.35                                                                                          18.4   8.0   8.3   4.7 |  6.4  6.5  6.6  5.7 |  14.2    36   41   409    8  0.88/0.96/0.85 |     -4.3      -1.0
+  bridge fame 0.5                                                                                           18.7   8.0   8.5   4.7 |  6.2  6.5  6.3  5.7 |  14.2    37   42   409    9  0.88/0.97/0.85 |     -4.1      -1.1
+  bridge fame 0.8                                                                                           18.8   8.0   8.7   4.7 |  5.9  6.5  5.6  5.7 |  14.0    38   43   399    9  0.88/0.98/0.85 |     -3.9      -1.4
+
+A. 4. Bridge: fame weight. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         12.1   7.9   4.2   0.5 |  7.1  6.5  8.4  0.0 |   7.8    32   56   263   17  0.86/0.81/0.20 |    -10.7      -0.2
+  bridge fame 0.1                                                                                           13.5   7.9   5.6   0.5 |  7.0  6.5  7.9  0.0 |   8.7    32   56   279   15  0.86/0.94/0.20 |     -9.3      -0.3
+  bridge fame 0.2                                                                                           14.2   7.9   6.4   0.5 |  6.8  6.5  7.4  0.0 |   9.3    32   55   284   13  0.86/0.95/0.20 |     -8.6      -0.5
+  bridge fame 0.35                                                                                          14.5   7.9   6.8   0.5 |  6.7  6.5  7.1  0.0 |   9.4    33   55   279   13  0.86/0.96/0.20 |     -8.3      -0.6
+  bridge fame 0.5                                                                                           14.7   7.9   7.1   0.5 |  6.6  6.5  7.1  0.0 |   9.7    34   56   283   13  0.86/0.96/0.20 |     -8.1      -0.7
+  bridge fame 0.8                                                                                           15.1   7.9   7.6   0.5 |  6.4  6.5  6.6  0.0 |   9.4    36   57   285   13  0.86/0.98/0.20 |     -7.7      -0.9
+
+A. 5. Hear Me Out: fame penalty when nothing is told (negative: a bonus), and a fame floor then. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  dare floor 0.35                                                                                           16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  dare floor 0.5                                                                                            16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  dare penalty 0.25                                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   430    7  0.88/0.86/0.85 |     -6.6      -1.2
+  dare penalty 0.25, dare floor 0.35                                                                        16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   430    7  0.88/0.86/0.85 |     -6.6      -1.2
+  dare penalty 0.25, dare floor 0.5                                                                         16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   430    7  0.88/0.86/0.85 |     -6.6      -1.2
+  dare penalty 0.0                                                                                          16.3   8.0   5.6   4.8 |  6.1  6.5  6.1  5.6 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.2
+  dare penalty 0.0, dare floor 0.35                                                                         16.3   8.0   5.6   4.8 |  6.1  6.5  6.1  5.6 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.2
+  dare penalty 0.0, dare floor 0.5                                                                          16.3   8.0   5.6   4.8 |  6.1  6.5  6.1  5.6 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.2
+  dare penalty -0.1                                                                                         16.3   8.0   5.6   4.8 |  6.2  6.5  6.1  5.8 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.1
+  dare penalty -0.1, dare floor 0.35                                                                        16.3   8.0   5.6   4.8 |  6.2  6.5  6.1  5.8 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.1
+  dare penalty -0.1, dare floor 0.5                                                                         16.3   8.0   5.6   4.8 |  6.2  6.5  6.1  5.8 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.1
+  dare penalty -0.2                                                                                         16.3   8.0   5.6   4.8 |  6.2  6.5  6.1  5.8 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.1
+  dare penalty -0.2, dare floor 0.35                                                                        16.3   8.0   5.6   4.8 |  6.2  6.5  6.1  5.8 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.1
+  dare penalty -0.2, dare floor 0.5                                                                         16.3   8.0   5.6   4.8 |  6.2  6.5  6.1  5.8 |  13.4    34   41   428    7  0.88/0.86/0.85 |     -6.5      -1.1
+
+A. 5. Hear Me Out: fame penalty when nothing is told (negative: a bonus), and a fame floor then. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  as the app is now                                                                                         12.1   7.9   4.2   0.5 |  7.1  6.5  8.4  0.0 |   7.8    32   56   263   17  0.86/0.81/0.20 |    -10.7      -0.2
+  dare floor 0.35                                                                                           12.0   7.9   4.2   0.4 |  7.2  6.5  8.4  3.7 |   7.7    33   42   276   11  0.86/0.81/0.43 |    -10.8      -0.1
+  dare floor 0.5                                                                                            12.9   7.9   4.2   1.7 |  6.9  6.5  8.4  4.1 |   8.7    29   32   277   14  0.86/0.81/0.53 |     -9.9      -0.4
+  dare penalty 0.25                                                                                         12.6   7.9   4.2   1.4 |  6.9  6.5  8.4  3.8 |   8.5    31   52   263   17  0.86/0.81/0.20 |    -10.2      -0.4
+  dare penalty 0.25, dare floor 0.35                                                                        13.2   7.9   4.2   2.3 |  7.0  6.5  8.4  5.6 |   9.1    29   37   280   11  0.86/0.81/0.53 |     -9.5      -0.3
+  dare penalty 0.25, dare floor 0.5                                                                         13.4   7.9   4.2   2.4 |  6.9  6.5  8.4  5.0 |   9.2    29   33   278   14  0.86/0.81/0.54 |     -9.4      -0.4
+  dare penalty 0.0                                                                                          15.0   7.9   4.2   4.3 |  7.0  6.5  8.4  6.1 |  10.3    38   44   286   12  0.86/0.81/0.85 |     -7.8      -0.3
+  dare penalty 0.0, dare floor 0.35                                                                         15.2   7.9   4.2   4.6 |  6.9  6.5  8.4  5.8 |  10.4    38   43   297   12  0.86/0.81/0.85 |     -7.6      -0.4
+  dare penalty 0.0, dare floor 0.5                                                                          15.3   7.9   4.2   4.7 |  7.0  6.5  8.4  6.4 |  10.5    38   41   297   12  0.86/0.81/0.85 |     -7.4      -0.3
+  dare penalty -0.1                                                                                         18.9   7.9   4.2   8.5 |  6.3  6.5  8.4  4.8 |  11.7    43   47   297   10  0.86/0.81/1.00 |     -3.9      -1.0
+  dare penalty -0.1, dare floor 0.35                                                                        18.9   7.9   4.2   8.5 |  6.3  6.5  8.4  4.8 |  11.7    43   46   296   10  0.86/0.81/1.00 |     -3.9      -1.0
+  dare penalty -0.1, dare floor 0.5                                                                         18.9   7.9   4.2   8.5 |  6.3  6.5  8.4  4.8 |  11.8    43   46   298   10  0.86/0.81/1.00 |     -3.8      -1.0
+  dare penalty -0.2                                                                                         19.3   7.9   4.2   9.0 |  6.5  6.5  8.4  5.3 |  12.2    43   46   301   10  0.86/0.81/1.00 |     -3.4      -0.8
+  dare penalty -0.2, dare floor 0.35                                                                        19.3   7.9   4.2   9.0 |  6.5  6.5  8.4  5.3 |  12.2    43   46   301   10  0.86/0.81/1.00 |     -3.4      -0.8
+  dare penalty -0.2, dare floor 0.5                                                                         19.3   7.9   4.2   9.0 |  6.5  6.5  8.4  5.3 |  12.2    43   46   303   10  0.86/0.81/1.00 |     -3.4      -0.8
+
+A. 6. Combined. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.35                                                   22.3  11.4  10.3   4.2 |  5.7  5.5  6.5  4.5 |  13.4    45   50   281   17  1.00/1.00/0.83 |     -0.5      -1.6
+  match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.8                                                    22.2  11.4  10.2   4.2 |  5.9  5.5  7.0  4.5 |  13.2    46   50   279   17  1.00/1.00/0.83 |     -0.5      -1.4
+  match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.35                                                   22.2  11.2  10.3   4.2 |  5.9  5.9  6.5  4.5 |  13.1    45   50   279   17  1.00/1.00/0.83 |     -0.6      -1.4
+  match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.8                                                    22.1  11.2  10.2   4.2 |  6.1  5.9  7.0  4.5 |  13.0    46   50   277   18  1.00/1.00/0.83 |     -0.7      -1.2
+  match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.35                                                   22.2  11.3  10.3   4.2 |  5.9  5.8  6.5  4.5 |  13.3    46   50   273   17  1.00/1.00/0.83 |     -0.6      -1.5
+  match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                    22.1  11.3  10.2   4.2 |  6.1  5.8  7.0  4.5 |  13.1    46   50   271   18  1.00/1.00/0.83 |     -0.7      -1.3
+  match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.35                                                   22.3  11.8   9.7   4.4 |  5.5  5.5  5.9  4.4 |  14.1    45   50   284   16  1.00/1.00/0.83 |     -0.4      -1.9
+  match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.8                                                    22.8  11.8  10.2   4.4 |  5.7  5.5  6.6  4.4 |  13.9    45   50   282   17  1.00/1.00/0.83 |     +0.0      -1.6
+  match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.35                                                   21.8  11.3   9.7   4.2 |  5.6  5.8  5.9  4.5 |  13.5    46   50   283   16  1.00/1.00/0.83 |     -1.0      -1.7
+  match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.8                                                    22.2  11.3  10.2   4.2 |  5.8  5.8  6.6  4.5 |  13.2    45   50   281   17  1.00/1.00/0.83 |     -0.5      -1.5
+  match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.35                                                   21.8  11.3   9.7   4.2 |  5.5  5.6  5.9  4.5 |  13.6    45   50   276   17  1.00/1.00/0.83 |     -1.0      -1.8
+  match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                    22.2  11.3  10.2   4.2 |  5.8  5.6  6.6  4.5 |  13.4    45   50   275   17  1.00/1.00/0.83 |     -0.5      -1.5
+  match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.35                                                  22.4  11.8   9.8   4.4 |  5.7  5.7  6.3  4.3 |  14.9    44   49   293   16  1.00/1.00/0.83 |     -0.4      -1.6
+  match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.8                                                   22.6  11.8  10.0   4.4 |  5.4  5.7  5.5  4.3 |  14.5    45   49   291   17  1.00/1.00/0.83 |     -0.2      -1.9
+  match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.35                                                  22.2  11.6   9.8   4.4 |  5.8  6.0  6.3  4.4 |  14.4    45   49   288   16  1.00/1.00/0.83 |     -0.6      -1.5
+  match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.8                                                   22.4  11.6  10.0   4.4 |  5.5  6.0  5.5  4.4 |  14.0    45   50   285   17  1.00/1.00/0.83 |     -0.3      -1.8
+  match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.35                                                  22.2  11.7   9.8   4.4 |  5.7  5.6  6.3  4.4 |  14.5    45   49   283   16  1.00/1.00/0.83 |     -0.5      -1.7
+  match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                   22.4  11.7  10.0   4.4 |  5.4  5.6  5.5  4.4 |  14.1    45   50   281   17  1.00/1.00/0.83 |     -0.3      -1.9
+  rank q c, match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.35                                         25.2  13.0  12.0   4.6 |  6.2  5.8  6.5  6.3 |  15.5    34   34   255   17  1.00/1.00/0.85 |     +2.5      -1.1
+  rank q c, match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.8                                          25.1  13.0  11.8   4.6 |  6.1  5.8  6.4  6.3 |  15.0    35   35   257   17  1.00/1.00/0.85 |     +2.3      -1.2
+  rank q c, match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.35                                         25.1  12.8  12.0   4.6 |  6.1  5.8  6.5  6.1 |  15.2    34   34   253   17  1.00/1.00/0.85 |     +2.4      -1.2
+  rank q c, match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.8                                          24.9  12.8  11.8   4.6 |  6.1  5.8  6.4  6.1 |  14.8    35   35   255   17  1.00/1.00/0.85 |     +2.2      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.35                                         25.0  12.7  12.0   4.6 |  6.2  5.8  6.5  6.3 |  15.3    34   34   246   17  1.00/1.00/0.85 |     +2.2      -1.1
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8                                          24.8  12.7  11.8   4.6 |  6.1  5.8  6.4  6.3 |  14.9    35   35   249   17  1.00/1.00/0.85 |     +2.1      -1.2
+  rank q c, match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.35                                         24.5  13.1  11.1   4.7 |  5.8  5.5  5.9  6.0 |  15.8    35   35   260   15  1.00/1.00/0.85 |     +1.8      -1.6
+  rank q c, match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.8                                          25.2  13.1  11.8   4.7 |  6.0  5.5  6.5  6.0 |  15.6    35   35   259   16  1.00/1.00/0.85 |     +2.4      -1.3
+  rank q c, match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.35                                         24.3  12.9  11.1   4.6 |  5.9  5.8  5.9  6.0 |  15.4    35   35   262   15  1.00/1.00/0.85 |     +1.5      -1.4
+  rank q c, match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.8                                          25.0  12.9  11.8   4.6 |  6.1  5.8  6.5  6.0 |  15.2    35   35   260   16  1.00/1.00/0.85 |     +2.2      -1.2
+  rank q c, match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.35                                         24.3  13.0  11.1   4.6 |  6.0  5.8  5.9  6.3 |  15.5    35   36   256   15  1.00/1.00/0.85 |     +1.5      -1.3
+  rank q c, match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.8                                          25.0  13.0  11.8   4.6 |  6.2  5.8  6.5  6.3 |  15.3    35   35   255   16  1.00/1.00/0.85 |     +2.2      -1.1
+  rank q c, match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.35                                        24.4  13.0  11.0   4.8 |  5.7  5.6  5.8  5.6 |  16.2    35   35   271   15  1.00/1.00/0.85 |     +1.6      -1.6
+  rank q c, match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.8                                         24.6  13.0  11.1   4.8 |  5.7  5.6  5.7  5.6 |  16.0    35   35   267   15  1.00/1.00/0.85 |     +1.9      -1.6
+  rank q c, match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.35                                        24.3  12.9  11.0   4.8 |  5.7  5.7  5.8  5.7 |  15.8    35   36   269   15  1.00/1.00/0.85 |     +1.5      -1.6
+  rank q c, match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.8                                         24.5  12.9  11.1   4.8 |  5.7  5.7  5.7  5.7 |  15.6    36   36   263   15  1.00/1.00/0.85 |     +1.7      -1.6
+  rank q c, match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.35                                        24.2  12.9  11.0   4.8 |  5.7  5.6  5.8  5.7 |  15.9    35   35   262   15  1.00/1.00/0.85 |     +1.4      -1.6
+  rank q c, match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.8                                         24.4  12.9  11.1   4.8 |  5.7  5.6  5.7  5.7 |  15.7    35   36   258   15  1.00/1.00/0.85 |     +1.7      -1.6
+  safe q 1.0, safe fame 0.8, bridge fame 0.8                                                                21.2  10.9   8.7   4.7 |  5.7  5.9  5.6  5.5 |  15.1    41   45   353   14  0.97/0.98/0.85 |     -1.6      -1.6
+  match z0.0, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                    20.4  12.1   7.0   4.0 |  6.8  5.9  9.3  4.7 |  13.9    57   62   268   74  1.00/1.00/0.83 |     -2.3      -0.5
+  rank q c, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                      23.2  12.0   9.3   5.3 |  5.9  6.1  5.8  6.1 |  16.4    34   34   341   11  0.95/0.98/0.86 |     +0.4      -1.4
+  rank q c, match z0.0, safe q 1.0, safe fame 0.8, bridge fame 0.8                                          21.0  12.3   7.0   4.5 |  6.9  6.0  8.4  6.4 |  14.4    54   55   243   74  1.00/1.00/0.85 |     -1.8      -0.5
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.25                       24.8  12.7  11.8   4.5 |  6.1  5.8  6.4  6.3 |  14.8    35   35   243   17  1.00/1.00/0.85 |     +2.0      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.25, dare floor 0.5       24.8  12.7  11.8   4.5 |  6.1  5.8  6.4  6.3 |  14.8    35   35   243   17  1.00/1.00/0.85 |     +2.0      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.0                        24.8  12.7  11.8   4.6 |  6.2  5.8  6.4  6.5 |  14.9    35   35   239   17  1.00/1.00/0.85 |     +2.1      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.0, dare floor 0.5        24.8  12.7  11.8   4.6 |  6.2  5.8  6.4  6.5 |  14.9    35   35   239   17  1.00/1.00/0.85 |     +2.1      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty -0.1                       24.8  12.7  11.8   4.6 |  6.1  5.8  6.4  6.4 |  14.9    35   35   239   17  1.00/1.00/0.85 |     +2.1      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty -0.1, dare floor 0.5       24.8  12.7  11.8   4.6 |  6.1  5.8  6.4  6.4 |  14.9    35   35   239   17  1.00/1.00/0.85 |     +2.1      -1.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty -0.2, dare floor 0.5       24.8  12.7  11.8   4.6 |  6.1  5.8  6.4  6.4 |  14.9    35   35   239   17  1.00/1.00/0.85 |     +2.1      -1.2
+
+A. 6. Combined. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.35                                                   18.2  10.7   9.1   0.5 |  6.3  6.2  6.6  0.0 |   9.4    48   69   171   22  1.00/1.00/0.20 |     -4.5      -1.0
+  match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.8                                                    18.3  10.7   9.1   0.5 |  6.7  6.2  7.4  0.0 |   9.3    48   69   169   22  1.00/1.00/0.20 |     -4.5      -0.7
+  match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.35                                                   18.3  10.8   9.1   0.5 |  6.3  6.3  6.6  0.0 |   9.5    48   69   164   22  1.00/1.00/0.20 |     -4.5      -1.0
+  match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.8                                                    18.3  10.8   9.1   0.5 |  6.7  6.3  7.4  0.0 |   9.3    48   69   160   22  1.00/1.00/0.20 |     -4.5      -0.6
+  match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.35                                                   18.2  10.7   9.1   0.5 |  6.4  6.5  6.6  0.0 |   9.4    48   70   173   22  1.00/1.00/0.20 |     -4.6      -0.9
+  match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                    18.2  10.7   9.1   0.5 |  6.8  6.5  7.4  0.0 |   9.2    48   70   170   22  1.00/1.00/0.20 |     -4.6      -0.5
+  match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.35                                                   18.1  10.7   9.2   0.5 |  6.1  6.2  6.3  0.0 |   9.7    47   69   182   14  1.00/1.00/0.20 |     -4.7      -1.2
+  match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.8                                                    18.2  10.7   9.2   0.5 |  6.4  6.2  6.9  0.0 |   9.4    48   69   177   22  1.00/1.00/0.20 |     -4.5      -0.9
+  match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.35                                                   18.3  10.8   9.2   0.5 |  6.1  6.1  6.3  0.0 |   9.7    47   69   177   14  1.00/1.00/0.20 |     -4.5      -1.2
+  match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.8                                                    18.4  10.8   9.2   0.5 |  6.4  6.1  6.9  0.0 |   9.4    48   69   171   22  1.00/1.00/0.20 |     -4.4      -0.9
+  match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.35                                                   18.2  10.8   9.2   0.5 |  6.1  6.2  6.3  0.0 |   9.7    47   69   176   14  1.00/1.00/0.20 |     -4.5      -1.2
+  match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                    18.4  10.8   9.2   0.5 |  6.4  6.2  6.9  0.0 |   9.5    48   69   172   22  1.00/1.00/0.20 |     -4.4      -0.9
+  match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.35                                                  18.7  11.0   9.3   0.5 |  6.1  6.3  6.1  0.0 |  10.9    45   66   200   14  1.00/1.00/0.20 |     -4.1      -1.2
+  match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.8                                                   18.6  11.0   9.3   0.5 |  6.2  6.3  6.3  0.0 |  10.3    46   68   191   15  1.00/1.00/0.20 |     -4.2      -1.1
+  match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.35                                                  18.4  10.8   9.3   0.5 |  5.9  6.0  6.1  0.0 |  10.3    46   67   193   14  1.00/1.00/0.20 |     -4.4      -1.4
+  match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.8                                                   18.3  10.8   9.3   0.5 |  6.0  6.0  6.3  0.0 |   9.7    47   69   182   16  1.00/1.00/0.20 |     -4.5      -1.3
+  match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.35                                                  18.3  10.7   9.3   0.5 |  6.0  6.2  6.1  0.0 |  10.3    46   67   192   14  1.00/1.00/0.20 |     -4.5      -1.3
+  match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                   18.2  10.7   9.3   0.5 |  6.2  6.2  6.3  0.0 |   9.7    47   69   182   16  1.00/1.00/0.20 |     -4.6      -1.2
+  rank q c, match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.35                                         21.0  12.5  11.1   0.2 |  6.7  6.2  7.3  0.0 |  10.8    35   39   175   18  1.00/1.00/0.20 |     -1.8      -0.6
+  rank q c, match z0.1, safe q 0.6, safe fame 0.5, bridge fame 0.8                                          21.0  12.5  11.0   0.2 |  6.8  6.2  7.5  0.0 |  10.5    35   40   178   18  1.00/1.00/0.20 |     -1.7      -0.5
+  rank q c, match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.35                                         20.9  12.4  11.1   0.2 |  6.6  6.0  7.3  0.0 |  10.7    35   39   169   18  1.00/1.00/0.20 |     -1.9      -0.7
+  rank q c, match z0.1, safe q 0.6, safe fame 0.8, bridge fame 0.8                                          21.0  12.4  11.0   0.2 |  6.7  6.0  7.5  0.0 |  10.5    35   39   170   18  1.00/1.00/0.20 |     -1.8      -0.6
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.35                                         20.7  12.1  11.1   0.2 |  6.6  6.0  7.3  0.0 |  10.7    35   39   175   18  1.00/1.00/0.20 |     -2.1      -0.7
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8                                          20.7  12.1  11.0   0.2 |  6.7  6.0  7.5  0.0 |  10.4    35   40   177   18  1.00/1.00/0.20 |     -2.0      -0.6
+  rank q c, match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.35                                         19.8  12.1  10.2   0.2 |  6.2  5.9  6.5  0.0 |  10.9    36   40   187   15  1.00/1.00/0.20 |     -2.9      -1.1
+  rank q c, match z0.2, safe q 0.6, safe fame 0.5, bridge fame 0.8                                          20.4  12.1  10.9   0.2 |  6.5  5.9  7.3  0.0 |  10.5    35   39   184   17  1.00/1.00/0.20 |     -2.4      -0.8
+  rank q c, match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.35                                         20.0  12.4  10.2   0.2 |  6.2  6.0  6.5  0.0 |  10.9    36   40   187   15  1.00/1.00/0.20 |     -2.7      -1.1
+  rank q c, match z0.2, safe q 0.6, safe fame 0.8, bridge fame 0.8                                          20.7  12.4  10.9   0.2 |  6.6  6.0  7.3  0.0 |  10.6    35   39   181   17  1.00/1.00/0.20 |     -2.1      -0.7
+  rank q c, match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.35                                         20.1  12.4  10.2   0.2 |  6.2  6.0  6.5  0.0 |  10.9    36   41   184   15  1.00/1.00/0.20 |     -2.7      -1.1
+  rank q c, match z0.2, safe q 1.0, safe fame 0.8, bridge fame 0.8                                          20.7  12.4  10.9   0.2 |  6.6  6.0  7.3  0.0 |  10.6    35   39   181   17  1.00/1.00/0.20 |     -2.1      -0.7
+  rank q c, match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.35                                        20.1  12.5   9.8   0.2 |  6.2  5.8  6.6  0.0 |  11.8    35   39   199   12  1.00/1.00/0.20 |     -2.6      -1.2
+  rank q c, match z0.35, safe q 0.6, safe fame 0.5, bridge fame 0.8                                         20.2  12.5  10.1   0.2 |  6.4  5.8  7.2  0.0 |  11.4    35   39   194   16  1.00/1.00/0.20 |     -2.5      -0.9
+  rank q c, match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.35                                        19.9  12.4   9.8   0.2 |  6.1  5.8  6.6  0.0 |  11.1    36   40   196   13  1.00/1.00/0.20 |     -2.9      -1.2
+  rank q c, match z0.35, safe q 0.6, safe fame 0.8, bridge fame 0.8                                         20.0  12.4  10.1   0.2 |  6.4  5.8  7.2  0.0 |  10.7    36   40   189   17  1.00/1.00/0.20 |     -2.7      -0.9
+  rank q c, match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.35                                        19.6  12.0   9.8   0.2 |  6.2  5.9  6.6  0.0 |  11.2    36   40   191   13  1.00/1.00/0.20 |     -3.1      -1.1
+  rank q c, match z0.35, safe q 1.0, safe fame 0.8, bridge fame 0.8                                         19.7  12.0  10.1   0.2 |  6.5  5.9  7.2  0.0 |  10.8    36   40   189   17  1.00/1.00/0.20 |     -3.0      -0.8
+  safe q 1.0, safe fame 0.8, bridge fame 0.8                                                                16.9  10.2   7.6   0.5 |  6.6  6.9  6.6  0.0 |  11.2    37   59   274   13  0.97/0.98/0.20 |     -5.8      -0.7
+  match z0.0, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                    17.7  12.0   7.0   0.5 |  7.4  6.3  9.3  0.0 |  10.4    59   81   160   76  1.00/1.00/0.20 |     -5.0      +0.1
+  rank q c, safe q 1.0, safe fame 0.8, bridge fame 0.8                                                      17.3  10.3   8.3   0.2 |  6.7  6.9  6.7  0.0 |  11.5    29   34   277   13  0.95/0.98/0.20 |     -5.4      -0.6
+  rank q c, match z0.0, safe q 1.0, safe fame 0.8, bridge fame 0.8                                          17.7  12.2   7.0   0.2 |  7.1  6.2  8.4  0.0 |  10.3    55   60   164   76  1.00/1.00/0.20 |     -5.1      -0.2
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.25                       21.6  12.1  11.0   1.6 |  6.6  6.0  7.5  4.2 |  11.6    35   36   183   18  1.00/1.00/0.42 |     -1.1      -0.8
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.25, dare floor 0.5       21.9  12.1  11.0   2.2 |  6.7  6.0  7.5  6.0 |  11.9    34   34   194   18  1.00/1.00/0.54 |     -0.8      -0.7
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.0                        23.3  12.1  11.0   4.2 |  6.7  6.0  7.5  6.8 |  13.4    37   37   199   18  1.00/1.00/0.85 |     +0.5      -0.6
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty 0.0, dare floor 0.5        23.3  12.1  11.0   4.2 |  6.7  6.0  7.5  6.8 |  13.4    37   37   198   18  1.00/1.00/0.85 |     +0.5      -0.6
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty -0.1                       25.6  12.1  11.0   7.5 |  6.4  6.0  7.5  5.4 |  14.5    43   43   197   20  1.00/1.00/0.95 |     +2.8      -0.9
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty -0.1, dare floor 0.5       25.6  12.1  11.0   7.5 |  6.4  6.0  7.5  5.4 |  14.5    43   43   198   20  1.00/1.00/0.95 |     +2.8      -0.9
+  rank q c, match z0.1, safe q 1.0, safe fame 0.8, bridge fame 0.8, dare penalty -0.2, dare floor 0.5       25.9  12.1  11.0   8.1 |  6.5  6.0  7.5  5.7 |  14.9    43   43   198   20  1.00/1.00/0.96 |     +3.2      -0.9
+
+A. 7. Past the asked range (diagnostic). WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  rank q c, match z0.0, safe q 1.0, safe fame 1.5, bridge fame 1.5                                          21.0  12.3   7.0   4.5 |  7.0  6.3  8.4  6.2 |  14.2    54   54   249   74  1.00/1.00/0.85 |     -1.8      -0.3
+  rank q c, match z0.0, safe q 1.0, safe fame 3.0, bridge fame 3.0                                          21.1  12.6   7.0   4.5 |  7.6  6.8  9.5  6.4 |  13.8    56   56   251   75  1.00/1.00/0.85 |     -1.6      +0.3
+  rank q c, match z0.1, safe q 1.0, safe fame 1.5, bridge fame 1.5                                          24.9  12.8  11.8   4.5 |  6.3  6.1  6.6  6.1 |  14.7    35   35   253   17  1.00/1.00/0.85 |     +2.2      -1.0
+  rank q c, match z0.1, safe q 1.0, safe fame 3.0, bridge fame 3.0                                          25.0  13.0  11.8   4.5 |  6.6  6.6  6.8  6.4 |  14.3    37   37   253   17  1.00/1.00/0.85 |     +2.3      -0.7
+
+A. 7. Past the asked range (diagnostic). NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  rank q c, match z0.0, safe q 1.0, safe fame 1.5, bridge fame 1.5                                          17.8  12.3   7.0   0.2 |  7.2  6.4  8.4  0.0 |  10.1    55   59   159   76  1.00/1.00/0.20 |     -5.0      -0.2
+  rank q c, match z0.0, safe q 1.0, safe fame 3.0, bridge fame 3.0                                          18.2  12.7   7.0   0.2 |  7.6  6.3  9.5  0.0 |  10.1    56   60   155   76  1.00/1.00/0.20 |     -4.6      +0.3
+  rank q c, match z0.1, safe q 1.0, safe fame 1.5, bridge fame 1.5                                          21.0  12.4  11.1   0.2 |  6.7  6.1  7.3  0.0 |  10.3    35   40   164   18  1.00/1.00/0.20 |     -1.8      -0.7
+  rank q c, match z0.1, safe q 1.0, safe fame 3.0, bridge fame 3.0                                          21.2  12.6  11.1   0.2 |  6.8  6.1  7.7  0.0 |  10.2    36   40   156   18  1.00/1.00/0.20 |     -1.6      -0.5
+
+A. 8. The shortlist. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  S0 the app now                                                                                            16.2   8.0   5.6   4.7 |  6.1  6.5  6.1  5.7 |  13.4    34   41   434    7  0.88/0.86/0.85 |     -6.5      -1.2
+  S1 match: small, standardised                                                                             20.1  11.5   7.0   4.5 |  5.5  5.4  6.1  4.7 |  14.9    37   44   280   10  0.99/0.89/0.83 |     -2.7      -1.8
+  S2 S1 + estimates' quality unstretched                                                                    22.1  12.7   7.8   5.0 |  6.1  5.4  7.3  6.1 |  16.1    30   30   256   11  0.99/0.89/0.85 |     -0.7      -1.2
+  S3 S2 + a little fame on safe and bridge                                                                  24.7  13.0  11.5   4.8 |  5.7  5.4  5.8  6.2 |  16.5    34   35   253   15  1.00/1.00/0.85 |     +2.0      -1.6
+  S4 S2 + more fame on safe and bridge                                                                      25.2  13.0  12.0   4.6 |  6.2  5.8  6.5  6.3 |  15.5    34   34   255   17  1.00/1.00/0.85 |     +2.5      -1.1
+  S5 S4 + dare: penalty .25, floor .5                                                                       25.2  13.0  12.0   4.5 |  6.2  5.8  6.5  6.3 |  15.5    34   34   249   17  1.00/1.00/0.85 |     +2.4      -1.1
+  S6 S4 + dare: no penalty, floor .5                                                                        25.2  13.0  12.0   4.6 |  6.2  5.8  6.5  6.5 |  15.5    34   34   245   17  1.00/1.00/0.85 |     +2.5      -1.1
+  S7 S4 + dare: bonus for fame .1                                                                           25.2  13.0  12.0   4.6 |  6.2  5.8  6.5  6.4 |  15.5    34   35   245   17  1.00/1.00/0.85 |     +2.5      -1.1
+  S8 S6 with match .35 (more variety)                                                                       24.4  13.0  11.0   4.8 |  5.7  5.6  5.8  5.8 |  16.2    35   35   262   15  1.00/1.00/0.85 |     +1.6      -1.6
+
+A. 8. The shortlist. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          22.8   9.6   9.2   8.2 |  7.3  6.7  7.0  8.3 |  12.8     2    2   186   38  0.98/1.00/0.95 |     +0.0      +0.0
+  S0 the app now                                                                                            12.1   7.9   4.2   0.5 |  7.1  6.5  8.4  0.0 |   7.8    32   56   263   17  0.86/0.81/0.20 |    -10.7      -0.2
+  S1 match: small, standardised                                                                             15.5  10.7   5.3   0.5 |  6.7  6.6  7.5  0.0 |   9.9    39   62   205   17  1.00/0.85/0.20 |     -7.2      -0.6
+  S2 S1 + estimates' quality unstretched                                                                    16.8  12.0   6.2   0.2 |  6.6  6.1  7.7  0.0 |  10.8    30   34   205    9  1.00/0.86/0.20 |     -5.9      -0.7
+  S3 S2 + a little fame on safe and bridge                                                                  20.5  12.3  10.6   0.2 |  5.9  5.5  6.4  0.0 |  12.1    35   39   189   13  1.00/1.00/0.20 |     -2.3      -1.4
+  S4 S2 + more fame on safe and bridge                                                                      21.0  12.5  11.1   0.2 |  6.7  6.2  7.3  0.0 |  10.8    35   39   175   18  1.00/1.00/0.20 |     -1.8      -0.6
+  S5 S4 + dare: penalty .25, floor .5                                                                       22.2  12.5  11.1   2.2 |  6.7  6.2  7.3  6.0 |  12.3    34   34   193   18  1.00/1.00/0.54 |     -0.6      -0.7
+  S6 S4 + dare: no penalty, floor .5                                                                        23.6  12.5  11.1   4.2 |  6.7  6.2  7.3  6.8 |  13.8    37   37   196   18  1.00/1.00/0.85 |     +0.8      -0.6
+  S7 S4 + dare: bonus for fame .1                                                                           26.0  12.5  11.1   7.6 |  6.4  6.2  7.3  5.2 |  14.9    43   43   196   20  1.00/1.00/0.95 |     +3.2      -1.0
+  S8 S6 with match .35 (more variety)                                                                       23.0  12.5   9.8   4.4 |  6.2  5.8  6.6  6.0 |  14.7    37   37   217   12  1.00/1.00/0.85 |     +0.2      -1.1
+
+Settings tried on A: 101.
+
+====================================================================================================
+GROUP B
+
+B. Everyone on B: 1,265 people, 4,000 rounds. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          21.3   9.4   8.4   7.8 |  5.3  4.6  3.6  7.8 |  12.5     2    2   191   37  0.96/1.00/0.95 |     +0.0      +0.0
+  S0 the app now                                                                                            17.8   8.5   6.0   5.3 |  6.5  5.3  6.0  8.9 |  14.4    33   40   435    7  0.87/0.85/0.85 |     -3.5      +1.3
+  S1 match: small, standardised                                                                             19.6  10.9   6.7   4.7 |  6.5  5.0  6.4  9.9 |  14.9    36   43   278    9  0.99/0.88/0.83 |     -1.7      +1.2
+  S2 S1 + estimates' quality unstretched                                                                    22.0  12.3   7.6   5.4 |  5.8  4.2  4.7 10.3 |  15.9    29   29   254   10  0.98/0.89/0.85 |     +0.6      +0.5
+  S3 S2 + a little fame on safe and bridge                                                                  24.4  12.9  10.4   5.1 |  5.9  4.6  5.2 10.2 |  15.6    34   34   248   15  1.00/1.00/0.85 |     +3.0      +0.6
+  S4 S2 + more fame on safe and bridge                                                                      24.5  13.1  10.8   4.9 |  5.9  4.3  5.3 10.6 |  14.6    34   34   251   17  1.00/1.00/0.85 |     +3.2      +0.6
+  S5 S4 + dare: penalty .25, floor .5                                                                       24.6  13.1  10.8   5.0 |  5.9  4.3  5.3 10.5 |  14.7    34   34   247   17  1.00/1.00/0.85 |     +3.3      +0.6
+  S6 S4 + dare: no penalty, floor .5                                                                        24.6  13.1  10.8   5.1 |  5.9  4.3  5.3 10.6 |  14.7    34   35   243   17  1.00/1.00/0.85 |     +3.3      +0.7
+  S7 S4 + dare: bonus for fame .1                                                                           24.7  13.1  10.8   5.3 |  5.9  4.3  5.3 10.8 |  14.8    34   35   243   17  1.00/1.00/0.85 |     +3.4      +0.7
+  S8 S6 with match .35 (more variety)                                                                       24.0  12.6  10.1   5.5 |  5.7  4.1  5.1 10.2 |  15.5    35   35   260   15  1.00/1.00/0.85 |     +2.6      +0.5
+  Minus the list to beat, in points [95% range, resampling people]
+                                              hit@3                 safe                  bridge                dare                  disliked              dis. safe             dis. bridge           dis. dare             
+  S0 the app now                               -3.5 [ -5.6, -1.5]    -0.9 [ -2.3, +0.5]    -2.4 [ -3.8, -1.0]    -2.5 [ -3.7, -1.4]    +1.3 [ -0.6, +3.1]    +0.8 [ -1.7, +3.4]    +2.4 [ -1.5, +6.4]    +1.1 [ -2.3, +4.5]   
+  S1 match: small, standardised                -1.7 [ -3.7, +0.3]    +1.5 [ +0.1, +2.8]    -1.8 [ -3.2, -0.4]    -3.1 [ -4.2, -2.0]    +1.2 [ -0.7, +3.3]    +0.4 [ -1.9, +2.7]    +2.8 [ -1.2, +6.8]    +2.0 [ -1.4, +5.6]   
+  S2 S1 + estimates' quality unstretched       +0.6 [ -1.3, +2.5]    +2.9 [ +1.6, +4.2]    -0.8 [ -2.3, +0.6]    -2.4 [ -3.5, -1.3]    +0.5 [ -1.3, +2.4]    -0.3 [ -2.4, +1.7]    +1.2 [ -2.4, +4.6]    +2.4 [ -0.8, +5.7]   
+  S3 S2 + a little fame on safe and bridge     +3.0 [ +1.0, +5.0]    +3.4 [ +2.0, +4.8]    +1.9 [ +0.5, +3.4]    -2.7 [ -3.8, -1.6]    +0.6 [ -1.2, +2.4]    +0.0 [ -2.1, +2.1]    +1.6 [ -1.9, +4.7]    +2.4 [ -1.0, +5.7]   
+  S4 S2 + more fame on safe and bridge         +3.2 [ +1.1, +5.2]    +3.7 [ +2.3, +5.0]    +2.4 [ +0.9, +3.9]    -2.9 [ -3.9, -1.8]    +0.6 [ -1.2, +2.5]    -0.2 [ -2.2, +1.9]    +1.7 [ -1.7, +4.6]    +2.8 [ -0.5, +6.2]   
+  S5 S4 + dare: penalty .25, floor .5          +3.3 [ +1.2, +5.2]    +3.7 [ +2.3, +5.0]    +2.4 [ +0.9, +3.9]    -2.8 [ -3.8, -1.7]    +0.6 [ -1.2, +2.5]    -0.2 [ -2.2, +1.9]    +1.7 [ -1.7, +4.6]    +2.7 [ -0.6, +6.1]   
+  S6 S4 + dare: no penalty, floor .5           +3.3 [ +1.2, +5.2]    +3.7 [ +2.3, +5.0]    +2.4 [ +0.9, +3.9]    -2.7 [ -3.7, -1.6]    +0.7 [ -1.1, +2.5]    -0.2 [ -2.2, +1.9]    +1.7 [ -1.7, +4.6]    +2.8 [ -0.4, +6.1]   
+  S7 S4 + dare: bonus for fame .1              +3.4 [ +1.4, +5.4]    +3.7 [ +2.3, +5.0]    +2.4 [ +0.9, +3.9]    -2.5 [ -3.5, -1.4]    +0.7 [ -1.1, +2.6]    -0.2 [ -2.2, +1.9]    +1.7 [ -1.7, +4.6]    +2.9 [ -0.5, +6.4]   
+  S8 S6 with match .35 (more variety)          +2.6 [ +0.6, +4.6]    +3.2 [ +1.8, +4.5]    +1.7 [ +0.2, +3.1]    -2.3 [ -3.4, -1.2]    +0.5 [ -1.4, +2.3]    -0.5 [ -2.5, +1.7]    +1.5 [ -1.9, +4.5]    +2.4 [ -0.8, +5.6]   
+
+B. Everyone on B: 1,265 people, 4,000 rounds. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          21.3   9.4   8.4   7.8 |  5.3  4.6  3.6  7.8 |  12.5     2    2   191   37  0.96/1.00/0.95 |     +0.0      +0.0
+  S0 the app now                                                                                            12.3   8.1   4.2   0.7 |  6.7  7.4  5.2 10.6 |   8.1    31   56   275   18  0.86/0.78/0.20 |     -9.0      +1.5
+  S1 match: small, standardised                                                                             15.0  10.5   5.2   0.7 |  5.7  5.8  5.0 10.6 |   9.8    39   62   199   18  1.00/0.85/0.20 |     -6.3      +0.5
+  S2 S1 + estimates' quality unstretched                                                                    16.7  12.1   6.2   0.3 |  5.0  4.6  5.1 13.0 |  10.6    29   33   200   10  1.00/0.86/0.20 |     -4.6      -0.3
+  S3 S2 + a little fame on safe and bridge                                                                  20.7  13.0  10.0   0.3 |  4.9  4.9  4.7 13.0 |  10.9    34   38   180   13  1.00/1.00/0.20 |     -0.6      -0.4
+  S4 S2 + more fame on safe and bridge                                                                      21.2  13.3  10.5   0.3 |  5.1  4.7  5.2 13.0 |   9.8    34   38   165   17  1.00/1.00/0.20 |     -0.1      -0.2
+  S5 S4 + dare: penalty .25, floor .5                                                                       22.4  13.3  10.5   2.0 |  5.2  4.7  5.2  7.5 |  11.2    34   34   189   17  1.00/1.00/0.54 |     +1.1      -0.1
+  S6 S4 + dare: no penalty, floor .5                                                                        23.9  13.3  10.5   4.5 |  5.7  4.7  5.2  9.5 |  12.8    36   36   199   17  1.00/1.00/0.83 |     +2.6      +0.5
+  S7 S4 + dare: bonus for fame .1                                                                           26.7  13.3  10.5   7.9 |  6.0  4.7  5.2  9.1 |  13.8    42   42   199   20  1.00/1.00/0.95 |     +5.4      +0.7
+  S8 S6 with match .35 (more variety)                                                                       23.2  12.6   9.4   4.9 |  5.5  4.6  5.0  8.6 |  14.2    36   36   221   12  1.00/1.00/0.85 |     +1.9      +0.2
+  Minus the list to beat, in points [95% range, resampling people]
+                                              hit@3                 safe                  bridge                dare                  disliked              dis. safe             dis. bridge           dis. dare             
+  S0 the app now                               -9.0 [-11.0, -7.0]    -1.3 [ -2.7, +0.1]    -4.2 [ -5.7, -2.9]    -7.1 [ -8.1, -6.1]    +1.5 [ -0.8, +3.8]    +2.8 [ -0.3, +5.9]    +1.6 [ -2.2, +5.2]    +2.8 [ -5.2,+12.8]   
+  S1 match: small, standardised                -6.3 [ -8.2, -4.5]    +1.1 [ -0.3, +2.4]    -3.2 [ -4.7, -1.9]    -7.1 [ -8.1, -6.1]    +0.5 [ -1.4, +2.4]    +1.2 [ -1.0, +3.4]    +1.4 [ -2.2, +5.1]    +2.8 [ -5.2,+12.8]   
+  S2 S1 + estimates' quality unstretched       -4.6 [ -6.5, -2.7]    +2.7 [ +1.3, +4.0]    -2.2 [ -3.6, -0.9]    -7.5 [ -8.5, -6.6]    -0.3 [ -2.1, +1.6]    +0.1 [ -2.0, +2.1]    +1.5 [ -2.1, +5.1]    +5.2 [ -7.6,+20.5]   
+  S3 S2 + a little fame on safe and bridge     -0.6 [ -2.6, +1.4]    +3.6 [ +2.1, +5.0]    +1.6 [ +0.2, +3.0]    -7.5 [ -8.5, -6.6]    -0.4 [ -2.2, +1.4]    +0.3 [ -1.8, +2.4]    +1.1 [ -2.1, +4.0]    +5.2 [ -7.6,+20.5]   
+  S4 S2 + more fame on safe and bridge         -0.1 [ -2.2, +2.0]    +3.8 [ +2.4, +5.3]    +2.1 [ +0.7, +3.4]    -7.5 [ -8.5, -6.6]    -0.2 [ -2.0, +1.6]    +0.1 [ -2.0, +2.1]    +1.7 [ -1.6, +4.4]    +5.2 [ -7.6,+20.5]   
+  S5 S4 + dare: penalty .25, floor .5          +1.1 [ -1.1, +3.1]    +3.8 [ +2.4, +5.3]    +2.1 [ +0.7, +3.4]    -5.8 [ -6.8, -4.8]    -0.1 [ -1.8, +1.6]    +0.1 [ -2.0, +2.1]    +1.7 [ -1.6, +4.4]    -0.4 [ -4.8, +5.0]   
+  S6 S4 + dare: no penalty, floor .5           +2.6 [ +0.5, +4.7]    +3.8 [ +2.4, +5.3]    +2.1 [ +0.7, +3.4]    -3.3 [ -4.4, -2.3]    +0.5 [ -1.2, +2.1]    +0.1 [ -2.0, +2.1]    +1.7 [ -1.6, +4.4]    +1.6 [ -2.1, +5.4]   
+  S7 S4 + dare: bonus for fame .1              +5.4 [ +3.3, +7.4]    +3.8 [ +2.4, +5.3]    +2.1 [ +0.7, +3.4]    +0.1 [ -1.1, +1.2]    +0.7 [ -1.1, +2.5]    +0.1 [ -2.0, +2.1]    +1.7 [ -1.6, +4.4]    +1.2 [ -1.9, +4.3]   
+  S8 S6 with match .35 (more variety)          +1.9 [ -0.2, +3.9]    +3.2 [ +1.8, +4.6]    +1.0 [ -0.4, +2.4]    -2.9 [ -3.9, -1.8]    +0.2 [ -1.4, +1.8]    +0.0 [ -2.1, +2.1]    +1.4 [ -1.8, +4.3]    +0.8 [ -2.8, +4.5]   
+
+B. People on B with 20+ loved films: 1,197 people, 3,761 rounds. WITH HISTORY
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          20.5   9.2   7.6   7.3 |  5.7  4.6  4.2  8.6 |  12.1     2    2   191   38  0.96/1.00/0.95 |     +0.0      +0.0
+  S0 the app now                                                                                            17.5   8.3   5.7   5.3 |  6.6  5.2  6.6  8.8 |  14.2    33   40   428    7  0.86/0.85/0.85 |     -3.0      +0.9
+  S1 match: small, standardised                                                                             19.3  10.7   6.5   4.7 |  6.7  5.0  7.0  9.8 |  14.7    36   43   272    9  0.99/0.87/0.83 |     -1.2      +1.0
+  S2 S1 + estimates' quality unstretched                                                                    21.8  12.2   7.4   5.4 |  5.8  4.0  5.2 10.2 |  15.8    29   29   248   10  0.98/0.89/0.85 |     +1.3      +0.2
+  S3 S2 + a little fame on safe and bridge                                                                  24.2  12.8  10.3   5.1 |  5.8  4.4  5.1 10.2 |  15.7    34   34   240   14  1.00/1.00/0.85 |     +3.7      +0.1
+  S4 S2 + more fame on safe and bridge                                                                      24.3  12.9  10.7   4.9 |  5.8  4.2  5.2 10.6 |  14.5    34   34   243   16  1.00/1.00/0.85 |     +3.8      +0.1
+  S5 S4 + dare: penalty .25, floor .5                                                                       24.3  12.9  10.7   4.9 |  5.8  4.2  5.2 10.6 |  14.5    34   34   243   16  1.00/1.00/0.85 |     +3.8      +0.1
+  S6 S4 + dare: no penalty, floor .5                                                                        24.3  12.9  10.7   4.9 |  5.8  4.2  5.2 10.6 |  14.5    34   34   243   16  1.00/1.00/0.85 |     +3.8      +0.1
+  S7 S4 + dare: bonus for fame .1                                                                           24.3  12.9  10.7   4.9 |  5.8  4.2  5.2 10.6 |  14.5    34   34   243   16  1.00/1.00/0.85 |     +3.8      +0.1
+  S8 S6 with match .35 (more variety)                                                                       23.8  12.5  10.0   5.3 |  5.6  3.9  5.0 10.3 |  15.5    35   35   260   14  1.00/1.00/0.85 |     +3.3      -0.1
+  Minus the list to beat, in points [95% range, resampling people]
+                                              hit@3                 safe                  bridge                dare                  disliked              dis. safe             dis. bridge           dis. dare             
+  S0 the app now                               -3.0 [ -5.2, -1.0]    -0.9 [ -2.3, +0.6]    -1.8 [ -3.3, -0.4]    -2.0 [ -3.2, -0.8]    +0.9 [ -1.0, +3.0]    +0.6 [ -2.1, +3.2]    +2.5 [ -1.7, +6.9]    +0.3 [ -3.0, +3.9]   
+  S1 match: small, standardised                -1.2 [ -3.3, +0.9]    +1.5 [ +0.1, +2.8]    -1.1 [ -2.6, +0.3]    -2.6 [ -3.8, -1.5]    +1.0 [ -1.0, +3.1]    +0.3 [ -2.2, +2.8]    +2.8 [ -1.2, +6.9]    +1.3 [ -2.2, +5.0]   
+  S2 S1 + estimates' quality unstretched       +1.3 [ -0.8, +3.3]    +3.0 [ +1.6, +4.5]    -0.2 [ -1.6, +1.3]    -1.9 [ -3.0, -0.8]    +0.2 [ -1.7, +2.2]    -0.6 [ -2.8, +1.7]    +1.0 [ -2.8, +4.7]    +1.7 [ -1.6, +5.1]   
+  S3 S2 + a little fame on safe and bridge     +3.7 [ +1.6, +5.8]    +3.6 [ +2.1, +5.0]    +2.7 [ +1.3, +4.2]    -2.3 [ -3.3, -1.2]    +0.1 [ -1.6, +2.1]    -0.2 [ -2.4, +2.0]    +1.0 [ -2.7, +4.4]    +1.6 [ -1.8, +5.3]   
+  S4 S2 + more fame on safe and bridge         +3.8 [ +1.7, +5.9]    +3.7 [ +2.3, +5.2]    +3.2 [ +1.7, +4.6]    -2.4 [ -3.5, -1.4]    +0.1 [ -1.7, +2.0]    -0.4 [ -2.7, +1.7]    +1.1 [ -2.5, +4.3]    +2.1 [ -1.4, +5.8]   
+  S5 S4 + dare: penalty .25, floor .5          +3.8 [ +1.7, +5.9]    +3.7 [ +2.3, +5.2]    +3.2 [ +1.7, +4.6]    -2.4 [ -3.5, -1.4]    +0.1 [ -1.7, +2.0]    -0.4 [ -2.7, +1.7]    +1.1 [ -2.5, +4.3]    +2.1 [ -1.4, +5.8]   
+  S6 S4 + dare: no penalty, floor .5           +3.8 [ +1.7, +5.9]    +3.7 [ +2.3, +5.2]    +3.2 [ +1.7, +4.6]    -2.4 [ -3.5, -1.4]    +0.1 [ -1.7, +2.0]    -0.4 [ -2.7, +1.7]    +1.1 [ -2.5, +4.3]    +2.1 [ -1.4, +5.8]   
+  S7 S4 + dare: bonus for fame .1              +3.8 [ +1.7, +5.9]    +3.7 [ +2.3, +5.2]    +3.2 [ +1.7, +4.6]    -2.4 [ -3.5, -1.4]    +0.1 [ -1.7, +2.0]    -0.4 [ -2.7, +1.7]    +1.1 [ -2.5, +4.3]    +2.1 [ -1.4, +5.8]   
+  S8 S6 with match .35 (more variety)          +3.3 [ +1.2, +5.3]    +3.3 [ +1.9, +4.8]    +2.4 [ +1.0, +3.9]    -2.1 [ -3.2, -1.0]    -0.1 [ -1.8, +1.8]    -0.7 [ -3.0, +1.5]    +0.9 [ -2.8, +4.2]    +1.8 [ -1.6, +5.3]   
+
+B. People on B with 20+ loved films: 1,197 people, 3,761 rounds. NEW VISITOR
+  setting                                                                                                  hit@3  safe  brdg  dare | disl safe brdg dare | out50 2014+  est films  top     fame s/b/d | hit-list disl-list
+  THE LIST TO BEAT                                                                                          20.5   9.2   7.6   7.3 |  5.7  4.6  4.2  8.6 |  12.1     2    2   191   38  0.96/1.00/0.95 |     +0.0      +0.0
+  S0 the app now                                                                                            12.3   8.2   4.2   0.8 |  6.6  7.2  5.0 10.9 |   8.1    31   56   275   18  0.86/0.78/0.20 |     -8.2      +0.9
+  S1 match: small, standardised                                                                             14.9  10.3   5.2   0.8 |  5.9  6.1  4.8 10.9 |   9.7    39   62   199   18  1.00/0.83/0.20 |     -5.7      +0.2
+  S2 S1 + estimates' quality unstretched                                                                    16.4  11.9   6.1   0.3 |  5.0  4.8  4.8 13.6 |  10.5    29   33   200   11  1.00/0.83/0.20 |     -4.1      -0.7
+  S3 S2 + a little fame on safe and bridge                                                                  20.5  12.9   9.7   0.3 |  4.9  5.0  4.5 13.6 |  10.8    34   38   180   12  1.00/1.00/0.20 |     -0.1      -0.8
+  S4 S2 + more fame on safe and bridge                                                                      21.0  13.1  10.3   0.3 |  5.0  4.8  5.0 13.6 |   9.7    35   39   165   16  1.00/1.00/0.20 |     +0.4      -0.7
+  S5 S4 + dare: penalty .25, floor .5                                                                       22.1  13.1  10.3   2.0 |  5.1  4.8  5.0  7.9 |  11.1    34   34   189   16  1.00/1.00/0.54 |     +1.6      -0.6
+  S6 S4 + dare: no penalty, floor .5                                                                        23.6  13.1  10.3   4.3 |  5.6  4.8  5.0  9.2 |  12.6    36   36   199   16  1.00/1.00/0.83 |     +3.1      -0.1
+  S7 S4 + dare: bonus for fame .1                                                                           26.1  13.1  10.3   7.4 |  5.9  4.8  5.0  9.2 |  13.4    41   42   199   19  1.00/1.00/0.95 |     +5.6      +0.2
+  S8 S6 with match .35 (more variety)                                                                       23.0  12.5   9.2   4.8 |  5.4  4.7  4.7  8.4 |  14.1    36   36   221   12  1.00/1.00/0.85 |     +2.5      -0.3
+  Minus the list to beat, in points [95% range, resampling people]
+                                              hit@3                 safe                  bridge                dare                  disliked              dis. safe             dis. bridge           dis. dare             
+  S0 the app now                               -8.2 [-10.2, -6.1]    -1.0 [ -2.4, +0.4]    -3.4 [ -4.7, -2.0]    -6.6 [ -7.6, -5.5]    +0.9 [ -1.5, +3.3]    +2.6 [ -0.6, +5.7]    +0.9 [ -3.1, +4.6]    +2.3 [ -5.8,+12.5]   
+  S1 match: small, standardised                -5.7 [ -7.6, -3.7]    +1.1 [ -0.2, +2.5]    -2.4 [ -3.7, -1.0]    -6.6 [ -7.6, -5.5]    +0.2 [ -1.8, +2.2]    +1.5 [ -0.7, +3.8]    +0.7 [ -3.4, +4.5]    +2.3 [ -5.8,+12.5]   
+  S2 S1 + estimates' quality unstretched       -4.1 [ -6.1, -2.2]    +2.7 [ +1.3, +4.2]    -1.5 [ -2.8, -0.1]    -7.1 [ -8.0, -6.1]    -0.7 [ -2.5, +1.2]    +0.2 [ -1.9, +2.2]    +0.7 [ -3.2, +4.3]    +5.1 [ -8.5,+22.3]   
+  S3 S2 + a little fame on safe and bridge     -0.1 [ -2.1, +1.9]    +3.7 [ +2.2, +5.2]    +2.2 [ +0.8, +3.6]    -7.1 [ -8.0, -6.1]    -0.8 [ -2.6, +1.0]    +0.4 [ -1.7, +2.5]    +0.3 [ -3.2, +3.3]    +5.1 [ -8.5,+22.3]   
+  S4 S2 + more fame on safe and bridge         +0.4 [ -1.7, +2.5]    +3.9 [ +2.4, +5.4]    +2.8 [ +1.3, +4.2]    -7.1 [ -8.0, -6.1]    -0.7 [ -2.5, +1.1]    +0.2 [ -1.9, +2.2]    +0.8 [ -2.6, +3.9]    +5.1 [ -8.5,+22.3]   
+  S5 S4 + dare: penalty .25, floor .5          +1.6 [ -0.5, +3.6]    +3.9 [ +2.4, +5.4]    +2.8 [ +1.3, +4.2]    -5.4 [ -6.4, -4.4]    -0.6 [ -2.2, +1.1]    +0.2 [ -1.9, +2.2]    +0.8 [ -2.6, +3.9]    -0.6 [ -5.7, +4.9]   
+  S6 S4 + dare: no penalty, floor .5           +3.1 [ +0.9, +5.2]    +3.9 [ +2.4, +5.4]    +2.8 [ +1.3, +4.2]    -3.0 [ -4.1, -1.9]    -0.1 [ -1.7, +1.6]    +0.2 [ -1.9, +2.2]    +0.8 [ -2.6, +3.9]    +0.7 [ -3.1, +4.6]   
+  S7 S4 + dare: bonus for fame .1              +5.6 [ +3.5, +7.7]    +3.9 [ +2.4, +5.4]    +2.8 [ +1.3, +4.2]    +0.0 [ -1.2, +1.2]    +0.2 [ -1.5, +1.9]    +0.2 [ -1.9, +2.2]    +0.8 [ -2.6, +3.9]    +0.6 [ -2.5, +3.7]   
+  S8 S6 with match .35 (more variety)          +2.5 [ +0.4, +4.6]    +3.3 [ +1.9, +4.8]    +1.6 [ +0.2, +3.0]    -2.5 [ -3.7, -1.4]    -0.3 [ -1.9, +1.3]    +0.1 [ -2.1, +2.2]    +0.6 [ -2.8, +3.7]    -0.1 [ -3.7, +3.7]   
+
+B. Where the gap comes from, everyone. WITH HISTORY
+                                                        hit@3   minus the list [95%]     disliked
+  the list to beat                                      21.3%    +0.0 [ +0.0, +0.0]          5.3%
+  the list to beat, on the app's year of views          21.3%    +0.0 [ -1.0, +1.1]          6.3%
+  the app now (match raw, fame .1/0)                    17.8%    -3.5 [ -5.6, -1.5]          6.5%
+  match made small, nothing else                        19.6%    -1.7 [ -3.7, +0.3]          6.5%
+  fame up, match as it was (raw)                        21.8%    +0.5 [ -1.5, +2.5]          5.8%
+  fame up and match small                               24.6%    +3.3 [ +1.2, +5.2]          5.9%
+  fame up and no match                                  21.0%    -0.3 [ -2.5, +1.7]          5.6%
+  match small, no fame push                             22.0%    +0.6 [ -1.3, +2.5]          5.8%
+  no match, no fame push                                18.2%    -3.1 [ -5.3, -1.1]          6.8%
+
+B. Where the gap comes from, people with 20+ loved films. WITH HISTORY
+                                                        hit@3   minus the list [95%]     disliked
+  the list to beat                                      20.5%    +0.0 [ +0.0, +0.0]          5.7%
+  the list to beat, on the app's year of views          20.7%    +0.2 [ -0.9, +1.3]          6.6%
+  the app now (match raw, fame .1/0)                    17.5%    -3.0 [ -5.2, -1.0]          6.6%
+  match made small, nothing else                        19.3%    -1.2 [ -3.3, +0.9]          6.7%
+  fame up, match as it was (raw)                        21.4%    +0.9 [ -1.3, +3.0]          6.0%
+  fame up and match small                               24.3%    +3.8 [ +1.7, +5.9]          5.8%
+  fame up and no match                                  20.7%    +0.2 [ -2.0, +2.3]          5.2%
+  match small, no fame push                             21.8%    +1.3 [ -0.8, +3.3]          5.8%
+  no match, no fame push                                18.0%    -2.5 [ -4.6, -0.5]          6.8%
+
+B. Where the gap comes from, everyone. NEW VISITOR
+                                                        hit@3   minus the list [95%]     disliked
+  the list to beat                                      21.3%    +0.0 [ +0.0, +0.0]          5.3%
+  the list to beat, on the app's year of views          21.3%    +0.0 [ -1.0, +1.1]          6.3%
+  the app now (match raw, fame .1/0)                    12.3%    -9.0 [-11.0, -7.0]          6.7%
+  match made small, nothing else                        15.0%    -6.3 [ -8.2, -4.5]          5.7%
+  fame up, match as it was (raw)                        19.1%    -2.3 [ -4.3, -0.3]          6.6%
+  fame up and match small                               23.9%    +2.6 [ +0.5, +4.7]          5.7%
+  fame up and no match                                  20.4%    -0.9 [ -3.1, +1.2]          5.5%
+  match small, no fame push                             16.7%    -4.6 [ -6.5, -2.7]          5.0%
+  no match, no fame push                                14.6%    -6.7 [ -8.8, -4.7]          6.4%
+
+B. Where the gap comes from, people with 20+ loved films. NEW VISITOR
+                                                        hit@3   minus the list [95%]     disliked
+  the list to beat                                      20.5%    +0.0 [ +0.0, +0.0]          5.7%
+  the list to beat, on the app's year of views          20.7%    +0.2 [ -0.9, +1.3]          6.6%
+  the app now (match raw, fame .1/0)                    12.3%    -8.2 [-10.2, -6.1]          6.6%
+  match made small, nothing else                        14.9%    -5.7 [ -7.6, -3.7]          5.9%
+  fame up, match as it was (raw)                        18.7%    -1.8 [ -3.9, +0.3]          6.5%
+  fame up and match small                               23.6%    +3.1 [ +0.9, +5.2]          5.6%
+  fame up and no match                                  20.2%    -0.3 [ -2.5, +1.9]          5.0%
+  match small, no fame push                             16.4%    -4.1 [ -6.1, -2.2]          5.0%
+  no match, no fame push                                14.4%    -6.1 [ -8.2, -4.0]          6.3%
+
+B. People with 20+ loved films: each use of the match minus the same setting without it, in points [95% range]
+                                                      with history                                        new visitor                                         
+                                                      hit@3                   disliked                    hit@3                   disliked                    
+  weights as now
+    raw cosine                                         +0.1 [ -1.5, +1.5]      +0.2 [ -1.3, +1.7]          -2.5 [ -4.1, -0.8]      +0.4 [ -1.9, +2.9]         
+    standardised, weight 0.1                           +1.9 [ +0.6, +3.2]      +0.2 [ -1.3, +1.6]          +0.0 [ -1.3, +1.4]      -0.3 [ -2.2, +1.5]         
+    standardised, weight 0.2                           +1.7 [ +0.3, +2.9]      +0.1 [ -1.3, +1.5]          -0.7 [ -2.2, +0.7]      +0.1 [ -1.8, +2.1]         
+    standardised, weight 0.35                          +0.9 [ -0.5, +2.3]      +0.1 [ -1.4, +1.6]          -1.1 [ -2.6, +0.4]      +0.3 [ -1.9, +2.4]         
+    standardised, weight 0.5                           +0.8 [ -0.7, +2.2]      +0.1 [ -1.5, +1.6]          -1.5 [ -3.0, +0.1]      +0.2 [ -1.9, +2.3]         
+    standardised, weight 0.7                           +0.6 [ -0.8, +2.1]      +0.3 [ -1.2, +1.9]          -1.7 [ -3.3, -0.1]      -0.0 [ -2.3, +2.1]         
+    standardised, weight 1.0                           +0.3 [ -1.2, +1.8]      +0.3 [ -1.2, +1.8]          -2.3 [ -3.9, -0.7]      +0.1 [ -2.2, +2.3]         
+  weights as S4, dare as S6
+    raw cosine                                         +0.7 [ -1.0, +2.4]      +0.8 [ -0.5, +2.1]          -1.5 [ -3.2, +0.3]      +1.5 [ -0.0, +3.1]         
+    standardised, weight 0.1                           +3.6 [ +2.2, +5.0]      +0.7 [ -0.4, +1.8]          +3.4 [ +2.0, +4.9]      +0.7 [ -0.5, +1.7]         
+    standardised, weight 0.2                           +3.3 [ +1.8, +4.8]      +0.3 [ -0.7, +1.4]          +3.0 [ +1.5, +4.4]      +0.6 [ -0.6, +1.6]         
+    standardised, weight 0.35                          +3.1 [ +1.6, +4.6]      +0.4 [ -0.7, +1.6]          +2.8 [ +1.2, +4.4]      +0.4 [ -0.7, +1.5]         
+    standardised, weight 0.5                           +3.2 [ +1.6, +4.7]      +0.1 [ -0.9, +1.2]          +2.8 [ +1.2, +4.4]      +0.1 [ -1.0, +1.2]         
+    standardised, weight 0.7                           +3.0 [ +1.4, +4.5]      -0.0 [ -1.0, +1.0]          +2.6 [ +0.9, +4.3]      +0.4 [ -0.7, +1.5]         
+    standardised, weight 1.0                           +2.8 [ +1.1, +4.4]      +0.1 [ -1.0, +1.1]          +1.1 [ -0.5, +2.8]      +0.8 [ -0.4, +2.0]         
+
+B. The films shown most (share of rounds)
+  S0 the app now                              history  Roman Holiday (1953) 7%; Nightcrawler (2014) 6%; Minari (2020) 5%; Chinatown (1974) 5%
+  S0 the app now                              fresh    Do You Remember Dolly Bell? (1981) 18%; Salvatore Giuliano (1962) 10%; Sleeper (1973) 9%; Roman Holiday (1953) 8%
+  S1 match: small, standardised               history  Once Upon a Time in Hollywood (2019) 9%; The Princess Bride (1987) 8%; Coco (2017) 7%; Cinema Paradiso (1988) 6%
+  S1 match: small, standardised               fresh    Do You Remember Dolly Bell? (1981) 18%; Once Upon a Time in Hollywood (2019) 11%; Salvatore Giuliano (1962) 10%; Sleeper (1973) 9%
+  S2 S1 + estimates' quality unstretched      history  Parasite (2019) 10%; The Princess Bride (1987) 9%; Coco (2017) 7%; Cinema Paradiso (1988) 6%
+  S2 S1 + estimates' quality unstretched      fresh    Knockin' on Heaven's Door (1997) 10%; Nine Queens (2000) 9%; Twentieth Century (1934) 9%; Sleeper (1973) 9%
+  S3 S2 + a little fame on safe and bridge    history  Parasite (2019) 15%; Get Out (2017) 12%; Gone Girl (2014) 9%; Knives Out (2019) 9%
+  S3 S2 + a little fame on safe and bridge    fresh    Parasite (2019) 13%; Get Out (2017) 12%; Knockin' on Heaven's Door (1997) 10%; Gone Girl (2014) 10%
+  S4 S2 + more fame on safe and bridge        history  Parasite (2019) 17%; Get Out (2017) 16%; Gone Girl (2014) 11%; Knives Out (2019) 10%
+  S4 S2 + more fame on safe and bridge        fresh    Get Out (2017) 17%; Parasite (2019) 14%; Spider-Man: Into the Spider-Verse (2018) 12%; Gone Girl (2014) 11%
+  S5 S4 + dare: penalty .25, floor .5         history  Parasite (2019) 17%; Get Out (2017) 16%; Gone Girl (2014) 11%; Knives Out (2019) 10%
+  S5 S4 + dare: penalty .25, floor .5         fresh    Get Out (2017) 17%; Parasite (2019) 14%; City Lights (1931) 14%; The Secret in Their Eyes (2009) 13%
+  S6 S4 + dare: no penalty, floor .5          history  Parasite (2019) 17%; Get Out (2017) 16%; Gone Girl (2014) 11%; Knives Out (2019) 10%
+  S6 S4 + dare: no penalty, floor .5          fresh    Get Out (2017) 17%; Parasite (2019) 14%; Spider-Man: Into the Spider-Verse (2018) 12%; Gone Girl (2014) 11%
+  S7 S4 + dare: bonus for fame .1             history  Parasite (2019) 17%; Get Out (2017) 16%; Gone Girl (2014) 11%; Knives Out (2019) 10%
+  S7 S4 + dare: bonus for fame .1             fresh    Parasite (2019) 20%; Get Out (2017) 17%; Spider-Man: Into the Spider-Verse (2018) 14%; Gone Girl (2014) 12%
+  S8 S6 with match .35 (more variety)         history  Parasite (2019) 15%; Get Out (2017) 11%; Gone Girl (2014) 9%; Knives Out (2019) 9%
+  S8 S6 with match .35 (more variety)         fresh    Parasite (2019) 12%; Get Out (2017) 12%; Psycho (1960) 10%; Gone Girl (2014) 10%

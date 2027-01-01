@@ -1,0 +1,222 @@
+Printed by pipeline/experiments/language.py. What it was declared to do, from its top:
+
+Is a film's original language a preference of its own? Films only. docs/research/language-preference.md
+
+    python -X utf8 pipeline/experiments/language.py fetch   original languages from Wikidata (P364), cached
+    python -X utf8 pipeline/experiments/language.py         the tests; writes docs/research/language-preference-results.txt
+    node pipeline/experiments/language.js                   the two simulated versions (needs the line above first)
+    python -X utf8 pipeline/experiments/language.py         again, to put the simulation into the results file
+
+Needs web/more-films.js, Node, raw/ml-32m and raw/wikipedia. Nothing from MovieLens goes into web/. One process.
+
+DECLARED BEFORE THE FIRST LOOK
+Language of a film: Wikidata P364. If any value has preferred rank, only those count. Dialects are folded (English;
+Chinese = Mandarin, Cantonese and the like). NON-ENGLISH = English is not among them. A film in English and another
+language counts as English. A film is "in language L" if L is among its values and English is not. No value: left out.
+Sensitivity: non-English = any value other than English.
+
+Hypotheses
+  H1 (watching)  A person's past lean to non-English films, beyond what the fame, genre and era of their films give,
+                 predicts which non-English films they rate later, over fame, quality, genre, era, their own past leans
+                 to fame, quality, year and genres, and the app's taste match.
+  H2 (languages) The same for single languages with 25+ candidate films.
+  H3 (enjoyment) People differ in how much they enjoy non-English films, by more than chance.
+  H4 (vectors)   The app's vectors do not already hold language.
+
+People
+  H1, H2, H4: 20+ catalog films rated before 1 January 2020 and 3+ candidate films rated 30+ days after it.
+  H3: 30+ catalog films rated (any date), of whom 30,000 drawn with a fixed seed.
+  Halves: liked_together.half_of. Models are fitted on half 0 and judged on half 1.
+
+Models (H1). Conditional logit: one later-rated film against 5 films the person never rated, of the same main genre,
+era, fame quarter and quality third. At most 40 later films a person. "Main genre" is the first in film_facts.TELLING.
+  BASE   fame, log of earlier MovieLens ratings, quality, year, genres, non-English
+  PAST   BASE + each of fame, popularity, quality, year and genres times the person's past lean to it
+  MATCH  PAST + cosine to the taste the app would build from their file
+  LANG   MATCH + non-English times the person's past language lean
+The lean is sum(is non-English - share expected in its cell) / (films + 20). Cell: main genre, era, popularity third,
+shares taken over everyone's ratings before the date.
+
+"MEANINGFUL"
+  Watching: LANG has lower held-out log loss than MATCH (95% range over people above 0) AND someone at the 90th
+  percentile of the lean has at least 1.5 times the odds, against the median person, of taking a non-English film over
+  an otherwise equal English one.
+  Enjoyment: split-half reliability of a person's non-English effect is 0.3 or more, above every placebo, AND its true
+  spread between people is 0.2 stars or more.
+  Yes: both. Unclear: one. No: neither.
+A version for the app (language.js) may cost at most 0.5 point of hits and add at most 1 point of disliked picks.
+
+ADDED AFTER THE FIRST RESULTS: the placebos for H1, and the counts of languages too small to test.
+
+A. THE CATALOG
+Films in the list 11,173, suggestable 2,082. No language on Wikidata: 55 of all (99.5% covered), 7 of the suggestable (99.7% covered). IMDb ids on more than one Wikidata item: 10.
+Several languages: 1,185 of all, 315 of the suggestable. With English among them (counted as English): 927 of all, 230 of the suggestable.
+Non-English: 21.8% of all, 630 suggestable (30.3%); counting any other language, 860 (41.3%).
+Suggestable films by language (English absent): French 146, Japanese 81, Italian 62, Spanish 53, German 51, Hindi 41, Korean 41, Russian 32, Swedish 31, Polish 22, Chinese 21, Danish 17
+
+  fame (k)               suggestable  non-English   share
+  0.00 to 0.35                   459          310   67.5%
+  0.35 to 0.50                   311          120   38.6%
+  0.50 to 0.65                   397           95   23.9%
+  0.65 to 0.80                   400           64   16.0%
+  0.80 to 1.00                   515           41    8.0%
+
+  quality (r), quarters  suggestable  non-English   share
+  quarter 1                      512          161   31.4%
+  quarter 2                      443          144   32.5%
+  quarter 3                      588          202   34.4%
+  quarter 4                      539          123   22.8%
+
+  genre (any listed)     suggestable  non-English   share
+  Horror                         135           26   19.3%
+  Thriller                       303           58   19.1%
+  Drama                        1,576          536   34.0%
+  Comedy                         577          116   20.1%
+  Sci-fi                         104            9    8.7%
+  Action                         196           37   18.9%
+  Crime                          335           59   17.6%
+  Romance                        461          136   29.5%
+  Animation                       80           37   46.2%
+  Fantasy                        110           30   27.3%
+
+  era                    suggestable  non-English   share
+  before 1980                    626          189   30.2%
+  1980-94                        296           72   24.3%
+  1995-2004                      304           76   25.0%
+  2005-14                        400           92   23.0%
+  2015 on                        456          201   44.1%
+
+Tangle. Median fame of suggestable films: English 0.68, non-English 0.35. Correlation of non-English with fame -0.47, with quality -0.06, with year +0.08.
+Chance a non-English film is better known than an English one (0.5 = no tangle): 0.20.
+
+For a second blind test (overall median fame 0.60). Cells: suggestable films.
+                                      English  non-English
+  lesser known (k < 0.60)                 516          493
+  well known (k >= 0.60)                  929          137
+  top quarter fame (k >= 0.79)            489           43
+  k < 0.35                                145          310
+  k >= 0.80                               473           41
+  with quality at or above the median: lesser-known English 216, well-known non-English 89.
+  Well-known non-English (top 15 by fame): Train to Busan (2016); 3 Idiots (2009); Parasite (2019); Oldboy (2003); RRR (2022); City of God (2002); Spirited Away (2001); Princess Mononoke (1997); Your Name (2016); Pan's Labyrinth (2006); Dhurandhar (2025); Grave of the Fireflies (1988); Come and See (1985); The Boy and the Heron (2023); Memories of Murder (2003)
+
+Spot check, 20 suggestable films drawn with a fixed seed: 10 non-English, 5 mixed with English, 5 English only.
+  Akira (1988): Japanese
+  Son of Saul (2015): German, Hungarian, Polish, Yiddish
+  Adam (2019): Arabic
+  A City of Sadness (1989): Chinese, Japanese
+  Atlantis (2019): Ukrainian
+  Charulata (1964): Bangla
+  Three Colours: Blue (1993): French
+  When Father Was Away on Business (1985): Serbo-Croatian
+  22 Bullets (2010): French
+  Lunana: A Yak in the Classroom (2019): Dzongkha
+  Force Majeure (2014): English, Swedish
+  My Beautiful Laundrette (1985): English, Urdu
+  Midnight in Paris (2011): English, French
+  Jane Eyre (2011): English, French
+  The Square (2017): Danish, English, Swedish
+  Thief (1981): English
+  The Post (2017): English
+  Grand Hotel (1932): English
+  Shakespeare in Love (1998): English
+  A Christmas Story (1983): English
+
+The list: 11,173 films, 2,082 suggested. Matched to MovieLens by IMDb id: 1,952 of the suggested. Candidates at 2020-01-01 (suggested, matched, released before 2020): 1,795.
+Candidates with no views in the 12 months before (fame 0.2, last in the list to beat): 94. No film-tone quality: 0. Measured 1,260, estimated 535.
+
+
+B. DOES LANGUAGE PREDICT WHAT SOMEONE WATCHES NEXT? Ratings before 2020-01-01 are the history.
+People 5,942 (fitting 2,929, held out 3,013). Candidates 1,791, of them non-English 481. Later-rated films used 107,496 of 126,367 (no matched unrated film for 18,871). Each against 5 matched films.
+Non-English share, held-out people: films they later rated 12.1%, matched films they never rated 17.3%.
+The lean (share above expected, shrunk): median +0.004, 10th percentile -0.025, 90th +0.071.
+  held-out people by past lean    people later films  matched unrated  ratio
+  lowest third                     1,004        7.4%            17.1%   0.43
+  middle third                     1,004       11.1%            17.0%   0.66
+  highest third                    1,005       17.7%            17.8%   1.00
+  top tenth                          302       22.5%            18.3%   1.23
+
+  Held-out people. Log loss (lower is better) and AUC within a set of 1 + 5; chance: 1.792 and 0.500.
+  BASE    log loss 1.5941   AUC 0.6769
+  PAST    log loss 1.5719   AUC 0.6823
+  MATCH   log loss 1.5259   AUC 0.6956
+  LANG    log loss 1.5186   AUC 0.6970
+  LANG against MATCH, loss saved per person: +0.0073 [+0.0052, +0.0095]
+  LANG against MATCH, AUC gained:            +0.0014 [+0.0002, +0.0025]
+  MATCH against PAST, loss saved (for scale): +0.0461 [+0.0416, +0.0505]
+  LANG against MATCH, lowest third by lean: +0.0082 [+0.0054, +0.0110]
+  LANG against MATCH, middle third by lean: -0.0006 [-0.0022, +0.0009]
+  LANG against MATCH, highest third by lean: +0.0142 [+0.0083, +0.0202]
+  Odds of a non-English film, lean at the 90th percentile (+0.072) against the median (+0.004): 2.29 times [2.03, 2.54].
+  Watching rule (range above 0 and odds 1.5 or more): MET.
+  Sensitivity, any other language counts: loss saved +0.0037 [+0.0018, +0.0055], odds 1.65.
+  Placebos (made-up 'languages' of English films): odds 1.09, 1.07, 1.12; loss saved +0.0002, +0.0002, +0.0002.
+
+Single languages (H2), the same models. 8 tests, so read one range alone with care.
+  language   films later films  odds p90 vs median  loss saved on held-out people      top tenth: later vs matched
+  French       110       2,069                1.49  +0.0002 [-0.0002, +0.0006]                        4.1% vs 2.5%
+  Japanese      62       2,843                2.51  +0.0043 [+0.0027, +0.0058]                        5.3% vs 4.0%  met
+  Italian       55         765                1.56  +0.0002 [-0.0002, +0.0005]                        1.8% vs 1.2%
+  German        42         838                1.45  -0.0000 [-0.0003, +0.0003]                        1.2% vs 0.9%
+  Spanish       36       1,002                1.71  +0.0004 [-0.0001, +0.0009]                        1.7% vs 1.3%
+  Hindi         33         151                1.02  +0.0001 [-0.0000, +0.0003]                        0.7% vs 2.6%
+  Swedish       29         435                1.23  +0.0003 [+0.0000, +0.0006]                        1.2% vs 0.4%
+  Russian       25         381                1.37  +0.0003 [+0.0001, +0.0006]                        0.9% vs 0.7%
+  Not tested, under 25 candidate films: Korean 20, Chinese 18, Polish 18, Danish 10.
+  Japanese candidates that are animation: 25 of 62.
+
+
+C. DOES LANGUAGE PREDICT ENJOYMENT? Stars out of 5, among films a person did rate.
+People 30,000 (30+ catalog films rated), ratings 5,137,560, non-English 4.6% of them.
+Average effect, same person, non-English against English: raw +0.360 stars; with the app's quality, fame, year, genres and whether it can be suggested held equal +0.271 [+0.261, +0.282].
+Personal effect, with each person's own slopes on quality, fame, year and genres, from two random halves of their ratings: 5,238 people with 5+ non-English and 5+ English films in each half.
+  split-half correlation 0.591 [0.555, 0.622] (for all a person's ratings together 0.74); true spread between people 0.309 stars; mean +0.021.
+  placebo (made-up 'languages' of English films, matched on genre, era, fame): correlation 0.016, 0.020, 0.012, 0.035, 0.043; spread 0.036, 0.040, 0.030, 0.052, 0.058; people 18,249, 17,090, 17,883, 17,259, 17,227.
+  Enjoyment rule (correlation 0.3 or more, above every placebo, spread 0.2 stars or more): MET.
+  Among 716 people in both B and C, watching lean and enjoyment effect correlate +0.306.
+
+
+D. IS LANGUAGE ALREADY IN THE APP'S VECTORS? Can a film's 40 numbers tell that it isn't in English?
+  all films with a language (11,118), 5-fold cross-validated AUC:
+    the vector alone              0.937
+  suggestable (2,075), 5-fold cross-validated AUC:
+    fame, quality, year, genres   0.853
+    the vector alone              0.917
+    both                          0.942
+
+ANSWER by the declared rules: watching met, enjoyment met: YES.
+
+
+E. TWO SIMPLE VERSIONS, app engine patched in memory (pipeline/experiments/language.js).
+lean = (non-English films in a file - BASE x films) / (films + 20). A non-English film gets b x lean added to its score.
+up: only a lean above 0 counts. both: a lean below 0 counts too. b is 0.3, 0.6 or 1.2, chosen on the tuning half: of those
+losing at most 0.5 point of hits and adding at most 1 point of disliked picks, the most hits. Held-out half looked at once.
+BASE share of non-English films in the tuning people's files: 6.0%. Held-out people with a lean above 0: 37.4%.
+
+Tuning half: 2527 people, 6000 rounds. App: hits 36.4%, disliked 5.1%, non-English picks 19.2%.
+  up    b=0.3: hits 37.6%, disliked 4.9%, non-English picks 26.2%
+  up    b=0.6: hits 37.9%, disliked 4.9%, non-English picks 28.8%
+  up    b=1.2: hits 37.9%, disliked 4.8%, non-English picks 32.3%
+  up: chosen b=1.2
+  both  b=0.3: hits 37.1%, disliked 4.8%, non-English picks 19.4%
+  both  b=0.6: hits 37.3%, disliked 4.8%, non-English picks 20.5%
+  both  b=1.2: hits 37.0%, disliked 4.8%, non-English picks 22.7%
+  both: chosen b=0.6
+
+Held-out half: 2757 people, 8000 rounds. Differences from the app are in points [95% range].
+  everyone (2757 people). App: hits 36.9%, disliked 5.4%, non-English picks 19.7%
+    up    b=1.2: hits +1.5 [+0.8, +2.2], disliked -0.4 [-0.8, -0.1], non-English picks 33.6%
+    both  b=0.6: hits +0.7 [-0.1, +1.4], disliked -0.1 [-0.4, +0.2], non-English picks 21.6%
+  lean 0 or below (1730 people). App: hits 36.8%, disliked 5.4%, non-English picks 18.9%
+    up    b=1.2: hits +0.0 [+0.0, +0.0], disliked +0.0 [+0.0, +0.0], non-English picks 18.9%
+    both  b=0.6: hits -1.2 [-1.9, -0.5], disliked +0.4 [+0.1, +0.7], non-English picks 5.9%
+  top third by lean (920 people). App: hits 37.8%, disliked 5.3%, non-English picks 21.1%
+    up    b=1.2: hits +4.5 [+2.6, +6.3], disliked -1.2 [-2.1, -0.1], non-English picks 61.6%
+    both  b=0.6: hits +4.2 [+2.6, +5.8], disliked -0.8 [-1.6, -0.1], non-English picks 50.2%
+
+Variety: different films a person meets over every genre and group (200 people a row), and the share that are non-English.
+  lean 0 or below   app           films 42.1, non-English 19.6%, over these people 251
+  lean 0 or below   up b=1.2      films 42.1, non-English 19.6%, over these people 251
+  lean 0 or below   both b=0.6    films 40.6, non-English 8.4%, over these people 249
+  lean above 0      app           films 41.6, non-English 18.0%, over these people 306
+  lean above 0      up b=1.2      films 37.0, non-English 48.6%, over these people 294
+  lean above 0      both b=0.6    films 38.7, non-English 39.5%, over these people 295

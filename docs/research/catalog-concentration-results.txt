@@ -1,0 +1,278 @@
+Printed by pipeline/experiments/concentration.js. Films only. engine.js and flow.js as committed at f911101.
+People: raw/films/rounds.json, which holds the people of the FINAL test of app-picks.md (ratings before 2023-01-01,
+half 1). They have been looked at once already. Everything below that uses them is exploratory.
+
+Definitions. films: different films among the picks. coverage: films / films that can be suggested. effective:
+exp(entropy) of the shares, the number of equally used films that would be as spread. Gini: over every film that
+can be suggested, never-picked ones included; 0 even, 1 all one film. top 20: share of picks taken by the 20 most
+picked films. mean fame: average fame (0 to 1) of the picks. fame<0.5: share of picks under 0.5 fame.
+Films that can be suggested: 2082. Under 0.5 fame: 770 (37.0%). Mean fame: 0.58.
+
+=== 1. The app as it is: one visit each (rounds as who_sees_what.js plays them)
+  visitor      picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  new           3000    136      6.5%         81  0.971   47.3%       0.98      0.0%
+  established   3000    205      9.8%        117  0.958   37.3%       0.97      0.0%
+  imported      3000    282     13.5%        136  0.950   39.0%       0.95      0.5%
+  swapping      2880    234     11.2%        123  0.956   36.9%       0.96      0.0%
+
+By pick:
+  visitor, pick    picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  new safe          1000     75      3.6%         49  0.982   61.6%       1.00      0.0%
+  new bridge        1000     54      2.6%         35  0.987   75.8%       1.00      0.0%
+  new dare          1000    109      5.2%         75  0.973   49.0%       0.94      0.0%
+  imported safe     1000    152      7.3%         82  0.969   51.6%       0.97      0.4%
+  imported bridge   1000     79      3.8%         45  0.984   67.9%       1.00      0.0%
+  imported dare     1000    239     11.5%        169  0.937   27.1%       0.88      1.0%
+
+More visitors do not add many more films:
+  visitor, rounds  picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  new 1000          3000    136      6.5%         81  0.971   47.3%       0.98      0.0%
+  new 4000         12000    143      6.9%         83  0.970   47.2%       0.98      0.0%
+  new 12000        36000    143      6.9%         83  0.970   47.1%       0.98      0.0%
+  imported 1000     3000    282     13.5%        136  0.950   39.0%       0.95      0.5%
+  imported 4000    12000    370     17.8%        142  0.948   38.8%       0.95      0.4%
+  imported 8000    24000    410     19.7%        143  0.947   38.4%       0.95      0.5%
+
+Every screen a new visitor can answer their way to (459 of genre, niche, three presses of "different ones" and a tap):
+  films in the first three picks: 143 (Your Vibe 79, Switch It Up 54, Hear Me Out 116). With six swaps on each: 274.
+
+=== 2. Baselines on the same contexts (genre, niche, examples and seen films left out), two in the genre and one outside
+
+new:
+  list                       picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  the app                     3000    136      6.5%         81  0.971   47.3%       0.98      0.0%
+  most popular in the genre   2992     65      3.1%         24  0.989   80.3%       0.99      0.0%
+  best quality in the genre   2992     70      3.4%         25  0.988   79.2%       0.97      0.0%
+  sampled by popularity       2992   1273     61.1%        938  0.627   10.4%       0.73     15.0%
+  random eligible             2992   1376     66.1%       1029  0.590    9.3%       0.66     25.7%
+
+imported:
+  list                       picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  the app                     3000    282     13.5%        136  0.950   39.0%       0.95      0.5%
+  most popular in the genre   2946    171      8.2%         39  0.980   69.6%       0.98      0.2%
+  best quality in the genre   2946    175      8.4%         41  0.979   69.0%       0.95      0.6%
+  sampled by popularity       2946   1303     62.6%        975  0.615    9.2%       0.71     16.6%
+  random eligible             2946   1368     65.7%       1035  0.590    8.7%       0.63     28.7%
+
+=== 3. What the parts of the score weigh
+  One standard deviation inside a genre, averaged over 10 genres, in score points (Your Vibe):
+  match 0.035 (the weight itself), quality 0.056 (0.6 x 0.094), fame 0.104 (0.5 x 0.208).
+  Hear Me Out, films left after each rule (average over genres and their three groups, nothing seen):
+  in genre 388, quality 0.75+ 351, match above worst third 241, fame 0.5+ 165, middle third 80. Then the best quality wins.
+
+=== 4. Causes: each one switched off or changed ALONE. Not additive.
+
+new visitors, one visit:
+  change (line of web/engine.js)                    films  effective  change   Gini  top 20  mean fame  fame<0.5
+  none: the app                                       136         81      +0  0.971   47.3%       0.98      0.0%
+  no feel-word preference (engine.js:281)             137         81      -0  0.971   47.9%       0.98      0.0%
+  no fame weight, Your Vibe and Switch It Up (252)    162        101     +20  0.963   39.5%       0.92      0.2%
+  no quality weight, same two picks (252)             164        103     +22  0.963   40.2%       0.98      0.0%
+  no fame and no quality: match alone                 300        196    +115  0.928   27.0%       0.82      8.4%
+  no match in the score of those two (252)            119         39     -42  0.983   70.6%       0.98      0.0%
+  match weight four times as much (252)               177        102     +21  0.963   43.0%       0.97      0.2%
+  Hear Me Out: no fame floor (310)                    136         81      +0  0.971   47.3%       0.98      0.0%
+  Hear Me Out: no 0.75 quality floor (306)            137         81      +0  0.971   47.3%       0.98      0.0%
+  Hear Me Out: no match bands (305-312)               133         84      +3  0.970   45.6%       0.97      0.0%
+  Hear Me Out: ordered by match, not quality (311)    190        109     +28  0.960   42.7%       0.93      0.0%
+  tapped group left out of taste (170)                 81         25     -55  0.990   83.2%       0.98      0.0%
+  random choice among scores within 0.05 (278)        245        152     +71  0.945   28.2%       0.96      0.0%
+  example posters may be picked (flow.js:332)         127         76      -5  0.973   49.7%       0.98      0.0%
+  next-in-series bonus 0.2, not 0.6 (252)             136         81      +0  0.971   47.3%       0.98      0.0%
+  no next-in-series bonus (252)                       136         81      +0  0.971   47.3%       0.98      0.0%
+
+imported visitors, one visit:
+  change (line of web/engine.js)                    films  effective  change   Gini  top 20  mean fame  fame<0.5
+  none: the app                                       282        136      +0  0.950   39.0%       0.95      0.5%
+  no feel-word preference (engine.js:281)             280        134      -2  0.950   39.2%       0.95      0.5%
+  no fame weight, Your Vibe and Switch It Up (252)    284        161     +25  0.942   30.5%       0.90      1.2%
+  no quality weight, same two picks (252)             305        156     +20  0.942   35.6%       0.95      0.5%
+  no fame and no quality: match alone                 518        318    +182  0.882   20.6%       0.83      7.7%
+  no match in the score of those two (252)            270         81     -55  0.961   54.3%       0.95      0.5%
+  match weight four times as much (252)               320        167     +31  0.938   33.6%       0.94      0.3%
+  Hear Me Out: no fame floor (310)                    282        136      +0  0.950   39.0%       0.95      0.5%
+  Hear Me Out: no 0.75 quality floor (306)            284        137      +1  0.949   38.9%       0.95      0.5%
+  Hear Me Out: no match bands (305-312)               229        116     -20  0.958   40.4%       0.95      0.5%
+  Hear Me Out: ordered by match, not quality (311)    635        232     +95  0.897   35.7%       0.89      6.9%
+  tapped group left out of taste (170)                292        118     -18  0.954   44.4%       0.95      0.5%
+  random choice among scores within 0.05 (278)        340        192     +56  0.930   28.0%       0.93      0.8%
+  example posters may be picked (flow.js:332)         277        130      -6  0.952   39.7%       0.95      0.5%
+  next-in-series bonus 0.2, not 0.6 (252)             274        129      -7  0.952   40.5%       0.95      0.4%
+  no next-in-series bonus (252)                       268        125     -11  0.954   41.2%       0.96      0.4%
+
+Check against app-picks-results.txt: on all 2051 people the app hits 20.7% with history and 16.0% new.
+
+The same changes on hidden ratings, all people, minus the app, in points [95% range over people]:
+  change                                               hits, history  disliked, history         hits, new     disliked, new
+  no feel-word preference (engine.js:281)           +0.7 [+0.4,+1.0]   -0.2 [-0.6,+0.1]  +0.8 [+0.5,+1.1]  -0.2 [-0.6,+0.1]
+  no fame weight, Your Vibe and Switch It Up (252)  -2.2 [-3.0,-1.4]   +0.3 [-0.3,+1.0]  -1.3 [-2.2,-0.5]  +0.0 [-0.8,+0.9]
+  no quality weight, same two picks (252)           -1.3 [-1.9,-0.7]   +0.9 [+0.3,+1.6]  -0.9 [-1.5,-0.3]  +1.2 [+0.4,+1.9]
+  no fame and no quality: match alone               -6.2 [-7.0,-5.4]   +0.7 [-0.0,+1.5]  -6.9 [-7.8,-6.0]  +1.6 [+0.5,+2.7]
+  no match in the score of those two (252)          -1.2 [-2.0,-0.3]   +0.6 [-0.2,+1.6]  -0.2 [-1.0,+0.7]  +0.1 [-0.8,+1.0]
+  match weight four times as much (252)             -0.8 [-1.4,-0.2]   +0.1 [-0.4,+0.5]  -0.5 [-1.1,+0.1]  +0.3 [-0.3,+0.8]
+  Hear Me Out: no fame floor (310)                   +0.0 [0.0,+0.0]    0.0 [-0.0,+0.0]  +3.0 [+2.5,+3.5]  -0.3 [-0.6,+0.0]
+  Hear Me Out: no 0.75 quality floor (306)             0.0 [0.0,0.0]      0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  Hear Me Out: no match bands (305-312)             +1.3 [+0.7,+2.0]   -0.1 [-0.5,+0.4]  +0.6 [+0.2,+1.1]  -0.3 [-0.9,+0.2]
+  Hear Me Out: ordered by match, not quality (311)  -3.4 [-3.9,-2.9]   -0.0 [-0.4,+0.4]  -1.6 [-2.0,-1.2]  +0.2 [-0.4,+0.7]
+  tapped group left out of taste (170)              -0.0 [-1.0,+0.9]   -0.1 [-0.9,+0.9]  +0.6 [-0.4,+1.5]  +0.2 [-0.8,+1.4]
+  random choice among scores within 0.05 (278)      -5.1 [-6.1,-4.3]   +0.9 [+0.0,+1.8]  -3.1 [-3.9,-2.3]  +0.3 [-0.6,+1.2]
+  next-in-series bonus 0.2, not 0.6 (252)           -1.2 [-1.7,-0.7]   +0.0 [-0.2,+0.3]     0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  no next-in-series bonus (252)                     -1.3 [-1.9,-0.8]   +0.0 [-0.3,+0.4]     0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  (The example-poster rule is not here: these rounds never pick an example.)
+
+=== 5. Personal discovery: the same genre and group, 300 imported histories
+  genre     Your Vibe films  most common  Switch It Up films  most common  Hear Me Out films  most common
+  Drama                  16        25.3%                   8        40.0%                 30        11.7%
+  Comedy                 15        24.3%                  10        45.7%                 15        16.0%
+  Thriller               18        56.3%                  11        57.0%                 26        28.0%
+  Action                 23        25.3%                   4        95.0%                 16        22.0%
+  Horror                 12        45.3%                  14        39.0%                 15        33.3%
+  Sci-fi                 15        30.0%                  13        27.0%                 13        27.7%
+
+=== 6. One person, 14 days, nothing marked as watched. repeat: share of picks on days 2-14 already shown to them.
+  Same: the same genre and group every day. Fresh: a new genre and group drawn each day. 60 people.
+  visitor, answers, swaps         repeat  own films in 14 days  picks seen  films, all 60
+  new, same, no swaps             100.0%                   3.0          42             54
+  new, same, 3 swaps a day        100.0%                   6.0          84             77
+  new, fresh, no swaps             33.4%                  29.0          42             60
+  new, fresh, 3 swaps a day        43.8%                  49.8          84             85
+  imported, same, no swaps        100.0%                   3.0          42             80
+  imported, same, 3 swaps a day   100.0%                   6.0          84            114
+  imported, fresh, no swaps        46.5%                  23.9          42            184
+  imported, fresh, 3 swaps a day   55.8%                  40.5          84            219
+
+=== 7. Variants. Chosen on half A, by the rule at the top of the script.
+
+Half A, every setting (hits and disliked: mean of new and with history, minus the app, points):
+  setting                            effective  repeat, 14 days  hits  disliked  passes
+  the app as it is                         104            70.0%   0.0       0.0        
+  no feel-word preference                  103            70.2%   0.6      -0.2     yes
+  rotate within 0.02                       132            48.9%  -1.4       0.4      no
+  rotate within 0.05                       163            37.8%  -3.8       0.7      no
+  rotate within 0.10                       249            25.7%  -6.4       0.8      no
+  hide last 1 day of picks                 104            63.3%  -1.0       0.4     yes
+  hide last 3 days of picks                104            50.8%  -2.9       0.4      no
+  hide last 13 days of picks               104             0.0%  -5.6       1.1      no
+  fame x0.50 with history                  106            69.7%  -0.1       0.0     yes
+  fame x0.25 with history                  109            69.4%   0.3      -0.0     yes
+  fame x0 with history                     114            68.4%  -0.6       0.1     yes
+  dare under 0.5 fame, with history        105            69.6%  -0.3       0.3     yes
+  dare under 0.7 fame, with history        105            69.6%  -0.5       0.3     yes
+  dare 0.3-0.7 fame, everyone              111            69.6%  -1.7      -0.0      no
+  match weight 0.07                        111            69.3%  -0.2       0.2     yes
+  match weight 0.14                        129            68.1%  -0.5       0.4     yes
+
+Half B, the chosen setting of each variant. Looked at once.
+Concentration, one visit (half B rounds):
+
+new:
+  setting                            picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  the app as it is                    1500    131      6.3%         81  0.971   47.0%       0.98      0.0%
+  no feel-word preference             1500    132      6.3%         80  0.971   47.6%       0.98      0.0%
+  rotate within 0.02 (failed on A)    1500    185      8.9%        116  0.958   36.7%       0.96      0.0%
+  hide last 1 day of picks            1500    131      6.3%         81  0.971   47.0%       0.98      0.0%
+  fame x0 with history                1500    131      6.3%         81  0.971   47.0%       0.98      0.0%
+  dare under 0.7 fame, with history   1500    131      6.3%         81  0.971   47.0%       0.98      0.0%
+  match weight 0.14                   1500    167      8.0%        100  0.964   42.9%       0.97      0.2%
+
+imported:
+  setting                            picks  films  coverage  effective   Gini  top 20  mean fame  fame<0.5
+  the app as it is                    1500    232     11.1%        126  0.953   39.7%       0.95      0.5%
+  no feel-word preference             1500    232     11.1%        126  0.953   39.8%       0.95      0.5%
+  rotate within 0.02 (failed on A)    1500    246     11.8%        147  0.946   34.4%       0.95      0.5%
+  hide last 1 day of picks            1500    232     11.1%        126  0.953   39.7%       0.95      0.5%
+  fame x0 with history                1500    248     11.9%        155  0.944   30.7%       0.90      1.1%
+  dare under 0.7 fame, with history   1500    227     10.9%        129  0.953   37.6%       0.86      3.5%
+  match weight 0.14                   1500    266     12.8%        156  0.942   34.0%       0.94      0.2%
+
+  (Hiding recent days changes nothing on a first visit, so its row is the app.)
+
+One person over 14 days, same answers, no swaps and 3 swaps (new visitors):
+  setting                            repeat  with swaps  own films  with swaps
+  the app as it is                   100.0%      100.0%        3.0         6.0
+  no feel-word preference            100.0%      100.0%        3.0         6.0
+  rotate within 0.02                  63.5%       78.2%       17.2        23.0
+  hide last 1 day of picks            92.3%       92.2%        6.0        12.1
+  fame x0 with history               100.0%      100.0%        3.0         6.0
+  dare under 0.7 fame, with history  100.0%      100.0%        3.0         6.0
+  match weight 0.14                  100.0%      100.0%        3.0         6.0
+
+Enjoyment, half B. The app's own numbers, then each setting minus it, points [95% range over people].
+quality: mean ranking quality of the picks (the app's own data, 0 to 1). The repeat row averages 7 visits on a
+third of the rounds, against the app on the same third. ever: any of those visits' picks was later loved.
+
+WITH HISTORY: 1020 people. App: hits 20.7% 20.7 [19.1,22.5], disliked 5.3% 5.3 [3.8,7.0], quality 0.981, fame<0.5 5.6%.
+  App by pick: hits safe 10.5%, bridge 6.8%, dare 6.0%; disliked safe 5.0%, bridge 5.1%, dare 6.2%.
+  setting                                        hits          disliked         safe hits       bridge hits         dare hits  quality  fame<0.5
+  no feel-word preference            +0.9 [+0.4,+1.3]  -0.3 [-0.8,+0.2]  +0.5 [+0.2,+0.9]  +0.5 [+0.2,+0.8]  +0.0 [-0.2,+0.2]    0.001      5.5%
+  rotate within 0.02                 -2.5 [-3.6,-1.5]  +0.0 [-0.9,+1.0]  -0.5 [-1.3,+0.1]  -0.7 [-1.2,-0.1]  -1.4 [-2.1,-0.7]   -0.001      5.3%
+  hide last 1 day of picks           -2.0 [-3.1,-0.9]  -0.4 [-1.2,+0.5]  -0.8 [-1.6,+0.1]  -0.7 [-1.3,-0.1]  -0.8 [-1.4,-0.1]    0.001      4.6%
+  fame x0 with history               -2.7 [-3.9,-1.6]  +0.2 [-0.7,+1.2]  -1.6 [-2.6,-0.7]  -2.2 [-2.9,-1.4]  -0.1 [-0.5,+0.2]    0.002     10.3%
+  dare under 0.7 fame, with history  -0.7 [-1.4,-0.1]  -0.4 [-1.1,+0.1]     0.0 [0.0,0.0]     0.0 [0.0,0.0]  -1.3 [-2.1,-0.6]   -0.009     13.8%
+  match weight 0.14                  -0.8 [-1.6,+0.1]  -0.2 [-0.9,+0.4]  -0.4 [-1.2,+0.4]  -1.0 [-1.5,-0.5]  +0.2 [-0.1,+0.4]   -0.008      4.6%
+  Disliked by pick, minus the app:
+  setting                                        safe            bridge              dare
+  no feel-word preference            -0.4 [-0.9,+0.1]  -0.5 [-1.6,+0.6]  +0.0 [-0.1,+0.2]
+  rotate within 0.02                 +0.1 [-1.1,+1.4]  +1.1 [-0.3,+2.6]  -1.8 [-4.2,+0.3]
+  hide last 1 day of picks           +0.7 [-0.6,+2.1]  -1.2 [-2.9,+0.3]  -1.1 [-3.0,+0.8]
+  fame x0 with history               -1.0 [-2.4,+0.5]  +1.6 [-0.4,+4.1]  +0.4 [-0.1,+1.0]
+  dare under 0.7 fame, with history     0.0 [0.0,0.0]     0.0 [0.0,0.0]  -2.1 [-5.2,+0.9]
+  match weight 0.14                  -1.1 [-2.1,-0.1]  +0.6 [-0.8,+2.0]  +0.1 [-0.2,+0.6]
+  Baselines, half B, minus the app:
+  list                                      hits           disliked          safe hits       bridge hits         dare hits  quality  fame<0.5
+  most popular in the genre     -3.0 [-4.7,-1.3]   +1.2 [-0.7,+3.4]   -2.0 [-3.3,-0.9]  -3.1 [-4.1,-2.2]  +1.4 [+0.3,+2.6]   -0.013      0.0%
+  best quality in the genre     -7.6 [-9.2,-6.0]   +1.2 [-1.5,+4.7]   -4.0 [-5.2,-2.6]  -5.4 [-6.4,-4.6]  +0.0 [-0.9,+1.0]    0.019      3.1%
+  sampled by popularity      -17.5 [-19.3,-16.0]  +6.0 [+2.0,+10.7]  -9.0 [-10.2,-7.8]  -6.3 [-7.3,-5.4]  -4.8 [-5.6,-4.0]   -0.160     22.5%
+  random eligible            -18.5 [-20.1,-16.8]   +4.5 [+0.7,+8.8]  -9.5 [-10.7,-8.3]  -6.5 [-7.5,-5.6]  -5.0 [-5.9,-4.3]   -0.170     39.6%
+
+NEW VISITOR: 1020 people. App: hits 16.3% 16.3 [14.8,17.9], disliked 6.0% 6.0 [4.3,8.1], quality 0.993, fame<0.5 0.0%.
+  App by pick: hits safe 9.2%, bridge 6.0%, dare 3.6%; disliked safe 5.5%, bridge 6.5%, dare 6.4%.
+  setting                                        hits          disliked         safe hits       bridge hits         dare hits  quality  fame<0.5
+  no feel-word preference            +0.8 [+0.4,+1.2]  -0.2 [-0.8,+0.4]  +0.6 [+0.3,+1.0]  +0.4 [+0.1,+0.7]  -0.0 [-0.1,+0.1]    0.001      0.0%
+  rotate within 0.02                 -0.6 [-1.7,+0.3]  -0.1 [-1.1,+1.0]  -0.0 [-0.8,+0.7]  -0.4 [-0.9,+0.2]  -0.5 [-1.1,-0.1]   -0.002      0.0%
+  hide last 1 day of picks           -1.2 [-2.2,-0.1]  -0.2 [-1.1,+0.7]  -0.8 [-1.5,+0.0]  -0.4 [-1.0,+0.2]  -0.3 [-0.8,+0.2]   -0.004      0.0%
+  fame x0 with history                  0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]    0.000      0.0%
+  dare under 0.7 fame, with history     0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]    0.000      0.0%
+  match weight 0.14                  -0.9 [-1.8,-0.1]  +0.2 [-0.6,+1.0]  -0.8 [-1.5,-0.1]  -0.9 [-1.4,-0.4]  +0.3 [+0.0,+0.6]   -0.013      0.0%
+  Disliked by pick, minus the app:
+  setting                                        safe            bridge              dare
+  no feel-word preference            -0.4 [-0.8,+0.1]  -0.4 [-1.7,+0.9]  +0.3 [-0.0,+0.9]
+  rotate within 0.02                 -0.4 [-1.7,+0.9]  +0.4 [-1.5,+2.6]  -0.0 [-3.1,+2.9]
+  hide last 1 day of picks           +0.7 [-0.6,+2.2]  -1.8 [-3.4,-0.2]  +0.9 [-1.3,+3.4]
+  fame x0 with history                  0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  dare under 0.7 fame, with history     0.0 [0.0,0.0]     0.0 [0.0,0.0]     0.0 [0.0,0.0]
+  match weight 0.14                  -0.7 [-2.0,+0.7]  +1.4 [-0.2,+3.0]  +0.1 [-1.0,+1.1]
+  Baselines, half B, minus the app:
+  list                                      hits          disliked         safe hits       bridge hits         dare hits  quality  fame<0.5
+  most popular in the genre     +1.4 [-0.1,+2.8]  +0.5 [-1.3,+2.5]  -0.7 [-1.7,+0.2]  -2.3 [-3.2,-1.4]  +3.8 [+2.8,+4.8]   -0.025      0.0%
+  best quality in the genre     -3.2 [-4.7,-1.6]  +0.5 [-2.1,+3.6]  -2.6 [-3.8,-1.5]  -4.6 [-5.4,-3.8]  +2.4 [+1.5,+3.2]    0.006      3.1%
+  sampled by popularity      -13.2 [-14.7,-11.8]  +5.3 [+1.3,+9.8]  -7.7 [-8.7,-6.6]  -5.4 [-6.3,-4.6]  -2.4 [-3.1,-1.8]   -0.172     22.5%
+  random eligible            -14.1 [-15.7,-12.7]  +3.7 [-0.0,+8.2]  -8.2 [-9.2,-7.1]  -5.7 [-6.6,-4.9]  -2.7 [-3.3,-2.1]   -0.182     39.6%
+
+Repeat, ever a later-loved film across 7 visits, half B: +10.9 [+9.3,+12.4] with history, +10.0 [+8.6,+11.6] new.
+
+=== 8. Personal discovery under the chosen variants: mean different films per genre and pick across 300 histories
+  setting                            Your Vibe  Switch It Up  Hear Me Out
+  the app as it is                        16.5          10.0         19.2
+  no feel-word preference                 17.2          10.3         19.2
+  rotate within 0.02                      20.3          18.2         24.0
+  fame x0 with history                    18.0           8.5         19.2
+  dare under 0.7 fame, with history       16.5          10.0          7.8
+  match weight 0.14                       17.7          10.8         18.8
+
+=== 9. The next film of a loved series (the bonus of 0.6, engine.js:252 and 286). Asked after the first run: not a chosen variant.
+Imported histories, 1,000 simulated rounds, the first three picks of each round:
+  setting              Your Vibe that is a next film  different Your Vibe films  effective  of those, next films  different films, all picks
+  bonus 0.6 (the app)                          27.2%                        152         82                    25                         282
+  bonus 0.2                                    19.0%                        143         77                    15                         274
+  no bonus                                      2.9%                        136         78                     4                         268
+
+Hidden ratings, with history, held-out half B (odd-numbered people). Points are minus the app [95% range over people].
+  setting              Your Vibe is a next film   hits, Your Vibe  disliked, Your Vibe    hits, any pick     disliked, all
+  bonus 0.6 (the app)                     25.0%             10.5%                 5.0%             20.7%              5.3%
+  bonus 0.2                               10.2%  -0.5 [-1.1,+0.1]     -0.5 [-1.3,+0.3]  -0.6 [-1.2,-0.1]  -0.2 [-0.5,+0.1]
+  no bonus                                 1.0%  -0.5 [-1.3,+0.2]     -0.4 [-1.5,+0.8]  -0.7 [-1.4,+0.0]  -0.1 [-0.6,+0.4]
+
+The app's next-film picks themselves (half B), beside all its Your Vibe picks:
+  next films: 1261 picks, later loved 14.4%, rated later 20.0%, disliked among those rated 5.2%.
+  all Your Vibe: later loved 10.5% (mean over people), disliked among those rated 5.0%.

@@ -1,0 +1,55 @@
+Printed by pipeline/experiments/group_labels.js.
+
+FILMS: 147 screens of groups
+  the same word in two or more labels        0% (0 of 147)
+  one whole label inside another             0% (0 of 147)
+  one word in every label                    0% (0 of 147)
+  a label uses a word from the niche screen just before ("Any" chosen)  83% (25 of 30)
+  "Different ones" brings back a label       36% (35 of 98)
+  labels with two words 42% (186 of 441), and none at all 0% (0 of 441)
+  not three groups of three posters          0% (0 of 147)
+  a film or series in two groups              0% (0 of 147)
+  slowest screen of groups 40 ms
+  reasons that name a film nobody said they had seen   0% (0 of 588)
+  rounds where a pick is a poster from a group they did NOT tap   57% (84 of 147)
+  same word twice, by genre: Drama 0/15, Comedy 0/15, Romance 0/15, Crime 0/15, Thriller 0/15, Action 0/15, Horror 0/15, Fantasy 0/12, Sci-fi 0/15, Animation 0/15
+  some first screens:
+    Drama: warm and romantic | sad and lonely | tense and violent
+    Comedy: warm and romantic | funny and action-packed | sad
+    Romance: warm and funny | slow-burning and lonely | true to life and sad
+    Crime: atmospheric and slow-burning | funny and action-packed | sad
+    Thriller: tense and scary | action-packed | sad and violent
+    Action: epic and hopeful | action-packed and funny | tense and satirical
+    Horror: dark and slow-burning | funny and gory | sad
+    Fantasy: action-packed and epic | warm and funny | atmospheric and weird
+    Sci-fi: epic and stylish | scary and tense | slow-burning and lonely
+    Animation: warm and family-friendly | funny | sad and slow-burning
+    Animation, stylish: family-friendly and funny | weird | about growing up
+    Animation, warm: funny | about growing up | stylish and family-friendly
+    Animation, about growing up: warm | sad | romantic
+    Animation, sad: romantic | slow-burning | about growing up
+
+SHOWS: 42 screens of groups
+  the same word in two or more labels        0% (0 of 42)
+  one whole label inside another             0% (0 of 42)
+  one word in every label                    0% (0 of 42)
+  a label uses a word from the niche screen just before ("Any" chosen)  83% (5 of 6)
+  "Different ones" brings back a label       29% (8 of 28)
+  labels with two words 46% (58 of 126), and none at all 0% (0 of 126)
+  not three groups of three posters          0% (0 of 42)
+  a film or series in two groups              0% (0 of 42)
+  slowest screen of groups 3 ms
+  reasons that name a film nobody said they had seen   0% (0 of 168)
+  rounds where a pick is a poster from a group they did NOT tap   57% (24 of 42)
+  same word twice, by genre: Drama 0/9, Crime 0/9, Comedy 0/3, Thriller 0/3, Action 0/3, Sci-fi 0/3, Fantasy 0/3, Horror 0/3, Animation 0/3, Romance 0/3
+  some first screens:
+    Drama: epic and true to life | sad and atmospheric | stylish
+    Crime: atmospheric | stylish and action-packed | true to life
+    Comedy: satirical and clever | warm and romantic | deadpan
+    Thriller: stylish and twisty | slow-burning and dark | full of schemes and tense
+    Action: epic and tense | action-packed and violent | stylish
+    Sci-fi: stylish and mind-bending | warm | epic and tense
+    Fantasy: warm and funny | atmospheric and stylish | epic
+    Horror: warm | tense and gory | scary and atmospheric
+    Animation: family-friendly and warm | dark | lonely and deadpan
+    Romance: funny and deadpan | warm | romantic
